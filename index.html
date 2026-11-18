@@ -140,6 +140,19 @@
   </div></div>
 </section>
 
+<section class="sec plates-sec" id="fiber" aria-labelledby="fbt"><div class="wrap">
+  <div class="sec-head"><h2 id="fbt" class="rv">From fiber<br><em>to art.</em></h2><p class="rv">Okha, in five plates. Every work in the collection travels the same path, from a word to a wall.</p></div>
+  <ol class="plates">
+    <li class="rv"><div class="pl word"><span class="ph">/ˈoʊ.kʰa/</span><b>Okha</b><span>noun · from jharokha, a window with bells</span></div><span class="label">I · The word</span></li>
+    <li class="rv"><div class="pl"><img src="img/jharokha.jpg" alt="A jharokha façade of carved windows" loading="lazy"></div><span class="label">II · The inspiration</span></li>
+    <li class="rv"><div class="pl paper"><img src="img/okha-sketch.jpg" alt="Drawing of Okha" loading="lazy"></div><span class="label">III · The drawing</span></li>
+    <li class="rv"><div class="pl"><img src="img/okha-detail.jpg" alt="Okha knot detail in oxblood cord" loading="lazy"></div><span class="label">IV · The knot</span></li>
+    <li class="rv"><div class="pl"><img src="img/okha-room.jpg" alt="Okha installed beside a rocking chair" loading="lazy"></div><span class="label">V · The space</span></li>
+  </ol>
+  <div class="rv" style="margin-top:44px"><a class="link" href="work.html?w=okha">Read Okha</a></div>
+</div></section>
+
+<div class="knot-rule"></div>
 <section class="sec"><div class="wrap thesis">
   <div class="eyebrow rv"><span class="rod"></span><span class="label">The studio</span></div>
   <div>
@@ -155,19 +168,6 @@
   <div class="pillar rv"><span class="label">Bespoke</span><b>Made for<br><em>one space.</em></b><p>Every work can be re-scaled, re-coloured or co-created from a word that belongs to your unique space.</p></div>
   <div class="pillar rv"><span class="label">Scale</span><b>50 mm<br><em>to 70 ft.</em></b><p>From slender tapestries to large-scale ceiling-based installations, your scale becomes our scale.</p></div>
 </div></div></section>
-
-<div class="knot-rule"></div>
-<section class="sec plates-sec" id="fiber" aria-labelledby="fbt"><div class="wrap">
-  <div class="sec-head"><h2 id="fbt" class="rv">From fiber<br><em>to art.</em></h2><p class="rv">Okha, in five plates. Every work in the collection travels the same path, from a word to a wall.</p></div>
-  <ol class="plates">
-    <li class="rv"><div class="pl word"><span class="ph">/ˈoʊ.kʰa/</span><b>Okha</b><span>noun · from jharokha, a window with bells</span></div><span class="label">I · The word</span></li>
-    <li class="rv"><div class="pl"><img src="img/jharokha.jpg" alt="A jharokha façade of carved windows" loading="lazy"></div><span class="label">II · The inspiration</span></li>
-    <li class="rv"><div class="pl paper"><img src="img/okha-sketch.jpg" alt="Drawing of Okha" loading="lazy"></div><span class="label">III · The drawing</span></li>
-    <li class="rv"><div class="pl"><img src="img/okha-detail.jpg" alt="Okha knot detail in oxblood cord" loading="lazy"></div><span class="label">IV · The knot</span></li>
-    <li class="rv"><div class="pl"><img src="img/okha-room.jpg" alt="Okha installed beside a rocking chair" loading="lazy"></div><span class="label">V · The space</span></li>
-  </ol>
-  <div class="rv" style="margin-top:44px"><a class="link" href="work.html?w=okha">Read Okha</a></div>
-</div></section>
 
 <div class="knot-rule"></div>
 <section class="sec"><div class="wrap">
@@ -317,6 +317,7 @@ rail.addEventListener("dragstart", e => e.preventDefault());
     originals.forEach(p => p.removeAttribute("aria-label"));
     dots && dots.remove(); dots = null;
   }
+  let rs; addEventListener("resize", () => { if (!dots) return; clearTimeout(rs); rs = setTimeout(() => { const k = [...dots.children].findIndex(d => d.getAttribute("aria-current") === "true"); jump(n + Math.max(0, k)); }, 150); });
   if (mq.matches) on();
   mq.addEventListener("change", e => e.matches ? on() : off());
 })();
