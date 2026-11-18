@@ -108,6 +108,15 @@
 @media (max-width:960px){
   .pillars{grid-template-columns:1fr}
   .pillar+.pillar{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  /* phones & tablets: the three pillars become a looping, swipeable carousel (built by the script below) */
+  .pillars.loop{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-top:10px;margin-right:calc(-1 * var(--gut))}
+  .pillars.loop::-webkit-scrollbar{display:none}
+  .pillars.loop::before{top:2px}
+  .pillars.loop::after{top:10px}
+  .pillars.loop .pillar,.pillars.loop .pillar+.pillar{flex:0 0 84%;scroll-snap-align:start;padding:30px 26px 6px 0;margin-right:26px;border:0;border-right:1px solid var(--line)}
+  .pillar-dots{display:flex;gap:8px;margin-top:22px}
+  .pillar-dots button{width:26px;height:22px;padding:10px 0;border:0;background:var(--line);background-clip:content-box;cursor:pointer;transition:background-color .5s var(--ease)}
+  .pillar-dots button[aria-current="true"]{background-color:var(--reed)}
   .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
   .plates li:first-child{grid-column:1/-1}
   .plates li:first-child .pl{aspect-ratio:16/9}
@@ -270,6 +279,47 @@ addEventListener("pointermove", e => { if (!down) return; const d = e.clientX - 
 addEventListener("pointerup", () => { down = false; rail.style.scrollSnapType = ""; });
 rail.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 rail.addEventListener("dragstart", e => e.preventDefault());
+</script>
+<script>
+/* Pillars carousel on phones & tablets: [clones][originals][clones] so it loops in both directions without a visible jump. */
+(() => {
+  const box = document.querySelector(".pillars"), mq = matchMedia("(max-width:960px)");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const originals = [...box.children], n = originals.length;
+  let dots, timer, idle = 0, settle;
+  const w = () => box.children[1].offsetLeft - box.children[0].offsetLeft;
+  const index = () => Math.round(box.scrollLeft / w());
+  const jump = i => { box.style.scrollSnapType = "none"; box.scrollLeft = i * w(); box.style.scrollSnapType = ""; };
+  const mark = () => { const k = ((index() % n) + n) % n; dots.querySelectorAll("button").forEach((d, j) => d.setAttribute("aria-current", j === k)); };
+  function normalise() { const i = index(); if (i < n) jump(i + n); else if (i >= 2 * n) jump(i - n); mark(); }
+  function onScroll() { clearTimeout(settle); settle = setTimeout(normalise, 140); }
+  function tick() { if (document.hidden || Date.now() < idle) return; box.scrollTo({ left: (index() + 1) * w(), behavior: "smooth" }); }
+  const hold = () => { idle = Date.now() + 8000; };
+  function on() {
+    originals.forEach(p => p.classList.remove("rv", "pending"));
+    const clone = p => { const c = p.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.inert = true; c.dataset.clone = ""; return c; };
+    box.prepend(...originals.map(clone)); box.append(...originals.map(clone));
+    box.classList.add("loop"); box.setAttribute("role", "group"); box.setAttribute("aria-roledescription", "carousel");
+    originals.forEach((p, i) => p.setAttribute("aria-label", `${i + 1} of ${n}`));
+    dots = document.createElement("div"); dots.className = "pillar-dots";
+    dots.innerHTML = originals.map((p, i) => `<button type="button" aria-label="Show ${p.querySelector(".label").textContent}"></button>`).join("");
+    dots.onclick = e => { const b = e.target.closest("button"); if (!b) return; hold(); box.scrollTo({ left: (n + [...dots.children].indexOf(b)) * w(), behavior: "smooth" }); };
+    box.after(dots);
+    requestAnimationFrame(() => { jump(n); mark(); });
+    box.addEventListener("scroll", onScroll, { passive: true });
+    ["pointerdown", "touchstart", "wheel"].forEach(t => box.addEventListener(t, hold, { passive: true }));
+    if (!reduce) timer = setInterval(tick, 5000);
+  }
+  function off() {
+    clearInterval(timer); box.removeEventListener("scroll", onScroll);
+    box.querySelectorAll("[data-clone]").forEach(c => c.remove());
+    box.classList.remove("loop"); box.removeAttribute("role"); box.removeAttribute("aria-roledescription");
+    originals.forEach(p => p.removeAttribute("aria-label"));
+    dots && dots.remove(); dots = null;
+  }
+  if (mq.matches) on();
+  mq.addEventListener("change", e => e.matches ? on() : off());
+})();
 </script>
 </body>
 </html>
