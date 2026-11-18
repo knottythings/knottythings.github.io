@@ -24,6 +24,12 @@
 .thesis .big{font-size:clamp(30px,3.6vw,56px);line-height:1.14}
 .thesis .big em{color:var(--oxblood)}
 .thesis .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:56px;color:var(--ink-2)}
+.thesis .more{display:none;margin-top:30px;background:none;border:0;border-bottom:1px solid currentColor;color:var(--ink);cursor:pointer}
+@media (max-width:760px){
+  .thesis .cols{display:none;margin-top:30px}
+  .thesis .cols.open{display:grid}
+  .thesis .more{display:inline-block}
+}
 
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(70px,9vw,120px);border-top:1px solid var(--line)}
 .pillar{padding:34px 34px 0 0}
@@ -144,10 +150,11 @@
   <div class="eyebrow rv"><span class="rod"></span><span class="label">The studio</span></div>
   <div>
     <p class="big rv">Not mass produced. Not machine made. <em>Entirely human.</em> We believe handmade craft belongs at the highest level of luxury, and that the artisans behind it deserve to be celebrated, not forgotten.</p>
-    <div class="cols">
+    <div class="cols" id="studio-more">
       <p class="rv">Weaving is both an art and a craft. At the intersection of innovation and tradition lies a path to preserving the irreplaceable techniques of the past while creating new mastery with fiber and its weaves.</p>
       <p class="rv">Every piece is slow-produced by master craftsmen trained in heritage techniques, using the finest materials, for architects, interior designers, hospitality, corporate spaces and luxury residences.</p>
     </div>
+    <button type="button" class="more link" aria-expanded="false" aria-controls="studio-more">Read more</button>
   </div>
 </div>
 <div class="wrap"><div class="pillars corded">
@@ -279,6 +286,11 @@ addEventListener("pointermove", e => { if (!down) return; const d = e.clientX - 
 addEventListener("pointerup", () => { down = false; rail.style.scrollSnapType = ""; });
 rail.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 rail.addEventListener("dragstart", e => e.preventDefault());
+</script>
+<script>
+/* The studio on phones: the two supporting paragraphs fold behind "Read more". */
+(() => { const btn = document.querySelector(".thesis .more"), box = document.getElementById("studio-more");
+  btn.onclick = () => { const open = box.classList.toggle("open"); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Read less" : "Read more"; }; })();
 </script>
 <script>
 /* Pillars carousel on phones & tablets: [clones][originals][clones] so it loops in both directions without a visible jump. */
