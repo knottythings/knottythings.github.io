@@ -4,7 +4,7 @@ window.KT = {
     {id:"ascend",t:"Ascend",form:"Tapestry",pos:"verb",ph:"/əˈsɛnd/",def:["to move or rise upward","to progress from a lower to a higher state, rank, or position"],w:5,h:7,c:"Oxblood",tone:"#5C1A2A",insp:"pinecone",more:3,
       lede:"A sanctuary of reflection and growth.",
       s:["Drawing inspiration from the pine cone's intrinsic symmetry, each knot mirrors its mesmerizing patterns, encapsulating balance and harmony.","The lotus, symbolizing serenity, is woven into the design, urging reflection. Delicate motifs inspired by jasmine evoke peace and relaxation."]},
-    {id:"swarm",t:"The Swarm",form:"Tapestry",pos:"noun · verb",ph:"/swɔːm/",def:["to move in or form a large, dense group, especially in a busy or active way"],w:6.5,h:5,c:"Natural cord",tone:"#A88B63",insp:"dragonfly",
+    {id:"swarm",more:4,t:"The Swarm",form:"Tapestry",pos:"noun · verb",ph:"/swɔːm/",def:["to move in or form a large, dense group, especially in a busy or active way"],w:6.5,h:5,c:"Natural cord",tone:"#A88B63",insp:"dragonfly",
       lede:"The quiet choreography of flight.",
       s:["Inspired by the delicate geometry of butterfly wings and the structural finesse of dragonflies, each knot traces the rhythm of nature in motion.","Openwork knotting mimics the wing's mesh, fine cords and precise knots capturing lightness in a structurally sound artwork."]},
     {id:"jade",insp:"lattice-vault",t:"Jade",form:"Tapestry",pos:"noun",ph:"/dʒeɪd/",def:["a valuable green-hued stone revered for its symbolism of purity, harmony, and protection in various cultures"],w:6.5,h:5,c:"Sage green",tone:"#6F7D47",
