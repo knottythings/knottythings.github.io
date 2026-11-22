@@ -80,8 +80,10 @@ if (!w) w = tapestries[0];
 const i = tapestries.indexOf(w), prev = tapestries[(i - 1 + tapestries.length) % tapestries.length], next = tapestries[(i + 1) % tapestries.length];
 document.title = `${w.t} — Knotty Things`;
 // Views: room, detail, any extra close-ups (w.more = how many img/<id>-detail-2.jpg, -3.jpg … exist), then the inspiration.
-const shots = [["room", "In situ"], ["detail", "Detail"]]
-  .concat(Array.from({ length: w.more || 0 }, (_, j) => [`detail-${j + 2}`, "Close-up"]))
+// w.detailLast moves the Detail view after the close-ups (just before the inspiration).
+const closeups = Array.from({ length: w.more || 0 }, (_, j) => [`detail-${j + 2}`, "Close-up"]);
+const shots = [["room", "In situ"]]
+  .concat(w.detailLast ? closeups.concat([["detail", "Detail"]]) : [["detail", "Detail"]].concat(closeups))
   .concat(w.insp ? [["insp", "Inspiration"]] : []);
 const src = k => k === "insp" ? `img/${w.insp}.jpg` : `img/${w.id}-${k}.jpg`;
 const altFor = (k, l) => k === "room" ? `${w.t} installed in a room` : k === "insp" ? `Inspiration for ${w.t}` : `${l} of ${w.t}: the knotting and cord`;
