@@ -19,7 +19,7 @@ window.KT = {
     {id:"komyo",t:"Kōmyō",form:"Tapestry",pos:"noun · verb",ph:"/koː.mʲoː/",def:["in Japanese, luminosity, brightness, or inner light","in Zen Buddhism, the awakening of wisdom and compassion"],w:6,h:3.5,c:"Ivory & gold",tone:"#B08A3E",insp:"zen-garden",more:6,
       lede:"Form that reveals more through restraint than ornament.",
       s:["Inspired by the quiet symbolism of Karesansui gardens, the artwork explores the balance between light and shadow. The orbs represent duality and harmony, held in suspension.","Linework echoes raked gravel paths, deliberate and meditative, forming a visual rhythm that reflects clarity and presence."]},
-    {id:"repose",insp:"ripple-curves",t:"Repose",form:"Tapestry",pos:"noun",ph:"/rɪˈpoʊz/",def:["a state of rest, tranquility, or stillness"],w:7,h:5,c:"Ivory",tone:"#D9D0C0",
+    {id:"repose",more:6,insp:"ripple-curves",t:"Repose",form:"Tapestry",pos:"noun",ph:"/rɪˈpoʊz/",def:["a state of rest, tranquility, or stillness"],w:7,h:5,c:"Ivory",tone:"#D9D0C0",
       lede:"A soothing current of calm.",
       s:["A serene work in delicate ivory, embodying a tranquil state of rest. A gentle, flowing wave traverses the artwork, inviting viewers to surrender into a space of peace.","The hypnotic repetition of woven motifs and graceful curves creates an immersive sanctuary where mind and spirit find quietude."]},
     {id:"onda",insp:"rock-strata",t:"Onda",form:"Tapestry",pos:"noun",ph:"/ˈon.da/",def:["Spanish: a small wave or series of waves caused by a slight breeze or an object dropping into water"],w:7,h:5,c:"Earthy beige",tone:"#C4A47F",
