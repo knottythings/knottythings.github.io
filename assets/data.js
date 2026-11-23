@@ -34,7 +34,7 @@ window.KT = {
     {id:"haulm",t:"Haulm",form:"Tapestry",pos:"noun",ph:"/hɔːm/",def:["a slender or elongated structure that supports a plant","stalks or stems"],w:6,h:4,c:"Reed & ivory",tone:"#A88B63",insp:"reed-hands",more:4,
       lede:"The ordinary, uplifted to the extraordinary.",
       s:["Traditionally the stalks of plants left over after a harvest, Haulm hints at persistence and resilience in the face of adversity.","Impeccable symmetry and a play of foreground with background macramé urge the viewer to look beyond the obvious."]},
-    {id:"ivor",insp:"pinaka",t:"Ivor",form:"Tapestry",pos:"noun",ph:"/ˈaɪ.vər/",def:["of Old Norse origin: warrior's bow"],w:6,h:4,c:"Ivory",tone:"#D9D0C0",
+    {id:"ivor",insp:"pinaka",more:7,t:"Ivor",form:"Tapestry",pos:"noun",ph:"/ˈaɪ.vər/",def:["of Old Norse origin: warrior's bow"],w:6,h:4,c:"Ivory",tone:"#D9D0C0",
       lede:"Strength and vitality, drawn as a bow.",
       s:["The bow and arrow hold cultural and spiritual significance across the world, from Vishnu's Sharanga, Shiva's Pinaka and Arjuna's Gandiva to Cupid and Hou Yi.","An energising artwork that infuses a space with strength and resilience, celebrated through complex knots."]},
     {id:"lune",t:"Lune",form:"Tapestry",pos:"noun",ph:"/luːn/",def:["a crescent-shaped figure or a half-moon","pertaining to the moon"],w:7,h:4,c:"Silver grey",tone:"#6B6E72",insp:"moon-phases",
