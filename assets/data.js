@@ -31,7 +31,7 @@ window.KT = {
     {id:"sargasso",t:"Sargasso",form:"Tapestry",pos:"noun",ph:"/sɑːˈɡæs.oʊ/",def:["a brown seaweed that floats in huge masses, sometimes so dense you'd think you could walk on it"],w:4.5,h:5.5,c:"Reed & red",tone:"#8C3A2B",insp:"reeds",more:7,
       lede:"Biophilic warmth that brings the outdoors in.",
       s:["Wild river reeds, indigenous to the Bengal region, have been handpicked for their symmetry and tone. They mimic the mystical sway of kelp.","The macramé is contained within the centre like an enigmatic pathway that urges one to walk on an impossibly dispersed seaweed tangle."]},
-    {id:"haulm",t:"Haulm",form:"Tapestry",pos:"noun",ph:"/hɔːm/",def:["a slender or elongated structure that supports a plant","stalks or stems"],w:6,h:4,c:"Reed & ivory",tone:"#A88B63",insp:"reed-hands",
+    {id:"haulm",t:"Haulm",form:"Tapestry",pos:"noun",ph:"/hɔːm/",def:["a slender or elongated structure that supports a plant","stalks or stems"],w:6,h:4,c:"Reed & ivory",tone:"#A88B63",insp:"reed-hands",more:4,
       lede:"The ordinary, uplifted to the extraordinary.",
       s:["Traditionally the stalks of plants left over after a harvest, Haulm hints at persistence and resilience in the face of adversity.","Impeccable symmetry and a play of foreground with background macramé urge the viewer to look beyond the obvious."]},
     {id:"ivor",insp:"pinaka",t:"Ivor",form:"Tapestry",pos:"noun",ph:"/ˈaɪ.vər/",def:["of Old Norse origin: warrior's bow"],w:6,h:4,c:"Ivory",tone:"#D9D0C0",
