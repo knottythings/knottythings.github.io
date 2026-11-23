@@ -10,7 +10,7 @@ window.KT = {
     {id:"jade",more:5,detailLast:true,insp:"lattice-vault",t:"Jade",form:"Tapestry",pos:"noun",ph:"/dʒeɪd/",def:["a valuable green-hued stone revered for its symbolism of purity, harmony, and protection in various cultures"],w:6.5,h:5,c:"Sage green",tone:"#6F7D47",
       lede:"Prosperity in stillness.",
       s:["A meditation on form and balance, Jade explores the transition from linear to curvilinear through precise knotwork.","The composition is framed by motifs drawn from traditional talismans, grounding the artwork in both structure and meaning."]},
-    {id:"okha",t:"Okha",form:"Tapestry",pos:"noun",ph:"/ˈoʊ.kʰa/",def:["from jharokha: jhar (bells) and okha (window)","a window or opening with decorative elements, like bells"],w:4.5,h:7.5,c:"Oxblood",tone:"#5C1A2A",insp:"jharokha",
+    {id:"okha",t:"Okha",form:"Tapestry",pos:"noun",ph:"/ˈoʊ.kʰa/",def:["from jharokha: jhar (bells) and okha (window)","a window or opening with decorative elements, like bells"],w:4.5,h:7.5,c:"Oxblood",tone:"#5C1A2A",insp:"jharokha",more:4,
       lede:"A window into stillness and structure.",
       s:["Draws from the architectural grace of traditional jharokhas, windows that offered both shelter and perspective. Each chord becomes a frame within a frame.","Bell-inspired curves crown the artwork, while repeated geometric patterns evoke the meditative rhythm of tessellation."]},
     {id:"reef",insp:"coral",t:"Reef",form:"Tapestry",pos:"noun",ph:"/riːf/",def:["a ridge of jagged rock, coral, or sand just above or below the surface of the sea"],w:4.5,h:6.5,c:"Fuchsia",tone:"#B5245E",
