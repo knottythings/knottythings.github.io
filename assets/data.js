@@ -37,7 +37,7 @@ window.KT = {
     {id:"ivor",insp:"pinaka",more:7,t:"Ivor",form:"Tapestry",pos:"noun",ph:"/ˈaɪ.vər/",def:["of Old Norse origin: warrior's bow"],w:6,h:4,c:"Ivory",tone:"#D9D0C0",
       lede:"Strength and vitality, drawn as a bow.",
       s:["The bow and arrow hold cultural and spiritual significance across the world, from Vishnu's Sharanga, Shiva's Pinaka and Arjuna's Gandiva to Cupid and Hou Yi.","An energising artwork that infuses a space with strength and resilience, celebrated through complex knots."]},
-    {id:"lune",t:"Lune",form:"Tapestry",pos:"noun",ph:"/luːn/",def:["a crescent-shaped figure or a half-moon","pertaining to the moon"],w:7,h:4,c:"Silver grey",tone:"#6B6E72",insp:"moon-phases",
+    {id:"lune",more:8,t:"Lune",form:"Tapestry",pos:"noun",ph:"/luːn/",def:["a crescent-shaped figure or a half-moon","pertaining to the moon"],w:7,h:4,c:"Silver grey",tone:"#6B6E72",insp:"moon-phases",
       lede:"The cycle of growth, change and renewal.",
       s:["The translation of linear chords to lunar spheres and crescents involves complex mastery over macramé, with a mystical silvery sheen.","Each phase is linked to a unique energy that can guide intentions, build momentum and facilitate emotional well-being."]},
     {id:"fila-y",more:13,insp:"black-reeds",t:"Fila Y",form:"Tapestry",pos:"noun",ph:"/ˈfi.la/",def:["Latin: thread or line","a row of objects arranged side by side"],w:3.5,h:7,c:"Beige & metal",tone:"#C4A47F",
