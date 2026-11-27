@@ -161,8 +161,7 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
           <div class="f"><label for="tl">Timeline</label><select id="tl" name="timeline"><option>Exploring</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>12+ months</option></select></div>
           <div class="f full"><label for="msg">The story of the place (optional)</label><textarea id="msg" name="message" rows="3"></textarea></div>
         </div>
-        <div id="refslot"></div>
-        <div class="review" id="review" style="margin-top:40px"></div></fieldset>
+                <div class="review" id="review" style="margin-top:40px"></div></fieldset>
 
       <p class="err" id="err" aria-live="polite"></p>
       <div class="nav"><button type="button" class="link" id="back" style="background:none;border:0;border-bottom:1px solid;cursor:pointer">Back</button><button class="btn" type="submit" id="go">Continue <span class="arr">→</span></button></div>
@@ -248,7 +247,6 @@ back.onclick = () => show(Math.max(0, cur - 1));
 const look = form.elements.looking_for, lookbox = document.getElementById("lookbox");
 const bespokeInput = form.querySelector('input[name="work"][value="Bespoke / not sure yet"]');
 form.querySelectorAll('input[name="work"]').forEach(i => i.addEventListener("click", () => {
-  placeRefs(i === bespokeInput);
   if (i === bespokeInput) {
     lookbox.hidden = false; lookbox.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => look.focus({ preventScroll: true }), 400);
@@ -317,14 +315,7 @@ matchBox.addEventListener("click", e => { const b = e.target.closest("button[dat
 const refs = document.getElementById("refs"), picsEl = document.getElementById("pics"), picin = document.getElementById("picin"),
       addpic = document.getElementById("addpic"), picerr = document.getElementById("picerr");
 let shots = [];
-function placeRefs(bespoke) {
-  (bespoke ? lookbox : document.getElementById("refslot")).appendChild(refs);
-  document.getElementById("refsl").textContent = bespoke ? "Show us what you mean (optional)" : "Photos of your space (optional)";
-  document.getElementById("refsn").textContent = bespoke
-    ? "Paste a link you love (Pinterest, Instagram, a website), or add up to 3 photos: a reference, or the wall itself."
-    : "A photo of the wall or room helps us see the light and scale. Add up to 3, or paste a link.";
-}
-placeRefs(false);
+// The references box lives only in the Bespoke route (inside "What are you looking for?"); a collection pick goes straight to the details.
 function drawPics() {
   picsEl.innerHTML = shots.map((d, i) => `<figure><img src="${d}" alt="Your photo ${i + 1}"><button type="button" data-i="${i}" aria-label="Remove photo ${i + 1}">×</button></figure>`).join("");
   addpic.classList.toggle("full", shots.length >= 3); picin.disabled = shots.length >= 3;
