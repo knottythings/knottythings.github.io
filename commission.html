@@ -47,6 +47,15 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 .works .opt input:checked+span img{outline:2px solid var(--oxblood);outline-offset:3px}
 .works .bespoke span{display:flex;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:3/4;height:auto;box-sizing:border-box;border:1px dashed var(--reed);text-align:center;padding:10px}
 .works .bespoke input:checked+span{background:var(--ink);color:var(--bone)}
+/* Bespoke card: a studio pencil sketch, softened into a haze that fades to blank paper: the piece is yet to be drawn */
+.works .dream span{position:relative;justify-content:flex-end;padding-bottom:34px;overflow:hidden;isolation:isolate;border-style:solid;border-color:var(--line)}
+.works .dream i{position:absolute;inset:-12px;z-index:-1;background:url(img/okha-sketch.jpg) center top/cover;filter:blur(1.2px) grayscale(1) contrast(1.35);opacity:.9;transition:opacity .6s,filter .6s}
+.works .dream i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(243,238,230,0) 0%,rgba(243,238,230,.35) 40%,rgba(243,238,230,.85) 62%,var(--bone) 85%)}
+.works .dream:hover i{filter:blur(.4px) grayscale(1) contrast(1.35)}
+.works .dream .ask{font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink-2);margin-top:22px;line-height:1.4}
+.works .dream input:checked+span i{opacity:.18}
+.works .dream input:checked+span i::after{background:linear-gradient(180deg,rgba(26,22,19,.3),var(--ink))}
+.works .dream input:checked+span .ask{color:var(--cord)}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:48px;gap:16px}
 .err{color:var(--oxblood);min-height:1.4em;margin-top:18px;font-size:17px}
 .review{border-top:1px solid var(--line)}
@@ -169,7 +178,7 @@ const pictured = ["billow", "meander"];
 const sculpt = KT.works.filter(w => w.form !== "Tapestry").map(w => pictured.includes(w.id)
   ? `<label class="opt"><input type="radio" name="work" value="${w.t}"${q === w.id || (q === "sculpture" && w.id === "billow") ? " checked" : ""}><span><img src="img/${w.id}-room.jpg" alt="" loading="lazy"><em>${w.t}</em></span></label>`
   : `<label class="opt bespoke"><input type="radio" name="work" value="${w.t}"${q === w.id || (q === "sculpture" && w.id === "billow") ? " checked" : ""}><span>${w.t}<small class="label" style="margin-top:6px;font-size:9px">${w.form}</small></span></label>`);
-document.getElementById("works").innerHTML = `<label class="opt bespoke"><input type="radio" name="work" value="Bespoke / not sure yet"><span>Something bespoke<small class="label" style="margin-top:6px;font-size:9px">Co-create with us</small></span></label>` + sculpt.join("") + opts.join("");
+document.getElementById("works").innerHTML = `<label class="opt bespoke dream"><input type="radio" name="work" value="Bespoke / not sure yet"><span><i aria-hidden="true"></i>Something bespoke<small class="label" style="margin-top:6px;font-size:9px">Co-create with us</small><small class="ask">Your space, your story.<br>Tell us what you see.</small></span></label>` + sculpt.join("") + opts.join("");
 
 const form = document.getElementById("form"), steps = [...form.querySelectorAll("fieldset")], bars = [...document.querySelectorAll(".prog span")];
 const err = document.getElementById("err"), back = document.getElementById("back"), go = document.getElementById("go");
