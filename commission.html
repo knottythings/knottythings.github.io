@@ -61,6 +61,9 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 .review{border-top:1px solid var(--line)}
 .review div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .review .label{color:var(--reed);padding-top:5px}
+.review select{font:inherit;font-size:18px;background:transparent;border:0;border-bottom:1px solid rgba(26,22,19,.3);padding:2px 24px 4px 0;color:var(--ink);border-radius:0;cursor:pointer;max-width:100%;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.review select:focus{outline:0;border-color:var(--ink)}
+.review .sub{display:block;font-size:15px;color:var(--ink-3);margin-top:6px}
 .done{display:none}
 .done.on{display:block;animation:in .8s var(--ease)}
 .done h2{font-size:var(--t-xl);line-height:1;margin-bottom:24px}
@@ -194,15 +197,32 @@ function show(n) {
 }
 const val = n => (form.querySelector(`[name="${n}"]:checked`) || form.elements[n] || {}).value || "";
 function review() {
-  const rows = [["For", val("who")], ["Space", [val("space"), val("city"), val("wall_size")].filter(Boolean).join(" · ")], ["Work", val("work") || "Not chosen yet"]];
-  if (look.value.trim()) rows.push(["Looking for", look.value.trim()]);
-  const nl = (val("links").match(/https?:\/\/\S+/gi) || []).length; if (nl || shots.length || val("describe").trim()) rows.push(["References", [nl ? nl + " link" + (nl > 1 ? "s" : "") : "", shots.length ? shots.length + " photo" + (shots.length > 1 ? "s" : "") : "", val("describe").trim() ? "a description" : ""].filter(Boolean).join(" · ")]);
-  document.getElementById("review").innerHTML = rows.map(([k, v]) => `<div><span class="label">${k}</span><span>${String(v || "—").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])}</span></div>`).join("");
+  // For, Space and Work are editable here: each dropdown changes the answer given in the earlier step.
+  const e = v => String(v || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const pick = (name, label) => {
+    const opts = [...form.querySelectorAll(`input[name="${name}"]`)], now = val(name);
+    return `<select data-sync="${name}" aria-label="${label}"><option value=""${now ? "" : " selected"} disabled>Choose…</option>${opts.map(i =>
+      `<option value="${e(i.value)}"${i.value === now ? " selected" : ""}>${e(i.value === "Bespoke / not sure yet" ? "Something bespoke" : i.value)}</option>`).join("")}</select>`;
+  };
+  const where = [val("city"), val("wall_size")].filter(Boolean).join(" · ");
+  const rows = [["For", pick("who", "Who the work is for")], ["Space", pick("space", "Where the work will live") + (where ? `<small class="sub">${e(where)}</small>` : "")], ["Work", pick("work", "The work")]];
+  if (look.value.trim()) rows.push(["Looking for", e(look.value.trim())]);
+  const nl = (val("links").match(/https?:\/\/\S+/gi) || []).length;
+  if (nl || shots.length || val("describe").trim()) rows.push(["References", e([nl ? nl + " link" + (nl > 1 ? "s" : "") : "", shots.length ? shots.length + " photo" + (shots.length > 1 ? "s" : "") : "", val("describe").trim() ? "a description" : ""].filter(Boolean).join(" · "))]);
+  document.getElementById("review").innerHTML = rows.map(([k, v]) => `<div><span class="label">${k}</span><span>${v}</span></div>`).join("");
 }
+document.getElementById("review").addEventListener("change", ev => {
+  const sel = ev.target.closest("select[data-sync]"); if (!sel) return;
+  const r = [...form.querySelectorAll(`input[name="${sel.dataset.sync}"]`)].find(i => i.value === sel.value);
+  if (r) r.checked = true;   // set quietly: no jump between steps
+  review();
+});
 function valid() {
   if (cur === 0 && !val("who")) return "Choose who the work is for.";
   if (cur === 1 && !val("space")) return "Choose where the work will live.";
   if (cur === 2 && bespokeInput.checked && !look.value.trim()) return "Tell us a little about what you are looking for.";
+  if (cur === 3 && !val("who")) return "Choose who the work is for, in the summary below.";
+  if (cur === 3 && !val("space")) return "Choose where the work will live, in the summary below.";
   if (cur === 3) { const nm = form.elements.name, em = form.elements.email; if (!nm.value.trim()) return "Please add your name."; if (!em.checkValidity() || !em.value) return "Please add a valid email."; }
   return "";
 }
