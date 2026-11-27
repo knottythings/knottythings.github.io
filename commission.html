@@ -59,6 +59,16 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 @media (max-width:960px){.page{grid-template-columns:1fr}.side{position:relative;height:auto;min-height:60vh;gap:40px}.works{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.opts,.fields{grid-template-columns:1fr}.works{grid-template-columns:1fr 1fr}.review div{grid-template-columns:1fr;gap:2px}}
 .lookbox{margin-top:44px;max-width:640px}.lookbox textarea{width:100%;margin-top:14px;font:inherit;font-size:18px;line-height:1.5;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;resize:vertical;color:var(--ink)}.lookbox textarea:focus{outline:0;border-color:var(--ink)}
+.match{margin-top:28px}.match:empty{display:none}
+.match .mh{font-size:15px;color:var(--ink-2);margin:0 0 14px}
+.match .mc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.match button{all:unset;cursor:pointer;display:block}
+.match button img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:opacity .3s}
+.match button:hover img,.match button:focus-visible img{opacity:.85}
+.match button:focus-visible{outline:1px solid var(--brass);outline-offset:3px}
+.match b{display:block;font-weight:400;font-size:17px;margin-top:8px}
+.match small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:4px;line-height:1.6}
+@media (max-width:560px){.match .mc{grid-template-columns:1fr 1fr}}
 .bespoke-note{margin:12px 0 0;color:var(--ink-2);max-width:52ch}
 </style>
 </head>
@@ -103,6 +113,7 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
           <label for="look" class="label">What are you looking for?</label>
           <p class="bespoke-note">Tell us in your own words. Our design team will read this and get back to you personally to shape the piece with you.</p>
           <textarea id="look" name="looking_for" rows="5" placeholder="The space, the feeling, a size or colour in mind, anything that helps us begin."></textarea>
+          <div class="match" id="match" aria-live="polite"></div>
         </div></fieldset>
 
       <fieldset data-step="4"><span class="stepname label">Step 4 of 4 · Details</span><legend>How can we reach you?</legend>
@@ -149,7 +160,7 @@ function show(n) {
 const val = n => (form.querySelector(`[name="${n}"]:checked`) || form.elements[n] || {}).value || "";
 function review() {
   const rows = [["For", val("who")], ["Space", [val("space"), val("city"), val("wall_size")].filter(Boolean).join(" · ")], ["Work", val("work") || "Not chosen yet"]];
-  if (bespokeInput.checked && look.value.trim()) rows.push(["Looking for", look.value.trim()]);
+  if (look.value.trim()) rows.push(["Looking for", look.value.trim()]);
   document.getElementById("review").innerHTML = rows.map(([k, v]) => `<div><span class="label">${k}</span><span>${String(v || "—").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])}</span></div>`).join("");
 }
 function valid() {
@@ -165,7 +176,7 @@ form.onsubmit = e => {
   if (cur < steps.length - 1) { show(cur + 1); scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (form.elements.website.value) return; // bots fill the hidden field
   const data = { who: val("who"), space: val("space"), city: val("city"), wall_size: val("wall_size"), artwork: val("work") || "Bespoke / not sure yet",
-    name: val("name"), email: val("email"), phone: val("phone"), timeline: val("timeline"), message: [bespokeInput.checked && look.value.trim() ? "Looking for: " + look.value.trim() : "", val("message")].filter(Boolean).join("\n\n") };
+    name: val("name"), email: val("email"), phone: val("phone"), timeline: val("timeline"), message: [look.value.trim() ? "Looking for: " + look.value.trim() : "", val("message")].filter(Boolean).join("\n\n") };
   go.disabled = true; go.innerHTML = 'Sending…';
   KTsend("commission", data).then(() => {
     form.hidden = true; document.querySelector(".prog").hidden = true; document.getElementById("done").classList.add("on");
@@ -175,6 +186,7 @@ form.onsubmit = e => {
   });
 };
 back.onclick = () => show(Math.max(0, cur - 1));
+
 // "Something bespoke" opens a box in step 3 to write what they are looking for, then Continue leads to the details.
 // Picking an artwork goes straight to the details form.
 const look = form.elements.looking_for, lookbox = document.getElementById("lookbox");
@@ -189,6 +201,60 @@ form.querySelectorAll('input[name="work"]').forEach(i => i.addEventListener("cli
     setTimeout(() => form.elements.name.focus({ preventScroll: true }), 400);
   }
 }));
+// ── Match their words to the collection. Uses only what the site already says about each work
+// (name, form, colour, size, materials, meaning, story, inspiration). Every match shows why.
+const STOP = new Set("a an and the of to in for on with without from into at by or but our my we you your i me it its is are be was were this that these those there here some any very really just also more most less much many have has had want wants wanted would like looking look need needs something piece pieces artwork artworks art work works wall walls room rooms space spaces home house place office please thank thanks kind kinds sort maybe perhaps around about feel feeling made make making macrame knotty things tapestry tapestries inspire inspired inspiration love loved tone tones style colour colours color colors large big huge small compact tall wide".split(" "));
+const stem = w => w.length < 5 ? w.replace(/s$/, "") : w.replace(/ies$/, "y").replace(/(ing|ed|es|s)$/, "");
+const plain = t => (t.toLowerCase().match(/[a-z]+/g) || []).filter(w => w.length > 2 && !STOP.has(w));
+const words = t => plain(t).map(stem);
+// everyday words → the words the collection itself uses
+const SYN = {
+  colour: { red:"oxblood red terra", maroon:"oxblood", burgundy:"oxblood", wine:"oxblood", crimson:"oxblood red", green:"green sage jade", olive:"sage green", sage:"sage", emerald:"jade green", gold:"gold", golden:"gold", yellow:"gold", mustard:"gold", grey:"grey silver charcoal", gray:"grey silver charcoal", silver:"silver", charcoal:"charcoal", black:"charcoal", white:"ivory", cream:"ivory", ivory:"ivory", offwhite:"ivory", beige:"beige", natural:"natural beige", neutral:"natural beige ivory", tan:"tan", brown:"tan earthy", earthy:"earthy terra", nude:"beige", pink:"fuchsia", fuchsia:"fuchsia", magenta:"fuchsia", terracotta:"terra", rust:"terra", orange:"terra", metal:"metal", metallic:"metal silver gold" },
+  idea: { ceiling:"ceiling suspended installation", suspended:"suspended ceiling", hanging:"suspended", installation:"installation", lobby:"installation", atrium:"ceiling installation", sculpture:"sculpture", sculptural:"sculpture", calm:"serenity peace stillness", peaceful:"peace serenity stillness", serene:"serenity", zen:"zen", meditative:"meditative meditation", quiet:"stillness", nature:"nature", natural:"nature", flower:"lotus jasmine", floral:"lotus jasmine", sea:"coral reef", ocean:"coral reef", water:"river ripple coral", wave:"wave ripple", waves:"wave ripple", river:"river reed", moon:"moon lune", geometric:"geometry geometric", geometry:"geometry", lines:"line lines", architecture:"architectural", window:"window jharokha", egypt:"hieroglyph egyptian", egyptian:"hieroglyph egyptian", hieroglyph:"hieroglyph", indian:"india", japanese:"japanese zen" }
+};
+// specific themes count as much as a colour
+const STRONG = new Set("ceiling suspended installation atrium sculpture sculptural sea ocean moon window egypt egyptian hieroglyph japanese zen flower floral".split(" "));
+const pool = KT.works.map(w => {
+  const text = [w.t, w.form, w.c, (w.def || []).join(" "), w.lede || "", (w.s || []).join(" "), (w.insp || "").replace(/-/g, " "), (KT.materials || {})[w.id] || ""].join(" ");
+  return { w, bag: new Set(words(text)), title: new Set(words(w.t)) };
+});
+const ft = n => (n % 1 ? n.toFixed(1) : n) + " ft";
+function matchWorks(text) {
+  const raw = (text.toLowerCase().match(/[a-z]+/g) || []);
+  const said = new Map(plain(text).map(w => [stem(w), w])); const mine = [...said.keys()];
+  const num = text.match(/(\d+(?:\.\d+)?)\s*(?:ft|feet|foot|')/i);
+  const big = /\b(large|big|huge|grand|statement|tall|double.height|massive)\b/i.test(text), small = /\b(small|compact|little|petite)\b/i.test(text);
+  const wide = /\b(wide|horizontal|landscape|long|sofa|bed|console|headboard)\b/i.test(text), tall = /\b(tall|vertical|portrait|narrow|column|stair)\b/i.test(text);
+  return pool.map(({ w, bag, title }) => {
+    let score = 0; const why = [];
+    for (const m of mine) {
+      if (title.has(m)) { score += 6; why.push(w.t); continue; }
+      const o = said.get(m), syn = SYN.colour[o] || SYN.idea[o] || SYN.colour[m] || SYN.idea[m];
+      if (syn) { const hit = syn.split(" ").map(stem).find(x => bag.has(x)); if (hit) { score += (SYN.colour[o] || SYN.colour[m] || STRONG.has(o)) ? 3 : 2; why.push(o); continue; } }
+      if (bag.has(m)) { score += 1; why.push(o); }
+    }
+    if (w.form === "Tapestry") {
+      const area = w.w * w.h;
+      if (num) { const n = +num[1]; if (Math.abs(Math.max(w.w, w.h) - n) <= 1.5) { score += 2; why.push(`${ft(w.w)} × ${ft(w.h)}`); } }
+      if (big && area >= 30) { score += 1; why.push("large scale"); }
+      if (small && area < 20) { score += 1; why.push("compact"); }
+      if (wide && w.w > w.h) { score += 1; why.push("landscape"); }
+      if (tall && w.h > w.w) { score += 1; why.push("portrait"); }
+    }
+    return { w, score, why: [...new Set(why)].slice(0, 4) };
+  }).filter(r => r.score >= 2 && r.why.length).sort((a, b) => b.score - a.score).slice(0, 3);
+}
+const matchBox = document.getElementById("match"); let mt;
+look.addEventListener("input", () => { clearTimeout(mt); mt = setTimeout(() => {
+  const t = look.value.trim();
+  if (words(t).length < 2) { matchBox.innerHTML = ""; return; }
+  const found = matchWorks(t);
+  matchBox.innerHTML = found.length
+    ? `<p class="mh">From the collection, closest to your words. Choose one to start from it, or carry on and we'll create something new.</p><div class="mc">${found.map(r => `<button type="button" data-v="${r.w.t}"><img src="img/${r.w.id}-room.jpg" alt="${r.w.t}" loading="lazy"><b>${r.w.t}</b><small>Because: ${r.why.join(" · ")}</small></button>`).join("")}</div>`
+    : `<p class="mh">Nothing in the collection matches these words yet. That's fine: continue, and your brief goes straight to the studio at contact@theknottythings.com, and the design team will begin something made for you.</p>`;
+}, 350); });
+matchBox.addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return;
+  const r = [...form.querySelectorAll('input[name="work"]')].find(i => i.value === b.dataset.v); if (r) { r.checked = true; r.click(); } });
 show(0);
 </script>
 </body>
