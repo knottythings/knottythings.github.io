@@ -61,8 +61,8 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 .review{border-top:1px solid var(--line)}
 .review div{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .review .label{color:var(--reed);padding-top:5px}
-.review select{font:inherit;font-size:18px;background:transparent;border:0;border-bottom:1px solid rgba(26,22,19,.3);padding:2px 24px 4px 0;color:var(--ink);border-radius:0;cursor:pointer;max-width:100%;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
-.review select:focus{outline:0;border-color:var(--ink)}
+.review select{font:inherit;font-size:18px;background:transparent;border:0;padding:2px 24px 4px 0;color:var(--ink);border-radius:0;cursor:pointer;max-width:100%;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.review select:focus-visible{outline:1px solid var(--brass);outline-offset:4px}
 .review .sub{display:block;font-size:15px;color:var(--ink-3);margin-top:6px}
 .done{display:none}
 .done.on{display:block;animation:in .8s var(--ease)}
