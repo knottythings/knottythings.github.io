@@ -58,7 +58,8 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 .done h2 em{color:var(--oxblood)}
 @media (max-width:960px){.page{grid-template-columns:1fr}.side{position:relative;height:auto;min-height:60vh;gap:40px}.works{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.opts,.fields{grid-template-columns:1fr}.works{grid-template-columns:1fr 1fr}.review div{grid-template-columns:1fr;gap:2px}}
-.bespoke-note{margin:0 0 18px;color:var(--ink-2);max-width:52ch}
+.lookbox{margin-top:44px;max-width:640px}.lookbox textarea{width:100%;margin-top:14px;font:inherit;font-size:18px;line-height:1.5;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;resize:vertical;color:var(--ink)}.lookbox textarea:focus{outline:0;border-color:var(--ink)}
+.bespoke-note{margin:12px 0 0;color:var(--ink-2);max-width:52ch}
 </style>
 </head>
 <body data-page="commission" data-solid>
@@ -97,7 +98,12 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
         </div></fieldset>
 
       <fieldset data-step="3"><span class="stepname label">Step 3 of 4 · The work</span><legend>A work from the collection, or something new?</legend>
-        <div class="works" id="works"></div></fieldset>
+        <div class="works" id="works"></div>
+        <div class="lookbox" id="lookbox" hidden>
+          <label for="look" class="label">What are you looking for?</label>
+          <p class="bespoke-note">Tell us in your own words. Our design team will read this and get back to you personally to shape the piece with you.</p>
+          <textarea id="look" name="looking_for" rows="5" placeholder="The space, the feeling, a size or colour in mind, anything that helps us begin."></textarea>
+        </div></fieldset>
 
       <fieldset data-step="4"><span class="stepname label">Step 4 of 4 · Details</span><legend>How can we reach you?</legend>
         <div class="fields" style="margin-top:0">
@@ -105,7 +111,7 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
           <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email"></div>
           <div class="f"><label for="ph">Phone (optional)</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
           <div class="f"><label for="tl">Timeline</label><select id="tl" name="timeline"><option>Exploring</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>12+ months</option></select></div>
-          <div class="f full"><p class="bespoke-note" id="bnote" hidden>Our design team will read this and get back to you personally to shape the piece with you.</p><label for="msg" id="msgl">The story of the place (optional)</label><textarea id="msg" name="message" rows="3"></textarea></div>
+          <div class="f full"><label for="msg">The story of the place (optional)</label><textarea id="msg" name="message" rows="3"></textarea></div>
         </div>
         <div class="review" id="review" style="margin-top:40px"></div></fieldset>
 
@@ -143,12 +149,14 @@ function show(n) {
 const val = n => (form.querySelector(`[name="${n}"]:checked`) || form.elements[n] || {}).value || "";
 function review() {
   const rows = [["For", val("who")], ["Space", [val("space"), val("city"), val("wall_size")].filter(Boolean).join(" · ")], ["Work", val("work") || "Not chosen yet"]];
-  document.getElementById("review").innerHTML = rows.map(([k, v]) => `<div><span class="label">${k}</span><span>${v || "—"}</span></div>`).join("");
+  if (bespokeInput.checked && look.value.trim()) rows.push(["Looking for", look.value.trim()]);
+  document.getElementById("review").innerHTML = rows.map(([k, v]) => `<div><span class="label">${k}</span><span>${String(v || "—").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])}</span></div>`).join("");
 }
 function valid() {
   if (cur === 0 && !val("who")) return "Choose who the work is for.";
   if (cur === 1 && !val("space")) return "Choose where the work will live.";
-  if (cur === 3) { const nm = form.elements.name, em = form.elements.email; if (!nm.value.trim()) return "Please add your name."; if (!em.checkValidity() || !em.value) return "Please add a valid email."; if (bespokeInput.checked && !msg.value.trim()) return "Tell us a little about what you are looking for."; }
+  if (cur === 2 && bespokeInput.checked && !look.value.trim()) return "Tell us a little about what you are looking for.";
+  if (cur === 3) { const nm = form.elements.name, em = form.elements.email; if (!nm.value.trim()) return "Please add your name."; if (!em.checkValidity() || !em.value) return "Please add a valid email."; }
   return "";
 }
 form.addEventListener("change", () => { err.textContent = ""; });
@@ -157,7 +165,7 @@ form.onsubmit = e => {
   if (cur < steps.length - 1) { show(cur + 1); scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (form.elements.website.value) return; // bots fill the hidden field
   const data = { who: val("who"), space: val("space"), city: val("city"), wall_size: val("wall_size"), artwork: val("work") || "Bespoke / not sure yet",
-    name: val("name"), email: val("email"), phone: val("phone"), timeline: val("timeline"), message: val("message") };
+    name: val("name"), email: val("email"), phone: val("phone"), timeline: val("timeline"), message: [bespokeInput.checked && look.value.trim() ? "Looking for: " + look.value.trim() : "", val("message")].filter(Boolean).join("\n\n") };
   go.disabled = true; go.innerHTML = 'Sending…';
   KTsend("commission", data).then(() => {
     form.hidden = true; document.querySelector(".prog").hidden = true; document.getElementById("done").classList.add("on");
@@ -167,20 +175,19 @@ form.onsubmit = e => {
   });
 };
 back.onclick = () => show(Math.max(0, cur - 1));
-// "Something bespoke": go straight to the details step, where the message box asks what they are looking for
-const msg = form.elements.message, msgl = document.getElementById("msgl"), bnote = document.getElementById("bnote");
-function bespokeMode(on) {
-  bnote.hidden = !on;
-  msgl.textContent = on ? "What are you looking for?" : "The story of the place (optional)";
-  msg.placeholder = on ? "The space, the feeling, a size or colour in mind, anything that helps us begin." : "";
-  msg.rows = on ? 5 : 3;
-}
+// "Something bespoke" opens a box in step 3 to write what they are looking for, then Continue leads to the details.
+// Picking an artwork goes straight to the details form.
+const look = form.elements.looking_for, lookbox = document.getElementById("lookbox");
 const bespokeInput = form.querySelector('input[name="work"][value="Bespoke / not sure yet"]');
-// any choice in step 3 (an artwork or "Something bespoke") opens the same details form; only the message box wording changes
 form.querySelectorAll('input[name="work"]').forEach(i => i.addEventListener("click", () => {
-  const b = i === bespokeInput; bespokeMode(b); show(steps.length - 1);
-  document.querySelector(".main").scrollIntoView({ behavior: "smooth" });
-  setTimeout(() => (b ? msg : form.elements.name).focus({ preventScroll: true }), 400);
+  if (i === bespokeInput) {
+    lookbox.hidden = false; lookbox.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => look.focus({ preventScroll: true }), 400);
+  } else {
+    lookbox.hidden = true; show(steps.length - 1);
+    document.querySelector(".main").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => form.elements.name.focus({ preventScroll: true }), 400);
+  }
 }));
 show(0);
 </script>
