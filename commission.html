@@ -45,7 +45,7 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 .works .opt em{display:block;font-style:normal;padding:8px 2px 0}
 .works .opt input:checked+span{background:none;color:var(--ink)}
 .works .opt input:checked+span img{outline:2px solid var(--oxblood);outline-offset:3px}
-.works .bespoke span{display:flex;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:3/4;border:1px dashed var(--reed);text-align:center;padding:10px}
+.works .bespoke span{display:flex;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:3/4;height:auto;box-sizing:border-box;border:1px dashed var(--reed);text-align:center;padding:10px}
 .works .bespoke input:checked+span{background:var(--ink);color:var(--bone)}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:48px;gap:16px}
 .err{color:var(--oxblood);min-height:1.4em;margin-top:18px;font-size:17px}
@@ -124,7 +124,11 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 <script>
 const q = new URLSearchParams(location.search).get("work");
 const opts = KT.works.filter(w => w.form === "Tapestry").map(w => `<label class="opt"><input type="radio" name="work" value="${w.t}"${q === w.id ? " checked" : ""}><span><img src="img/${w.id}-room.jpg" alt="" loading="lazy"><em>${w.t}</em></span></label>`);
-const sculpt = KT.works.filter(w => w.form !== "Tapestry").map(w => `<label class="opt bespoke"><input type="radio" name="work" value="${w.t}"${q === w.id || (q === "sculpture" && w.id === "billow") ? " checked" : ""}><span>${w.t}<small class="label" style="margin-top:6px;font-size:9px">${w.form}</small></span></label>`);
+// sculptures/installations with a photo get the same image card as the tapestries; the rest stay as dashed name cards
+const pictured = ["billow"];
+const sculpt = KT.works.filter(w => w.form !== "Tapestry").map(w => pictured.includes(w.id)
+  ? `<label class="opt"><input type="radio" name="work" value="${w.t}"${q === w.id || (q === "sculpture" && w.id === "billow") ? " checked" : ""}><span><img src="img/${w.id}-room.jpg" alt="" loading="lazy"><em>${w.t}</em></span></label>`
+  : `<label class="opt bespoke"><input type="radio" name="work" value="${w.t}"${q === w.id || (q === "sculpture" && w.id === "billow") ? " checked" : ""}><span>${w.t}<small class="label" style="margin-top:6px;font-size:9px">${w.form}</small></span></label>`);
 document.getElementById("works").innerHTML = `<label class="opt bespoke"><input type="radio" name="work" value="Bespoke / not sure yet"${q ? "" : " checked"}><span>Something bespoke<small class="label" style="margin-top:6px;font-size:9px">Co-create with us</small></span></label>` + sculpt.join("") + opts.join("");
 
 const form = document.getElementById("form"), steps = [...form.querySelectorAll("fieldset")], bars = [...document.querySelectorAll(".prog span")];
