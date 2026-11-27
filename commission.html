@@ -143,6 +143,7 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
             <div class="pics" id="pics"></div>
             <label class="addpic" id="addpic"><input type="file" id="picin" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple><span>+ Add photos</span></label>
             <p class="picerr" id="picerr" aria-live="polite"></p>
+            <div class="f full" style="margin-top:28px"><label for="dsc">No link or photo? Describe it instead</label><textarea id="dsc" name="describe" rows="3" placeholder="A place you saw, a texture you touched, a colour you remember…"></textarea></div>
           </div>
         </div></fieldset>
 
@@ -192,7 +193,7 @@ const val = n => (form.querySelector(`[name="${n}"]:checked`) || form.elements[n
 function review() {
   const rows = [["For", val("who")], ["Space", [val("space"), val("city"), val("wall_size")].filter(Boolean).join(" · ")], ["Work", val("work") || "Not chosen yet"]];
   if (look.value.trim()) rows.push(["Looking for", look.value.trim()]);
-  const nl = (val("links").match(/https?:\/\/\S+/gi) || []).length; if (nl || shots.length) rows.push(["References", [nl ? nl + " link" + (nl > 1 ? "s" : "") : "", shots.length ? shots.length + " photo" + (shots.length > 1 ? "s" : "") : ""].filter(Boolean).join(" · ")]);
+  const nl = (val("links").match(/https?:\/\/\S+/gi) || []).length; if (nl || shots.length || val("describe").trim()) rows.push(["References", [nl ? nl + " link" + (nl > 1 ? "s" : "") : "", shots.length ? shots.length + " photo" + (shots.length > 1 ? "s" : "") : "", val("describe").trim() ? "a description" : ""].filter(Boolean).join(" · ")]);
   document.getElementById("review").innerHTML = rows.map(([k, v]) => `<div><span class="label">${k}</span><span>${String(v || "—").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])}</span></div>`).join("");
 }
 function valid() {
@@ -208,7 +209,7 @@ form.onsubmit = e => {
   if (cur < steps.length - 1) { show(cur + 1); scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (form.elements.website.value) return; // bots fill the hidden field
   const data = { who: val("who"), space: val("space"), city: val("city"), wall_size: val("wall_size"), artwork: val("work") || "Bespoke / not sure yet",
-    name: val("name"), email: val("email"), phone: val("phone"), timeline: val("timeline"), links: val("links"), ...photoFields(), message: [look.value.trim() ? "Looking for: " + look.value.trim() : "", val("message")].filter(Boolean).join("\n\n") };
+    name: val("name"), email: val("email"), phone: val("phone"), timeline: val("timeline"), links: val("links"), ...photoFields(), message: [look.value.trim() ? "Looking for: " + look.value.trim() : "", val("describe").trim() ? "Described: " + val("describe").trim() : "", val("message")].filter(Boolean).join("\n\n") };
   go.disabled = true; go.innerHTML = 'Sending…';
   KTsend("commission", data).then(() => {
     form.hidden = true; document.querySelector(".prog").hidden = true; document.getElementById("done").classList.add("on");
