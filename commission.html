@@ -81,6 +81,7 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 .addpic input:focus-visible+span{outline:1px solid var(--brass);outline-offset:4px}
 .addpic.full span{opacity:.4;cursor:default}
 .picerr{color:var(--oxblood);font-size:14px;margin:10px 0 0}.picerr:empty{display:none}
+.affirm{font-style:italic;font-size:19px;line-height:1.45;color:var(--oxblood);margin:18px 0 0;max-width:46ch;opacity:0;transition:opacity .8s}.affirm.on{opacity:1}.affirm:empty{display:none}
 .match{margin-top:28px}.match:empty{display:none}
 .match .mh{font-size:15px;color:var(--ink-2);margin:0 0 14px}
 .match .mc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -135,12 +136,14 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
           <label for="look" class="label">What are you looking for?</label>
           <p class="bespoke-note">Tell us in your own words. Our design team will read this and get back to you personally to shape the piece with you.</p>
           <textarea id="look" name="looking_for" rows="5" placeholder="The space, the feeling, a size or colour in mind, anything that helps us begin."></textarea>
+          <p class="affirm" id="affirm" aria-live="polite"></p>
           <div class="match" id="match" aria-live="polite"></div>
           <div class="refs" id="refs">
             <span class="label" id="refsl">Show us what you mean (optional)</span>
             <p class="bespoke-note" id="refsn">Paste a link you love (Pinterest, Instagram, a website), or add up to 3 photos: a reference, or the wall itself.</p>
             <div class="f full" style="margin-top:18px"><label for="lnk">Links</label><textarea id="lnk" name="links" rows="2" placeholder="https://…"></textarea></div>
             <div class="pics" id="pics"></div>
+            <p class="affirm" id="affirm2" aria-live="polite"></p>
             <label class="addpic" id="addpic"><input type="file" id="picin" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple><span>+ Add photos</span></label>
             <p class="picerr" id="picerr" aria-live="polite"></p>
             <div class="f full" style="margin-top:28px"><label for="dsc">No link or photo? Describe it instead</label><textarea id="dsc" name="describe" rows="3" placeholder="A place you saw, a texture you touched, a colour you remember…"></textarea></div>
@@ -163,8 +166,8 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
     </form>
     <div class="done" id="done" role="status">
       <span class="label" style="color:var(--reed)">Received</span>
-      <h2 style="margin-top:18px">Thank you.<br><em>The threads are in motion.</em></h2>
-      <p class="muted" style="max-width:46ch">Your brief has reached the studio. A member of the team will reply to you personally.</p>
+      <h2 style="margin-top:18px" id="doneh">Thank you.<br><em>The threads are in motion.</em></h2>
+      <p class="muted" style="max-width:52ch" id="donep">Your brief has reached the studio. A member of the team will reply to you personally.</p>
       <a class="btn ghost" href="collection.html" style="margin-top:30px">Return to the collection</a>
     </div>
   </main>
@@ -212,7 +215,7 @@ form.onsubmit = e => {
     name: val("name"), email: val("email"), phone: val("phone"), timeline: val("timeline"), links: val("links"), ...photoFields(), message: [look.value.trim() ? "Looking for: " + look.value.trim() : "", val("describe").trim() ? "Described: " + val("describe").trim() : "", val("message")].filter(Boolean).join("\n\n") };
   go.disabled = true; go.innerHTML = 'Sending…';
   KTsend("commission", data).then(() => {
-    form.hidden = true; document.querySelector(".prog").hidden = true; document.getElementById("done").classList.add("on");
+    form.hidden = true; document.querySelector(".prog").hidden = true; thanks(); document.getElementById("done").classList.add("on"); setTimeout(() => document.getElementById("done").scrollIntoView({ behavior: "smooth", block: "center" }), 50);
   }).catch(() => {
     go.disabled = false; go.innerHTML = 'Send the brief <span class="arr">→</span>';
     err.innerHTML = 'Sorry, the brief didn\'t send. Please try again, or email <a href="mailto:contact@theknottythings.com" style="border-bottom:1px solid">contact@theknottythings.com</a>.';
@@ -331,6 +334,34 @@ picin.onchange = async () => {
   drawPics();
 };
 const photoFields = () => Object.fromEntries(shots.map((d, i) => ["photo" + (i + 1), d]));
+// ── Recognition: honest, specific affirmation of the visitor's eye. No numbers, no pressure: their own words, reflected back.
+const affirm = document.getElementById("affirm"), affirm2 = document.getElementById("affirm2");
+const say = (el, t) => { if (el.textContent === t) return; el.classList.remove("on"); el.textContent = t; if (t) requestAnimationFrame(() => el.classList.add("on")); };
+look.addEventListener("input", () => { clearTimeout(look._a); look._a = setTimeout(() => {
+  const t = look.value.trim(), n = (t.match(/\S+/g) || []).length;
+  if (n < 6) { say(affirm, ""); return; }
+  const keys = [...new Set(plain(t).filter(w => SYN.colour[w] || SYN.idea[w]))].slice(0, 3);
+  const echo = keys.length ? keys.map((w, i) => i ? w : w[0].toUpperCase() + w.slice(1)).join(", ") + ". " : "";
+  say(affirm, echo + "You already see the feeling you want. Very few people can look at a space and see what it could become. You do.");
+}, 700); });
+function refAffirm() {
+  const hasLink = /https?:\/\/\S+/i.test(val("links")), d = (val("describe").match(/\S+/g) || []).length;
+  say(affirm2, shots.length || hasLink ? "Good eye. This tells us more than a page of words."
+    : d >= 6 ? "Beautifully put. That is how every piece we make begins: with someone who notices." : "");
+}
+["links", "describe"].forEach(n => form.elements[n].addEventListener("input", () => { clearTimeout(refAffirm._t); refAffirm._t = setTimeout(refAffirm, 600); }));
+new MutationObserver(refAffirm).observe(picsEl, { childList: true });
+function thanks() {
+  const h = document.getElementById("doneh"), p = document.getElementById("donep"), w = val("work");
+  if (!w || w === "Bespoke / not sure yet") {
+    h.innerHTML = "Your idea is on the studio table.<br><em>And it is yours alone.</em>";
+    p.textContent = "What you described doesn't exist anywhere yet, and that is exactly why it is worth making. It takes a rare eye to see a space this way, through design, art, craft and tradition, whether or not anyone has told you so. A member of the studio will read your brief personally and write back to you.";
+  } else {
+    const esc = w.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    h.innerHTML = `${esc}, for your space.<br><em>A rare choice.</em>`;
+    p.textContent = "Few people choose a piece the way you just did: for what it says about how they see the world. It takes an eye for craft and tradition, and you have it. Your brief has reached the studio, and a member of the team will reply to you personally.";
+  }
+}
 show(0);
 </script>
 </body>
