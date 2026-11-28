@@ -84,7 +84,8 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 .addpic input:focus-visible+span{outline:1px solid var(--brass);outline-offset:4px}
 .addpic.full span{opacity:.4;cursor:default}
 .picerr{color:var(--oxblood);font-size:14px;margin:10px 0 0}.picerr:empty{display:none}
-.need{color:var(--oxblood);font-size:15px;margin:8px 0 0}
+.need{color:var(--oxblood);font-size:15px;margin:8px 0 0;opacity:0;transform:translateY(-3px);transition:opacity .6s ease,transform .6s ease}.need.on{opacity:1;transform:none}
+.f textarea,.f input,.lookbox textarea,#review select{transition:border-color .6s ease}
 .needs textarea,.needs input:not([type=radio]),.needs select{border-bottom-color:var(--oxblood)!important}
 .opts.needs .opt span{border-color:rgba(90,24,40,.45)}
 .nudge{font-size:15px;color:var(--ink-3);margin:10px 0 0;max-width:52ch;transition:opacity .6s}.nudge.gone{opacity:0;height:0;margin:0;overflow:hidden}
@@ -239,8 +240,8 @@ function valid() {
 function glide(to, done) {
   const from = scrollY, dist = to - from;
   if (Math.abs(dist) < 4) { done(); return; }
-  const dur = Math.min(1400, 650 + Math.abs(dist) * 0.25), t0 = performance.now();
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // ease-in-out: slow → fast → settle
+  const dur = Math.min(1500, 900 + Math.abs(dist) * 0.2), t0 = performance.now();
+  const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;   // gentle ease-in-out: unhurried start, soft landing
   let stop = false; const halt = () => { stop = true; };
   ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, halt, { once: true, passive: true }));
   (function step(now) {
@@ -252,11 +253,10 @@ function glide(to, done) {
 }
 // Point at the missing field: scroll to it, put the cursor in it, and say what is needed right underneath.
 function needs([msg, el]) {
-  err.textContent = msg;
+  err.textContent = "";
   document.querySelectorAll(".need").forEach(n => n.remove()); document.querySelectorAll(".needs").forEach(n => n.classList.remove("needs"));
   if (!el) return;
   const box = el.closest(".f, .lookbox, .opts, #review div") || el;
-  box.classList.add("needs");
   const note = document.createElement("p"); note.className = "need"; note.setAttribute("role", "alert"); note.textContent = msg;
   (el.tagName === "TEXTAREA" || el.tagName === "INPUT" && el.type !== "radio" ? el : box).insertAdjacentElement("afterend", note);
   // Glide to the field: starts slowly, gathers speed, then settles on it (our own animation, so a click can't cancel it;
@@ -264,10 +264,10 @@ function needs([msg, el]) {
   const target = el.type === "radio" ? box : el;
   const r = target.getBoundingClientRect();
   const to = Math.max(0, scrollY + r.top - Math.max(120, (innerHeight - r.height) / 2));
-  const mode = new URLSearchParams(location.search).get("scroll");   // preview only: ?scroll=old or ?scroll=jump to compare
-  if (mode === "old") { target.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el.focus({ preventScroll: true }), 350); }
-  else if (mode === "jump" || matchMedia("(prefers-reduced-motion: reduce)").matches) { scrollTo({ top: to, behavior: "instant" }); el.focus({ preventScroll: true }); }
-  else glide(to, () => el.focus({ preventScroll: true }));
+  // One thing at a time: glide, then the line and note fade in, then the cursor.
+  const arrive = () => { box.classList.add("needs"); note.classList.add("on"); setTimeout(() => el.focus({ preventScroll: true }), 250); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { scrollTo({ top: to, behavior: "instant" }); arrive(); }
+  else glide(to, arrive);
   const clear = () => { note.remove(); box.classList.remove("needs"); err.textContent = ""; };
   el.addEventListener(el.tagName === "SELECT" || el.type === "radio" ? "change" : "input", clear, { once: true });
   if (el.type === "radio") form.querySelectorAll(`input[name="${el.name}"]`).forEach(r => r.addEventListener("change", clear, { once: true }));
