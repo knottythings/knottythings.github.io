@@ -135,12 +135,15 @@
     const note = i => scale[i % 5] * Math.pow(2, Math.floor(i / 5) % 3);
     function init() {
       ac = new (window.AudioContext || window.webkitAudioContext)();
-      master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      master = ac.createGain(); master.gain.value = 0;
+      // gentle limiter: lets the sound sit louder without ever distorting
+      const lim = ac.createDynamicsCompressor(); lim.threshold.value = -10; lim.knee.value = 8; lim.ratio.value = 6; lim.attack.value = .005; lim.release.value = .25;
+      master.connect(lim); lim.connect(ac.destination);
       const verb = ac.createConvolver(), len = ac.sampleRate * 3.2, buf = ac.createBuffer(2, len, ac.sampleRate);
       for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
       verb.buffer = buf; const wet = ac.createGain(); wet.gain.value = .55; verb.connect(wet); wet.connect(master);
       KT_bus = ac.createGain(); KT_bus.connect(master); KT_bus.connect(verb);
-      padGain = ac.createGain(); padGain.gain.value = .0; const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = .4;
+      padGain = ac.createGain(); padGain.gain.value = .0; const lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 700; lp.Q.value = .4;
       padGain.connect(lp); lp.connect(KT_bus);
       const lfo = ac.createOscillator(), lfoG = ac.createGain(); lfo.frequency.value = .05; lfoG.gain.value = 220; lfo.connect(lfoG); lfoG.connect(lp.frequency); lfo.start();
       [73.42, 110, 146.83, 220.4].forEach((f, k) => { const o = ac.createOscillator(); o.type = k % 2 ? "triangle" : "sine"; o.frequency.value = f; o.detune.value = (k - 1.5) * 4; const g = ac.createGain(); g.gain.value = [.5, .22, .28, .08][k]; o.connect(g); g.connect(padGain); o.start(); });
@@ -150,7 +153,7 @@
       if (!on) return;
       const t = ac.currentTime, f = note(i + Math.round(height * 4));
       const g = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(500, t + 1.4);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09 * vel, t + .006); g.gain.exponentialRampToValueAtTime(.0004, t + 2.2);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22 * vel, t + .006); g.gain.exponentialRampToValueAtTime(.0004, t + 2.2);
       [[1, "triangle", 1], [2.003, "sine", .3], [3.01, "sine", .08]].forEach(([m, type, a]) => { const o = ac.createOscillator(), og = ac.createGain(); o.type = type; o.frequency.value = f * m; og.gain.value = a; o.connect(og); og.connect(g); o.start(t); o.stop(t + 2.3); });
       g.connect(lp); lp.connect(KT_bus);
     }
@@ -159,7 +162,7 @@
       if (v && !ac) init();
       on = v; if (ac) { const t = ac.currentTime; ac.resume();
         master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(v ? .9 : 0, t + (v ? 2.5 : .8));
-        padGain.gain.cancelScheduledValues(t); padGain.gain.setValueAtTime(padGain.gain.value, t); padGain.gain.linearRampToValueAtTime(v ? .06 : 0, t + 4); }
+        padGain.gain.cancelScheduledValues(t); padGain.gain.setValueAtTime(padGain.gain.value, t); padGain.gain.linearRampToValueAtTime(v ? .16 : 0, t + 4); }
       v ? setTimeout(chimes, 1500) : clearTimeout(chimeTimer);
       document.querySelectorAll(".snd").forEach(b => { b.setAttribute("aria-pressed", v); b.querySelector("span").textContent = v ? "Sound on" : "Sound off"; });
     }
