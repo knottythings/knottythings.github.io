@@ -244,8 +244,14 @@ function needs([msg, el]) {
   box.classList.add("needs");
   const note = document.createElement("p"); note.className = "need"; note.setAttribute("role", "alert"); note.textContent = msg;
   (el.tagName === "TEXTAREA" || el.tagName === "INPUT" && el.type !== "radio" ? el : box).insertAdjacentElement("afterend", note);
-  (el.type === "radio" ? box : el).scrollIntoView({ behavior: "smooth", block: "center" });
-  setTimeout(() => el.focus({ preventScroll: true }), 350);
+  // Jump straight to the field (no animation that a click or trackpad could cancel), centred under the header.
+  const target = el.type === "radio" ? box : el;
+  const go = () => {
+    el.focus({ preventScroll: true });
+    const r = target.getBoundingClientRect();
+    window.scrollTo({ top: Math.max(0, scrollY + r.top - Math.max(120, (innerHeight - r.height) / 2)), behavior: "instant" });
+  };
+  go(); requestAnimationFrame(go);
   const clear = () => { note.remove(); box.classList.remove("needs"); err.textContent = ""; };
   el.addEventListener(el.tagName === "SELECT" || el.type === "radio" ? "change" : "input", clear, { once: true });
   if (el.type === "radio") form.querySelectorAll(`input[name="${el.name}"]`).forEach(r => r.addEventListener("change", clear, { once: true }));
