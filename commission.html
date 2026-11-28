@@ -235,6 +235,21 @@ function valid() {
     if (!em.checkValidity() || !em.value) return ["Please add a valid email.", em]; }
   return null;
 }
+// Eased page scroll: slow start, quick middle, gentle arrival. Duration grows a little with distance.
+function glide(to, done) {
+  const from = scrollY, dist = to - from;
+  if (Math.abs(dist) < 4) { done(); return; }
+  const dur = Math.min(1400, 650 + Math.abs(dist) * 0.25), t0 = performance.now();
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // ease-in-out: slow → fast → settle
+  let stop = false; const halt = () => { stop = true; };
+  ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, halt, { once: true, passive: true }));
+  (function step(now) {
+    if (stop) { done(); return; }
+    const t = Math.min(1, (now - t0) / dur);
+    scrollTo({ top: from + dist * ease(t), behavior: "instant" });
+    if (t < 1) requestAnimationFrame(step); else { ["wheel", "touchstart", "keydown"].forEach(ev => removeEventListener(ev, halt)); done(); }
+  })(t0);
+}
 // Point at the missing field: scroll to it, put the cursor in it, and say what is needed right underneath.
 function needs([msg, el]) {
   err.textContent = msg;
@@ -244,14 +259,15 @@ function needs([msg, el]) {
   box.classList.add("needs");
   const note = document.createElement("p"); note.className = "need"; note.setAttribute("role", "alert"); note.textContent = msg;
   (el.tagName === "TEXTAREA" || el.tagName === "INPUT" && el.type !== "radio" ? el : box).insertAdjacentElement("afterend", note);
-  // Jump straight to the field (no animation that a click or trackpad could cancel), centred under the header.
+  // Glide to the field: starts slowly, gathers speed, then settles on it (our own animation, so a click can't cancel it;
+  // the visitor scrolling or touching takes over). The cursor lands in the field when the glide ends.
   const target = el.type === "radio" ? box : el;
-  const go = () => {
-    el.focus({ preventScroll: true });
-    const r = target.getBoundingClientRect();
-    window.scrollTo({ top: Math.max(0, scrollY + r.top - Math.max(120, (innerHeight - r.height) / 2)), behavior: "instant" });
-  };
-  go(); requestAnimationFrame(go);
+  const r = target.getBoundingClientRect();
+  const to = Math.max(0, scrollY + r.top - Math.max(120, (innerHeight - r.height) / 2));
+  const mode = new URLSearchParams(location.search).get("scroll");   // preview only: ?scroll=old or ?scroll=jump to compare
+  if (mode === "old") { target.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el.focus({ preventScroll: true }), 350); }
+  else if (mode === "jump" || matchMedia("(prefers-reduced-motion: reduce)").matches) { scrollTo({ top: to, behavior: "instant" }); el.focus({ preventScroll: true }); }
+  else glide(to, () => el.focus({ preventScroll: true }));
   const clear = () => { note.remove(); box.classList.remove("needs"); err.textContent = ""; };
   el.addEventListener(el.tagName === "SELECT" || el.type === "radio" ? "change" : "input", clear, { once: true });
   if (el.type === "radio") form.querySelectorAll(`input[name="${el.name}"]`).forEach(r => r.addEventListener("change", clear, { once: true }));
