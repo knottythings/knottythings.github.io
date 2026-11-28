@@ -84,6 +84,9 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 .addpic input:focus-visible+span{outline:1px solid var(--brass);outline-offset:4px}
 .addpic.full span{opacity:.4;cursor:default}
 .picerr{color:var(--oxblood);font-size:14px;margin:10px 0 0}.picerr:empty{display:none}
+.need{color:var(--oxblood);font-size:15px;margin:8px 0 0}
+.needs textarea,.needs input:not([type=radio]),.needs select{border-bottom-color:var(--oxblood)!important}
+.opts.needs .opt span{border-color:rgba(90,24,40,.45)}
 .nudge{font-size:15px;color:var(--ink-3);margin:10px 0 0;max-width:52ch;transition:opacity .6s}.nudge.gone{opacity:0;height:0;margin:0;overflow:hidden}
 .affirm{font-style:italic;font-size:19px;line-height:1.45;color:var(--oxblood);margin:18px 0 0;max-width:46ch;opacity:0;transition:opacity .8s}.affirm.on{opacity:1}.affirm:empty{display:none}
 .match{margin-top:28px}.match:empty{display:none}
@@ -194,7 +197,7 @@ let cur = 0;
 function show(n) {
   cur = n; steps.forEach((s, i) => s.classList.toggle("on", i === n)); bars.forEach((b, i) => b.classList.toggle("on", i <= n));
   back.style.visibility = n ? "visible" : "hidden"; go.innerHTML = n === steps.length - 1 ? 'Send the brief <span class="arr">→</span>' : 'Continue <span class="arr">→</span>';
-  err.textContent = ""; if (n === steps.length - 1) review();
+  err.textContent = ""; document.querySelectorAll(".need").forEach(x => x.remove()); document.querySelectorAll(".needs").forEach(x => x.classList.remove("needs")); if (n === steps.length - 1) review();
 }
 const val = n => (form.querySelector(`[name="${n}"]:checked`) || form.elements[n] || {}).value || "";
 function review() {
@@ -218,17 +221,38 @@ document.getElementById("review").addEventListener("change", ev => {
   if (r) r.checked = true;   // set quietly: no jump between steps
   review();
 });
+// Returns [message, the field to point at]. Only these are required: who, space, name, email,
+// and "What are you looking for?" on the Bespoke route. Everything else is optional.
 function valid() {
-  if (cur === 0 && !val("who")) return "Choose who the work is for.";
-  if (cur === 1 && !val("space")) return "Choose where the work will live.";
-  if (cur === 3 && !val("who")) return "Choose who the work is for, in the summary below.";
-  if (cur === 3 && !val("space")) return "Choose where the work will live, in the summary below.";
-  if (cur === 3) { const nm = form.elements.name, em = form.elements.email; if (!nm.value.trim()) return "Please add your name."; if (!em.checkValidity() || !em.value) return "Please add a valid email."; }
-  return "";
+  const q = sel => form.querySelector(sel);
+  if (cur === 0 && !val("who")) return ["Choose who the work is for.", q('input[name="who"]')];
+  if (cur === 1 && !val("space")) return ["Choose where the work will live.", q('input[name="space"]')];
+  if (cur === 2 && bespokeInput.checked && !look.value.trim()) return ["Please tell us what you are looking for.", look];
+  if (cur === 3 && !val("who")) return ["Choose who the work is for.", q('#review select[data-sync="who"]')];
+  if (cur === 3 && !val("space")) return ["Choose where the work will live.", q('#review select[data-sync="space"]')];
+  if (cur === 3) { const nm = form.elements.name, em = form.elements.email;
+    if (!nm.value.trim()) return ["Please add your name.", nm];
+    if (!em.checkValidity() || !em.value) return ["Please add a valid email.", em]; }
+  return null;
+}
+// Point at the missing field: scroll to it, put the cursor in it, and say what is needed right underneath.
+function needs([msg, el]) {
+  err.textContent = msg;
+  document.querySelectorAll(".need").forEach(n => n.remove()); document.querySelectorAll(".needs").forEach(n => n.classList.remove("needs"));
+  if (!el) return;
+  const box = el.closest(".f, .lookbox, .opts, #review div") || el;
+  box.classList.add("needs");
+  const note = document.createElement("p"); note.className = "need"; note.setAttribute("role", "alert"); note.textContent = msg;
+  (el.tagName === "TEXTAREA" || el.tagName === "INPUT" && el.type !== "radio" ? el : box).insertAdjacentElement("afterend", note);
+  (el.type === "radio" ? box : el).scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(() => el.focus({ preventScroll: true }), 350);
+  const clear = () => { note.remove(); box.classList.remove("needs"); err.textContent = ""; };
+  el.addEventListener(el.tagName === "SELECT" || el.type === "radio" ? "change" : "input", clear, { once: true });
+  if (el.type === "radio") form.querySelectorAll(`input[name="${el.name}"]`).forEach(r => r.addEventListener("change", clear, { once: true }));
 }
 form.addEventListener("change", () => { err.textContent = ""; });
 form.onsubmit = e => {
-  e.preventDefault(); const m = valid(); if (m) { err.textContent = m; return; }
+  e.preventDefault(); const m = valid(); if (m) { needs(m); return; }
   if (cur < steps.length - 1) { show(cur + 1); scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (form.elements.website.value) return; // bots fill the hidden field
   const data = { who: val("who"), space: val("space"), city: val("city"), wall_size: val("wall_size"), artwork: val("work") || "Bespoke / not sure yet",
