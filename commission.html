@@ -84,6 +84,7 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
 .addpic input:focus-visible+span{outline:1px solid var(--brass);outline-offset:4px}
 .addpic.full span{opacity:.4;cursor:default}
 .picerr{color:var(--oxblood);font-size:14px;margin:10px 0 0}.picerr:empty{display:none}
+.nudge{font-size:15px;color:var(--ink-3);margin:10px 0 0;max-width:52ch;transition:opacity .6s}.nudge.gone{opacity:0;height:0;margin:0;overflow:hidden}
 .affirm{font-style:italic;font-size:19px;line-height:1.45;color:var(--oxblood);margin:18px 0 0;max-width:46ch;opacity:0;transition:opacity .8s}.affirm.on{opacity:1}.affirm:empty{display:none}
 .match{margin-top:28px}.match:empty{display:none}
 .match .mh{font-size:15px;color:var(--ink-2);margin:0 0 14px}
@@ -139,6 +140,7 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
           <label for="look" class="label">What are you looking for?</label>
           <p class="bespoke-note">Tell us in your own words. Our design team will read this and get back to you personally to shape the piece with you.</p>
           <textarea id="look" name="looking_for" rows="5" placeholder="The space, the feeling, a size or colour in mind, anything that helps us begin."></textarea>
+          <p class="nudge" id="nudge">A word is enough to begin. The more you tell us, the closer our first sketch will be.</p>
           <p class="affirm" id="affirm" aria-live="polite"></p>
           <div class="match" id="match" aria-live="polite"></div>
           <div class="refs" id="refs">
@@ -219,7 +221,6 @@ document.getElementById("review").addEventListener("change", ev => {
 function valid() {
   if (cur === 0 && !val("who")) return "Choose who the work is for.";
   if (cur === 1 && !val("space")) return "Choose where the work will live.";
-  if (cur === 2 && bespokeInput.checked && !look.value.trim()) return "Tell us a little about what you are looking for.";
   if (cur === 3 && !val("who")) return "Choose who the work is for, in the summary below.";
   if (cur === 3 && !val("space")) return "Choose where the work will live, in the summary below.";
   if (cur === 3) { const nm = form.elements.name, em = form.elements.email; if (!nm.value.trim()) return "Please add your name."; if (!em.checkValidity() || !em.value) return "Please add a valid email."; }
@@ -350,6 +351,7 @@ const affirm = document.getElementById("affirm"), affirm2 = document.getElementB
 const say = (el, t) => { if (el.textContent === t) return; el.classList.remove("on"); el.textContent = t; if (t) requestAnimationFrame(() => el.classList.add("on")); };
 look.addEventListener("input", () => { clearTimeout(look._a); look._a = setTimeout(() => {
   const t = look.value.trim(), n = (t.match(/\S+/g) || []).length;
+  document.getElementById("nudge").classList.toggle("gone", n >= 6);
   if (n < 6) { say(affirm, ""); return; }
   const keys = [...new Set(plain(t).filter(w => SYN.colour[w] || SYN.idea[w]))].slice(0, 3);
   const echo = keys.length ? keys.map((w, i) => i ? w : w[0].toUpperCase() + w.slice(1)).join(", ") + ". " : "";
