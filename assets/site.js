@@ -167,7 +167,19 @@
       document.querySelectorAll(".snd").forEach(b => { b.setAttribute("aria-pressed", v); b.querySelector("span").textContent = v ? "Sound on" : "Sound off"; });
     }
     document.addEventListener("visibilitychange", () => { if (!ac) return; document.hidden ? ac.suspend() : on && ac.resume(); });
-    return { get on() { return on; }, toggle: () => set(!on), pluck };
+    const remember = v => { try { localStorage.setItem("ktSound", v ? "on" : "off"); } catch (e) {} };
+    // Sound stays on from page to page until the visitor turns it off. Browsers only let audio start after a tap,
+    // click or key press on each new page, so if it can't start straight away it resumes at the first one.
+    function restore() {
+      let pref = null; try { pref = localStorage.getItem("ktSound"); } catch (e) {}
+      if (pref !== "on" || on) return;
+      set(true);
+      if (ac.state !== "running") {
+        const go = () => { if (on) ac.resume(); ["pointerdown", "keydown", "touchstart"].forEach(ev => removeEventListener(ev, go, true)); };
+        ["pointerdown", "keydown", "touchstart"].forEach(ev => addEventListener(ev, go, true));
+      }
+    }
+    return { get on() { return on; }, toggle: () => { set(!on); remember(on); }, pluck, restore };
   })();
   const snd = document.createElement("button");
   snd.className = "snd"; snd.setAttribute("aria-pressed", "false"); snd.setAttribute("aria-label", "Toggle ambient sound");
@@ -241,6 +253,7 @@
   const oldToggle = burger.onclick;
   burger.onclick = () => { oldToggle(); const o = drawer.classList.contains("open"); burger.innerHTML = `${icon(o ? "i-close" : "i-menu")}<span>${o ? "Close" : "Menu"}</span>`; };
   snd.innerHTML = `<svg class="ki snd-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><g stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path class="c1" d="M6.5 6 V16"/><path class="c2" d="M10.5 6 V19"/><path class="c3" d="M14.5 6 V14"/><path class="c4" d="M18.5 6 V17"/></g></svg><span>Sound off</span>`;
+  KTSound.restore();
 
   const veilKnot = document.createElement("div");
   veilKnot.className = "veil-knot"; veilKnot.innerHTML = icon("k-square", "vk");
