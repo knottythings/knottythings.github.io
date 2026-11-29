@@ -30,7 +30,8 @@
       <div><h4>Contact</h4><a href="contact.html">Write to us</a><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a><a href="tel:+919717040077">+91 97170 40077</a><a href="tel:+919717844077">+91 97178 44077</a></div>
       <div><h4>Follow</h4><a href="https://www.instagram.com/the.knotty.things" target="_blank" rel="noopener">Instagram</a><a href="commission.html">Begin a commission</a><a href="system.html">Design system</a></div>
     </div>
-    <div class="base"><span>© 2026 Knotty Things</span><span><a href="privacy.html">Privacy</a> · <a href="system.html">Design system</a></span></div></div>`;
+    <div class="base"><span>© ${(y => y > 2026 ? "2026–" + y : "2026")(new Date().getFullYear())} Knotty Things. All rights reserved.</span><span><a href="privacy.html">Privacy</a> · <a href="system.html">Design system</a> · <a href="https://in.linkedin.com/in/pankaj4927" target="_blank" rel="noopener">Website designed by Pankaj Rathoure</a></span></div></div>`;
+  if (!document.querySelector('meta[name="author"]')) { const m = document.createElement("meta"); m.name = "author"; m.content = "Website designed by Pankaj Rathoure"; document.head.append(m); }
   document.body.append(ftr);
 
   const darkSecs = [...document.querySelectorAll(".dark, .ftr")];
