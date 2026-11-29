@@ -91,8 +91,8 @@ const closeups = Array.from({ length: w.more || 0 }, (_, j) => [`detail-${j + 2}
 const shots = [["room", "In situ"]]
   .concat(w.detailLast ? closeups.concat([["detail", "Detail"]]) : [["detail", "Detail"]].concat(closeups))
   .concat(w.insp ? [["insp", "Inspiration"]] : []);
-// w.second names a view to show right after the In situ photo (e.g. "detail-6").
-if (w.second) { const i = shots.findIndex(([k]) => k === w.second); if (i > 1) shots.splice(1, 0, shots.splice(i, 1)[0]); }
+// w.lead lists views to show right after the In situ photo, in that order (e.g. ["detail-6", "detail-3"]).
+(w.lead || []).forEach((k, n) => { const i = shots.findIndex(([x]) => x === k); if (i > 0) shots.splice(1 + n, 0, shots.splice(i, 1)[0]); });
 const src = k => k === "insp" ? `img/${w.insp}.jpg` : `img/${w.id}-${k}.jpg`;
 const altFor = (k, l) => k === "room" ? `${w.t} installed in a room` : k === "insp" ? `Inspiration for ${w.t}` : `${l} of ${w.t}: the knotting and cord`;
 const capFor = j => shots.length > 3 ? `${shots[j][1]} · ${j + 1} / ${shots.length}` : shots[j][1];
