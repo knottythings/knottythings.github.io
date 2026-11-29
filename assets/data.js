@@ -43,7 +43,7 @@ window.KT = {
     {id:"fila-y",more:13,insp:"black-reeds",t:"Fila Y",form:"Tapestry",pos:"noun",ph:"/ˈfi.la/",def:["Latin: thread or line","a row of objects arranged side by side"],w:3.5,h:7,c:"Beige & metal",tone:"#C4A47F",
       lede:"An ode to the line.",
       s:["Fila tests the boundaries of linearity. Accented with luxurious metal chords, austere lines form a 'Y'.","A statement addition to any space, elevating vertical architecture in a unique way."]},
-    {id:"fila-x",more:10,insp:"crossed-lines",t:"Fila X",form:"Tapestry",pos:"noun",ph:"/ˈfi.la/",def:["Latin: thread or line","a row of objects arranged side by side"],w:2.5,h:7,c:"Beige & metal",tone:"#C4A47F",
+    {id:"fila-x",more:10,second:"detail-6",insp:"crossed-lines",t:"Fila X",form:"Tapestry",pos:"noun",ph:"/ˈfi.la/",def:["Latin: thread or line","a row of objects arranged side by side"],w:2.5,h:7,c:"Beige & metal",tone:"#C4A47F",
       lede:"Controlled mastery over lines.",
       s:["Simple yet complex, the mesmerising play of chords that form an 'X' invites contemplation and conversation.","The Fila series continues: a new direction taking the language of the line further is in the studio now."]},
     {id:"thoth",more:11,t:"Thoth",form:"Tapestry",pos:"noun",ph:"/θoʊθ/",def:["the Egyptian god of wisdom, learning and magic; scribe of the gods"],w:4,h:7,c:"Charcoal & tan",tone:"#3B342E",insp:"hieroglyph",
