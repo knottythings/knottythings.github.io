@@ -93,9 +93,11 @@
 .rail-ctl button:hover{background:var(--brass);color:var(--ink);border-color:var(--brass)}
 
 
-.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
 .mark{padding:34px 30px 10px 0}
 .mark+.mark{padding-left:30px;border-left:1px solid var(--line)}
+/* three per row: each row starts flush left, and rows after the first get a fine rule above */
+@media (min-width:961px){.mark:nth-child(3n+1){padding-left:0;border-left:0}.mark:nth-child(n+4){border-top:1px solid var(--line);margin-top:24px}}
 .mark .label{color:var(--reed)}
 .recog{display:flex;align-items:center;gap:30px;margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
 .recog img{width:112px;height:112px;flex:none}
@@ -238,6 +240,7 @@
 <section class="sec"><div class="wrap">
   <div class="sec-head"><h2 class="rv">Seen at</h2><p class="rv">Where the work has been shown, and who has stopped to feel it.</p></div>
   <div class="marks corded">
+    <div class="mark rv"><span class="label">Anjar, Kutch · December 2026</span><h3>Welspun, 40th Founders’ Day</h3><p>Selected by Welspun to present our work at its 40th Founders’ Day, among India’s most renowned artists.</p></div>
     <div class="mark rv"><span class="label">Mumbai · November 2026</span><h3>AD Design Show 2026</h3><p>With Interio by Godrej. Nyrika Holkar Godrej, Executive Director, Godrej Enterprises Group, stopped to hear the story behind the art and the artisans.</p></div>
     <div class="mark rv"><span class="label">Ahmedabad · October 2026</span><h3>Chhaap, NIFT@Sabarmati 2026</h3><p>National news channels covered the art, and the artists, behind Knotty Things.</p></div>
     <div class="mark rv"><span class="label">Textile fair · July 2026</span><h3>Bharat Tex 2026</h3><p>For the first time, national and international audiences saw Knotty Things at its full scale and perfection.</p></div>
