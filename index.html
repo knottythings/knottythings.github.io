@@ -124,11 +124,11 @@
   .pillars{grid-template-columns:1fr}
   .pillar+.pillar{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   /* phones & tablets: the three pillars become a looping, swipeable carousel (built by the script below) */
-  .pillars.loop{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-top:10px;margin-right:calc(-1 * var(--gut))}
-  .pillars.loop::-webkit-scrollbar{display:none}
-  .pillars.loop::before{top:2px}
-  .pillars.loop::after{top:10px}
-  .pillars.loop .pillar,.pillars.loop .pillar+.pillar{flex:0 0 84%;scroll-snap-align:start;padding:30px 26px 6px 0;margin-right:26px;border:0;border-right:1px solid var(--line)}
+  .pillars.loop,.marks.loop{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-top:10px;margin-right:calc(-1 * var(--gut))}
+  .pillars.loop::-webkit-scrollbar,.marks.loop::-webkit-scrollbar{display:none}
+  .pillars.loop::before,.marks.loop::before{top:2px}
+  .pillars.loop::after,.marks.loop::after{top:10px}
+  .pillars.loop .pillar,.pillars.loop .pillar+.pillar,.marks.loop .mark,.marks.loop .mark+.mark{flex:0 0 84%;scroll-snap-align:start;padding:30px 26px 6px 0;margin-right:26px;border:0;border-right:1px solid var(--line)}
   .pillar-dots{display:flex;gap:8px;margin-top:22px}
   .pillar-dots button{width:26px;height:22px;padding:10px 0;border:0;background:var(--line);background-clip:content-box;cursor:pointer;transition:background-color .5s var(--ease)}
   .pillar-dots button[aria-current="true"]{background-color:var(--reed)}
@@ -305,9 +305,9 @@ rail.addEventListener("dragstart", e => e.preventDefault());
   btn.onclick = () => { const open = box.classList.toggle("open"); btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Read less" : "Read more"; }; })();
 </script>
 <script>
-/* Pillars carousel on phones & tablets: [clones][originals][clones] so it loops in both directions without a visible jump. */
-(() => {
-  const box = document.querySelector(".pillars"), mq = matchMedia("(max-width:960px)");
+/* Looping carousels on phones & tablets (the three pillars, and Seen at): [clones][originals][clones] so they loop in both directions without a visible jump. */
+function loopCarousel(box) {
+  if (!box) return; const mq = matchMedia("(max-width:960px)");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const originals = [...box.children], n = originals.length;
   let dots, timer, idle = 0, settle;
@@ -344,7 +344,9 @@ rail.addEventListener("dragstart", e => e.preventDefault());
   let rs; addEventListener("resize", () => { if (!dots) return; clearTimeout(rs); rs = setTimeout(() => { const k = [...dots.children].findIndex(d => d.getAttribute("aria-current") === "true"); jump(n + Math.max(0, k)); }, 150); });
   if (mq.matches) on();
   mq.addEventListener("change", e => e.matches ? on() : off());
-})();
+}
+loopCarousel(document.querySelector(".pillars"));
+loopCarousel(document.querySelector(".marks"));
 </script>
 </body>
 </html>
