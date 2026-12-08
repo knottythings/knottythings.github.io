@@ -99,6 +99,9 @@
 /* three per row: each row starts flush left, and rows after the first get a fine rule above */
 @media (min-width:961px){.mark:nth-child(3n+1){padding-left:0;border-left:0}.mark:nth-child(n+4){border-top:1px solid var(--line);margin-top:24px}}
 .mark .label{color:var(--reed)}
+.mark .now{display:inline-block;margin-bottom:12px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--oxblood)}
+.mark .now::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--oxblood);margin-right:8px;vertical-align:1px}
+.mark h3 a{border-bottom:1px solid var(--line)}
 .recog{display:flex;align-items:center;gap:30px;margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
 .recog img{width:112px;height:112px;flex:none}
 .recog .label{color:var(--reed)}
@@ -240,6 +243,7 @@
 <section class="sec"><div class="wrap">
   <div class="sec-head"><h2 class="rv">Seen at</h2><p class="rv">Where the work has been shown, and who has stopped to feel it.</p></div>
   <div class="marks corded">
+    <div class="mark rv" data-until="2027-01-10"><span class="label">Hyderabad · 1 December 2026 – 10 January 2027</span><h3>Baoli Art Sangam</h3><p>Our tribute to <a href="work.html?w=thoth" style="border-bottom:1px solid var(--line)">Thoth</a>, the Egyptian god of wisdom, is on display at the historic British Residency.</p></div>
     <div class="mark rv"><span class="label">Anjar, Kutch · December 2026</span><h3>Welspun, 40th Founders’ Day</h3><p>Selected by Welspun to present our work at its 40th Founders’ Day, among India’s most renowned artists.</p></div>
     <div class="mark rv"><span class="label">Mumbai · November 2026</span><h3>AD Design Show 2026</h3><p>With Interio by Godrej. Nyrika Holkar Godrej, Executive Director, Godrej Enterprises Group, stopped to hear the story behind the art and the artisans.</p></div>
     <div class="mark rv"><span class="label">Ahmedabad · October 2026</span><h3>Chhaap, NIFT@Sabarmati 2026</h3><p>National news channels covered the art, and the artists, behind Knotty Things.</p></div>
@@ -306,6 +310,11 @@ rail.addEventListener("dragstart", e => e.preventDefault());
 </script>
 <script>
 /* Looping carousels on phones & tablets (the three pillars, and Seen at): [clones][originals][clones] so they loop in both directions without a visible jump. */
+// "Now on view" marks an exhibition while it is running, and disappears by itself after its last day.
+document.querySelectorAll(".mark[data-until]").forEach(m => {
+  const end = new Date(m.dataset.until + "T23:59:59+05:30");
+  if (Date.now() <= end) m.insertAdjacentHTML("afterbegin", '<span class="now">Now on view</span><br>');
+});
 function loopCarousel(box) {
   if (!box) return; const mq = matchMedia("(max-width:960px)");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
