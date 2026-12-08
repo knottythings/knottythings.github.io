@@ -256,7 +256,7 @@
 /* Enquiry forms post to the studio's Google Apps Script (apps-script/Code.gs), which adds a row to the
    "Knotty Things — Leads" sheet and emails contact@theknottythings.com. Set the deployed /exec URL here. */
 // AD PRO Directory listing: when the studio sends the link, put it here and every AD PRO badge on the site links to it.
-window.KT_ADPRO_URL = "";
+window.KT_ADPRO_URL = "https://www.architecturaldigest.in/adpro/directory/profile/knotty-things/";
 document.addEventListener("DOMContentLoaded", () => { if (!KT_ADPRO_URL) return;
   document.querySelectorAll("img.adpro").forEach(i => { if (i.closest("a")) return; const a = document.createElement("a");
     a.href = KT_ADPRO_URL; a.target = "_blank"; a.rel = "noopener"; a.className = "adpro-link"; a.setAttribute("aria-label", "Knotty Things on the AD PRO Directory");
