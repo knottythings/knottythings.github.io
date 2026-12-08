@@ -30,7 +30,7 @@
       <div><h4>Contact</h4><a href="contact.html">Write to us</a><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a><a href="tel:+919717040077">+91 97170 40077</a><a href="tel:+919717844077">+91 97178 44077</a></div>
       <div><h4>Follow</h4><a href="https://www.instagram.com/the.knotty.things" target="_blank" rel="noopener">Instagram</a><a href="commission.html">Begin a commission</a><a href="system.html">Design system</a></div>
     </div>
-    <div class="base"><span>© ${(y => y > 2026 ? "2026–" + y : "2026")(new Date().getFullYear())} Knotty Things. All rights reserved.</span><span><a href="privacy.html">Privacy</a> · <a href="system.html">Design system</a> · <a href="https://in.linkedin.com/in/pankaj4927" target="_blank" rel="noopener">Website designed by Pankaj Rathoure</a></span></div></div>`;
+    <div class="base"><span class="credits"><img class="adpro" src="img/ad-pro-2026.png" alt="AD PRO Directory, Featured Brand 2026" width="56" height="56" loading="lazy"><span>© ${(y => y > 2026 ? "2026–" + y : "2026")(new Date().getFullYear())} Knotty Things. All rights reserved.</span></span><span><a href="privacy.html">Privacy</a> · <a href="system.html">Design system</a> · <a href="https://in.linkedin.com/in/pankaj4927" target="_blank" rel="noopener">Website designed by Pankaj Rathoure</a></span></div></div>`;
   if (!document.querySelector('meta[name="author"]')) { const m = document.createElement("meta"); m.name = "author"; m.content = "Website designed by Pankaj Rathoure"; document.head.append(m); }
   document.body.append(ftr);
 
@@ -255,6 +255,12 @@
 
 /* Enquiry forms post to the studio's Google Apps Script (apps-script/Code.gs), which adds a row to the
    "Knotty Things — Leads" sheet and emails contact@theknottythings.com. Set the deployed /exec URL here. */
+// AD PRO Directory listing: when the studio sends the link, put it here and every AD PRO badge on the site links to it.
+window.KT_ADPRO_URL = "";
+document.addEventListener("DOMContentLoaded", () => { if (!KT_ADPRO_URL) return;
+  document.querySelectorAll("img.adpro").forEach(i => { if (i.closest("a")) return; const a = document.createElement("a");
+    a.href = KT_ADPRO_URL; a.target = "_blank"; a.rel = "noopener"; a.className = "adpro-link"; a.setAttribute("aria-label", "Knotty Things on the AD PRO Directory");
+    i.replaceWith(a); a.append(i); }); });
 window.KT_FORMS_URL = "https://script.google.com/macros/s/AKfycby2-6hY8ofnnDFHVJalNHtOToyYzyYG2wHUj7vRQfCuPhJzSEooOGYKkhXTalQsH9Y/exec";
 window.KTsend = async (formName, data) => {
   const body = new URLSearchParams({ "form-name": formName, page: location.pathname + location.search, ...data });

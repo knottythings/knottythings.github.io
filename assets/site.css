@@ -89,6 +89,11 @@ em{font-style:italic}
 .ftr h4{font-family:var(--sans);font-weight:400;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
 .ftr .cols a,.ftr .cols span{display:block;font-size:18px;margin-bottom:6px}
 .ftr .cols a:hover{color:var(--bone)}
+.adpro{display:block;border-radius:50%;box-shadow:0 1px 0 rgba(26,22,19,.06)}
+.adpro-link{display:inline-block;border-radius:50%;transition:opacity .4s}
+.adpro-link:hover{opacity:.82}
+.ftr .base .adpro{width:56px;height:56px;box-shadow:none}
+.ftr .base .credits{display:flex;align-items:center;gap:18px}
 .ftr .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line-d);padding-top:26px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 
 /* transitions between pages */
