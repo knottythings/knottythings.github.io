@@ -74,7 +74,7 @@ h1.t{font-size:clamp(66px,8.4vw,140px);line-height:.88;margin:12px 0 8px}
 </head>
 <body data-page="collection" data-header="light">
 <main id="app"></main>
-<script src="assets/data.js?v=3"></script>
+<script src="assets/data.js?v=4"></script>
 <script src="assets/site.js?v=3"></script>
 <script>
 const { ft } = KTfmt;
@@ -207,7 +207,7 @@ function draw() {
     <line x1="${X(0)}" y1="${Y(H)}" x2="${X(W)}" y2="${Y(H)}" stroke="${line}" stroke-width=".04" stroke-dasharray=".2 .2"/>
     <line x1="${X(ax - .25)}" y1="${Y(top)}" x2="${X(ax + aw + .25)}" y2="${Y(top)}" stroke="#B4904A" stroke-width=".09"/>
     <circle cx="${X(ax - .25)}" cy="${Y(top)}" r=".1" fill="#B4904A"/><circle cx="${X(ax + aw + .25)}" cy="${Y(top)}" r=".1" fill="#B4904A"/>
-    <rect x="${X(ax)}" y="${Y(top)}" width="${aw}" height="${ah}" fill="url(#tx)"/><text x="${X(ax + aw / 2)}" y="${Y(bottom) - .35}" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size=".32" letter-spacing=".08" fill="rgba(255,255,255,.75)">${w.t.toUpperCase()}</text>
+    <rect x="${X(ax)}" y="${Y(top)}" width="${aw}" height="${ah}" fill="${KT.art.crop[w.id] ? w.tone : "url(#tx)"}"/>${KT.art.svg(w, X(ax), Y(top), aw, ah)}${KT.art.crop[w.id] ? "" : `<text x="${X(ax + aw / 2)}" y="${Y(bottom) - .35}" text-anchor="middle" font-family="Josefin Sans,sans-serif" font-size=".32" letter-spacing=".08" fill="rgba(255,255,255,.75)">${w.t.toUpperCase()}</text>`}
     <g stroke="${soft}" stroke-width=".03" fill="${soft}" font-family="Josefin Sans,sans-serif" font-size=".36" letter-spacing=".04">
       <line x1="${X(ax)}" y1="${Y(top) - .45}" x2="${X(ax + aw)}" y2="${Y(top) - .45}"/><text x="${X(ax + aw / 2)}" y="${Y(top) - .6}" text-anchor="middle" stroke="none">${ft(aw)}</text>
       <line x1="${X(ax + aw) + .45}" y1="${Y(top)}" x2="${X(ax + aw) + .45}" y2="${Y(bottom)}"/><text x="${X(ax + aw) + .62}" y="${Y(bottom + ah / 2)}" stroke="none">${ft(ah)}</text>
