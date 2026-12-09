@@ -13,7 +13,7 @@ window.KT = {
     {id:"okha",t:"Okha",form:"Tapestry",pos:"noun",ph:"/ˈoʊ.kʰa/",def:["from jharokha: jhar (bells) and okha (window)","a window or opening with decorative elements, like bells"],w:4.5,h:7.5,c:"Oxblood",tone:"#5C1A2A",insp:"jharokha",more:3,
       lede:"A window into stillness and structure.",
       s:["Draws from the architectural grace of traditional jharokhas, windows that offered both shelter and perspective. Each chord becomes a frame within a frame.","Bell-inspired curves crown the artwork, while repeated geometric patterns evoke the meditative rhythm of tessellation."]},
-    {id:"reef",more:3,insp:"coral",t:"Reef",form:"Tapestry",pos:"noun",ph:"/riːf/",def:["a ridge of jagged rock, coral, or sand just above or below the surface of the sea"],w:4.5,h:6.5,c:"Fuchsia",tone:"#B5245E",
+    {id:"reef",more:2,insp:"coral",t:"Reef",form:"Tapestry",pos:"noun",ph:"/riːf/",def:["a ridge of jagged rock, coral, or sand just above or below the surface of the sea"],w:4.5,h:6.5,c:"Fuchsia",tone:"#B5245E",
       lede:"The quiet intelligence of the sea floor.",
       s:["Polyps form symmetrical coral structures through intricate knotwork, and the biomimicry of seashells takes shape in the curved borders that crown the composition.","At the core, a double helix weaves across the surface, a nod to DNA, the silent thread that unites all life below the surface."]},
     {id:"komyo",t:"Kōmyō",form:"Tapestry",pos:"noun · verb",ph:"/koː.mʲoː/",def:["in Japanese, luminosity, brightness, or inner light","in Zen Buddhism, the awakening of wisdom and compassion"],w:6,h:3.5,c:"Ivory & gold",tone:"#B08A3E",insp:"zen-garden",more:6,
