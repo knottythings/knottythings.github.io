@@ -287,12 +287,10 @@ function hooks(wft) {
 }
 // The yarn-wrapped hook, as in the drawing in Chapter I: washer against the wall, the rod resting in the cup
 function hookAt(x, y) {
-  const d = `M${x - 8} ${y - 12} V${y + 2} C${x - 8} ${y + 12} ${x + 8} ${y + 12} ${x + 8} ${y + 2} V${y - 3}`;
-  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="${x}" cy="${y + 9}" rx="7.5" ry="2.4" fill="#F3EEE6" stroke="#1A1613" stroke-width=".9"/>
-    <path d="${d}" stroke="#1A1613" stroke-width="5"/>
-    <path d="${d}" stroke="#F3EEE6" stroke-width="3.8"/>
-    <path d="${d}" stroke="#9A7E58" stroke-width="3.4" stroke-dasharray=".35 1.3" stroke-linecap="butt" opacity=".55"/></g>`;
+  const d = `M${x - 4.5} ${y - 6} V${y + 1} C${x - 4.5} ${y + 6.5} ${x + 4.5} ${y + 6.5} ${x + 4.5} ${y + 1} V${y - 1.5}`;
+  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+    <path d="${d}" stroke="#7C7268" stroke-width="2.8"/>
+    <path d="${d}" stroke="#E8E0D3" stroke-width="1.9"/></g>`;
 }
 function calc() {
   const wcm = cur.w * FT, hcm = cur.h * FT, f = +furn.value;
