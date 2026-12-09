@@ -26,6 +26,8 @@
 .steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:20px 0;border-top:1px solid var(--line)}
 .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--reed);padding-top:5px}
 .steps b{font-weight:500}
+.steps li.warn{border-top-color:rgba(90,24,40,.35)}
+.steps li.warn b{color:var(--oxblood)}
 .kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}
 .kit div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
 .kit .label{color:var(--reed);display:block;margin-bottom:6px}
@@ -48,6 +50,7 @@
 .calc .mode button{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;background:none;border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;color:var(--ink-3);transition:color .5s,border-color .5s}
 .calc .mode button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .calc label{display:flex;flex-direction:column;gap:10px}
+.calc label[hidden]{display:none}
 .calc input[type=range]{width:100%;accent-color:var(--oxblood)}
 .calc output{font-family:var(--sans);font-size:13px;letter-spacing:.1em}
 .answer{background:var(--linen);padding:18px 20px}
@@ -101,11 +104,12 @@
       <p class="rv">Open the package on a clean, flat surface, with room to lay the work out at full length. Lift it by the rod, never by the cords, and let it hang or lie flat while you read on.</p>
       <div class="kit rv">
         <div><span class="label">The work</span>Knotted on its rod, finished with end caps</div>
-        <div><span class="label">Fixings</span><span class="tbc">To confirm with the studio</span></div>
-        <div><span class="label">Hang tag</span><span class="tbc">To confirm with the studio</span></div>
+        <div><span class="label">Anchor bolts</span>Heavy-duty fasteners for concrete and masonry</div>
+        <div><span class="label">Hooks</span>Wrapped in yarn, to rest the work on</div>
+        <div><span class="label">Washers</span>Wrapped in yarn, to sit against the wall</div>
         <div><span class="label">This guide</span>Printed, or here</div>
       </div>
-      <div class="tbc-box rv"><span class="label">For the studio to fill in</span>What exactly is in the package: whether the rod brackets or hooks, screws and wall plugs are included, how the work is wrapped, and whether the fringe needs time to settle after unpacking.</div>
+      <div class="tbc-box rv"><span class="label">For the studio to fill in</span>How the work is wrapped, and whether the fringe needs time to settle after unpacking.</div>
     </article>
 
     <article class="ch" id="place">
@@ -116,7 +120,7 @@
         <li><span><b>Give it room.</b> Leave clear wall on either side; on a wall to itself, a work rarely looks too large.</span></li>
         <li><span><b>Mind the light.</b> Keep it out of strong direct sun, which fades natural cord over time. Side light brings out the knots.</span></li>
         <li><span><b>Keep it dry and calm.</b> Away from damp walls, kitchens, heaters and the draught of an air-conditioner.</span></li>
-        <li><span><b>Know your wall.</b> Brick or concrete, gypsum board, or wood panel: each takes a different fixing. If you are unsure, ask your carpenter before you drill.</span></li>
+        <li><span><b>Know your wall.</b> The anchor bolts are made for concrete and masonry. If your wall is gypsum board or wood panel, or you are unsure, write to us before you drill.</span></li>
       </ol>
     </article>
 
@@ -146,8 +150,8 @@
         <div><span class="label">Measure</span>Measuring tape</div>
         <div><span class="label">Mark</span>Soft pencil and low-tack masking tape</div>
         <div><span class="label">Level</span>Spirit level, as long as you have</div>
-        <div><span class="label">Drill</span>Drill with a masonry or wood bit to suit the wall</div>
-        <div><span class="label">Fix</span>Wall plugs or anchors and screws rated for the work's weight</div>
+        <div><span class="label">Drill</span>Drill with a masonry bit to suit the anchor bolts</div>
+        <div><span class="label">Fix</span>The anchor bolts, hooks and washers that come with your work</div>
         <div><span class="label">Hands</span>A second person, for anything wider than your arms</div>
       </div>
     </article>
@@ -158,10 +162,11 @@
       <ol class="steps rv">
         <li><span><b>Mark the rod line.</b> Measure up from the floor to the height in Chapter III and run a strip of masking tape level across the wall at that height.</span></li>
         <li><span><b>Mark the centre.</b> Find the centre of the wall, or of the furniture below, and mark it on the tape.</span></li>
-        <li><span><b>Mark the fixing points.</b> Measure out from the centre to where the rod will rest, equally on each side. <span class="tbc">Number and spacing of fixings: studio to confirm</span></span></li>
+        <li><span><b>Mark the hooks.</b> <span class="hookrule"></span> Before you drill, hold the work up to the marks: each hook should sit in a gap in the macramé, so move a mark a little if it lands on a knot.</span></li>
+        <li class="warn"><span><b>Never at the very ends.</b> Do not hang the work from the outer wooden ends of the rod. The works are heavy, and hanging from the edges can warp the piece over time. Always hang it on hooks set inward, as above.</span></li>
         <li><span><b>Check level, then check again.</b> Lay the level across both marks before you drill. A few millimetres show across a long rod.</span></li>
-        <li><span><b>Drill and fix.</b> Drill to the depth of your wall plug, tap the plug in flush, and drive the screw or bracket home, firm but not forced.</span></li>
-        <li><span><b>Lift and rest.</b> With one person at each end, lift the work by the rod and rest it on the fixings. Step back, check level by eye and with the level.</span></li>
+        <li><span><b>Drill and fix.</b> Drill each mark to the depth of the anchor bolt, set the bolt with its yarn-wrapped washer against the wall, and fix the yarn-wrapped hook, firm but not forced.</span></li>
+        <li><span><b>Lift and rest.</b> With one person at each end, lift the work by the rod and rest it on the hooks through the gaps in the macramé. Step back, check level by eye and with the level.</span></li>
         <li><span><b>Let it fall.</b> Run your fingers gently down the cords to settle them, and ease the fringe straight. Peel away the tape.</span></li>
       </ol>
     </article>
@@ -210,11 +215,18 @@ pick.innerHTML = works.map(w => `<button type="button" data-id="${w.id}" aria-pr
 pick.onclick = e => { const b = e.target.closest("button"); if (!b) return; cur = works.find(w => w.id === b.dataset.id); pick.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); calc(); };
 document.querySelector(".mode").onclick = e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; document.querySelectorAll(".mode button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("furnL").hidden = mode !== "above"; calc(); };
 furn.oninput = calc;
+// Studio rule: under 4 ft, 2 hooks 8–10 in from each end; above 5 ft, 3 hooks: centre + 10–12 in from each end
+function hooks(wft) {
+  if (wft < 4) return { n: 2, edge: "8–10 in", at: 9 * 2.54, text: "two hooks, each 8 to 10 inches (20 to 25 cm) in from the ends of the work" };
+  if (wft > 5) return { n: 3, edge: "10–12 in", at: 11 * 2.54, text: "three hooks: one at the centre, and one 10 to 12 inches (25 to 30 cm) in from each end" };
+  return { n: 0, text: "" };
+}
 function calc() {
   const wcm = cur.w * FT, hcm = cur.h * FT, f = +furn.value;
   document.getElementById("furnO").textContent = `· ${f} cm`;
   let bottom = mode === "eye" ? Math.max(EYE - hcm / 2, 30) : f + GAP;
   const top = bottom + hcm;
+  const H = hooks(cur.w);
   document.getElementById("ans").innerHTML = `<strong>${cm(top)} cm</strong> from the floor <span class="muted">(${toFt(top)})</span>`;
   document.getElementById("why").textContent = mode === "eye"
     ? (EYE - hcm / 2 >= 30 ? `This puts the centre of ${cur.t} at ${EYE} cm, about eye level, with its fringe ${cm(bottom)} cm above the floor.` : `${cur.t} is tall, so we keep its fringe ${cm(bottom)} cm clear of the floor.`)
@@ -229,16 +241,21 @@ function calc() {
     <line x1="0" y1="${ceil}" x2="${W}" y2="${ceil}" stroke="#1A1613" stroke-width="2"/>
     ${fx}
     <line x1="${x0 - 12}" y1="${Y(top)}" x2="${x0 + wcm + 12}" y2="${Y(top)}" stroke="#B4904A" stroke-width="5" stroke-linecap="round"/>
+    ${H.n ? [x0 + H.at, x0 + wcm - H.at].concat(H.n === 3 ? [x0 + wcm / 2] : []).map(x => `<path d="M${x} ${Y(top) - 10}v14a6 6 0 0 0 12 0" fill="none" stroke="#1A1613" stroke-width="2.4" stroke-linecap="round" transform="translate(-6 0)"/>`).join("") : ""}
     <rect x="${x0}" y="${Y(top) + 3}" width="${wcm}" height="${hcm - 3}" fill="${cur.tone}" opacity=".9"/>
     <line x1="-14" y1="${Y(top)}" x2="${W + 14}" y2="${Y(top)}" stroke="#5A1828" stroke-width="1.4" stroke-dasharray="6 6"/>
     <line x1="${W + 22}" y1="${Y(0)}" x2="${W + 22}" y2="${Y(top)}" stroke="#7C7268" stroke-width="1.2"/>
     <text x="${W + 16}" y="${Y(top) - 8}" text-anchor="end" font-family="Josefin Sans,sans-serif" font-size="15" letter-spacing="1" fill="#5A1828">${cm(top)} CM</text>`;
+  function hookLine() { return H.text.charAt(0).toUpperCase() + H.text.slice(1) + ` (${H.n === 3 ? `centre at ${cm(wcm / 2)} cm, others at about ${cm(H.at)} cm from each end` : `at about ${cm(H.at)} cm from each end`}, measured along the ${cm(wcm)} cm width).`; }
+  document.querySelectorAll(".hookrule").forEach(e => e.innerHTML = H.n ? `${cur.t} is ${KTfmt.ft(cur.w)} wide, so use ${H.text}.` : `Works under 4 ft wide take two hooks; works over 5 ft take three. <span class="tbc">${cur.t} (${KTfmt.ft(cur.w)}): studio to confirm</span>`);
   document.getElementById("card").innerHTML = `<h3>${cur.t}</h3><dl>
     <dt>Work size</dt><dd>${cm(wcm)} × ${cm(hcm)} cm (${KTfmt.ft(cur.w)} × ${KTfmt.ft(cur.h)})</dd>
     <dt>Rod height</dt><dd>${cm(top)} cm from finished floor to the top of the rod, ${mode === "eye" ? "work centred at eye level" : `${GAP} cm above furniture ${f} cm high`}</dd>
     <dt>Centre</dt><dd>On the centre line of the wall or the furniture below</dd>
+    <dt>Fixings</dt><dd>Heavy-duty anchor bolts into concrete or masonry, with the yarn-wrapped hooks and washers supplied. ${H.n ? hookLine() : `<span class="tbc">Number of hooks for works 4 to 5 ft wide: studio to confirm</span>`}</dd>
+    <dt>Hook position</dt><dd>Each hook sits in a gap in the macramé; adjust a mark slightly if it lands on a knot</dd>
+    <dt>Do not</dt><dd>Hang from the outer wooden ends of the rod: the work is heavy and can warp over time</dd>
     <dt>Weight</dt><dd><span class="tbc">Studio to confirm</span></dd>
-    <dt>Fixings</dt><dd>Into masonry with wall plugs, or into studs or blocking on gypsum and panel walls, rated for the weight. <span class="tbc">Number and spacing: studio to confirm</span></dd>
     <dt>Level</dt><dd>Check across the full rod before and after hanging</dd>
     <dt>Questions</dt><dd>contact@theknottythings.com · +91 97170 40077</dd></dl>`;
 }
