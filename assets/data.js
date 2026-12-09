@@ -28,7 +28,7 @@ window.KT = {
     {id:"dripping-gold",t:"Dripping Gold",form:"Tapestry",pos:"noun",ph:"/ˈdrɪp.ɪŋ ɡoʊld/",def:["ostentatiously costly and luxurious","overflowing prosperity"],w:7,h:5,c:"Gold & river reed",tone:"#B08A3E",insp:"gold-light",
       lede:"Refined, and elegance personified.",
       s:["Every knot under the golden spotlight celebrates the controlled mastery of macramé. The earthy browns of wild river reeds tame the over-indulgence of the golden glow.","Gold chords amplify the vibrational energy associated with power, wealth, longevity and happiness."]},
-    {id:"sargasso",t:"Sargasso",form:"Tapestry",pos:"noun",ph:"/sɑːˈɡæs.oʊ/",def:["a brown seaweed that floats in huge masses, sometimes so dense you'd think you could walk on it"],w:4.5,h:5.5,c:"Reed & red",tone:"#8C3A2B",insp:"reeds",more:5,
+    {id:"sargasso",t:"Sargasso",form:"Tapestry",pos:"noun",ph:"/sɑːˈɡæs.oʊ/",def:["a brown seaweed that floats in huge masses, sometimes so dense you'd think you could walk on it"],w:4.5,h:5.5,c:"Reed & red",tone:"#8C3A2B",insp:"reeds",more:4,
       lede:"Biophilic warmth that brings the outdoors in.",
       s:["Wild river reeds, indigenous to the Bengal region, have been handpicked for their symmetry and tone. They mimic the mystical sway of kelp.","The macramé is contained within the centre like an enigmatic pathway that urges one to walk on an impossibly dispersed seaweed tangle."]},
     {id:"haulm",t:"Haulm",form:"Tapestry",pos:"noun",ph:"/hɔːm/",def:["a slender or elongated structure that supports a plant","stalks or stems"],w:6,h:4,c:"Reed & ivory",tone:"#A88B63",insp:"reed-hands",more:4,
