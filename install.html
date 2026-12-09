@@ -102,6 +102,7 @@
 </head>
 <body data-page="install" data-header="light">
 <header class="phero"><div class="wrap">
+  <a class="back label" id="back" href="collection.html"><span data-icon="back"></span> <span id="backT">Back to the collection</span></a>
   <span class="label">The installation guide</span>
   <h1>Installing your <em>art.</em></h1>
   <p>Every Knotty Things artwork hangs from a rod. With a level, a drill and an unhurried hour, you or your carpenter can install it as it was made to be seen. This guide takes you through it, one step at a time.</p>
@@ -260,6 +261,16 @@
 <script src="assets/site.js?v=3"></script>
 <script>
 const works = KT.works.filter(w => w.form === "Tapestry");
+// Back: to the artwork the visitor came from (or wherever they were), returning to the same place on that page
+(() => {
+  const id = new URLSearchParams(location.search).get("w"), from = KT.works.find(w => w.id === id), back = document.getElementById("back");
+  if (from) { back.href = `work.html?w=${from.id}`; document.getElementById("backT").textContent = `Back to ${from.t}`; }
+  let ref; try { ref = document.referrer ? new URL(document.referrer) : null; } catch { ref = null; }
+  if (ref && ref.origin === location.origin && ref.href !== location.href) {
+    if (!from) { const names = { "index.html": "Back to home", "collection.html": "Back to the collection", "trade.html": "Back to trade", "commission.html": "Back to the commission" }; document.getElementById("backT").textContent = names[ref.pathname.split("/").pop() || "index.html"] || "Back"; }
+    back.addEventListener("click", e => { e.preventDefault(); history.back(); });
+  }
+})();
 const FT = 30.48, EYE = 150, GAP = 25;            // cm: centre at eye level, gap above furniture
 const cm = v => Math.round(v), toFt = c => { const i = Math.round(c / 2.54); return `${Math.floor(i / 12)} ft ${i % 12} in`; };
 let cur = works.find(w => w.id === new URLSearchParams(location.search).get("w")) || works[0], mode = "eye";
