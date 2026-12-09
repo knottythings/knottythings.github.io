@@ -27,7 +27,7 @@
 .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--reed);padding-top:5px}
 .steps b{font-weight:500}
 .hookfig{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:center;margin:34px 0 0;max-width:860px}
-.hookfig img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.hookfig .hooksvg{width:100%;max-width:340px;height:auto;display:block;justify-self:center;border:1px solid var(--line);padding:clamp(14px,2vw,26px)}
 .hookfig .label{color:var(--reed);display:block;margin-bottom:14px}
 .parts{list-style:none;padding:0;margin:0;counter-reset:p}
 .parts li{counter-increment:p;padding:14px 0;border-top:1px solid var(--line);font-size:18px;color:var(--ink-2)}
@@ -111,7 +111,24 @@
       <h2 class="rv">What arrives</h2>
       <p class="rv">Open the package on a clean, flat surface, with room to lay the work out at full length. Lift it by the rod, never by the cords, and let it hang or lie flat while you read on.</p>
       <figure class="hookfig rv">
-        <img src="img/install-hooks.jpg" alt="Three Knotty Things hanging hooks: yarn-wrapped hooks and washers on heavy-duty anchor bolts" loading="lazy">
+        <svg class="hooksvg" viewBox="40 36 180 256" role="img" aria-label="Line drawing of the hanging hook: a yarn-wrapped hook, a yarn-wrapped washer, and the anchor bolt that goes into the wall">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path id="hk" d="M100 142 C100 128 74 124 70 100 C66 74 82 52 106 52 C126 52 134 66 127 77" stroke="#1A1613" stroke-width="17"/>
+            <path d="M100 142 C100 128 74 124 70 100 C66 74 82 52 106 52 C126 52 134 66 127 77" stroke="#F3EEE6" stroke-width="14.4"/>
+            <path d="M100 142 C100 128 74 124 70 100 C66 74 82 52 106 52 C126 52 134 66 127 77" stroke="#9A7E58" stroke-width="12" stroke-dasharray=".8 4" stroke-linecap="butt" opacity=".5"/>
+            <ellipse cx="100" cy="150" rx="27" ry="5.5" fill="#F3EEE6" stroke="#1A1613" stroke-width="1.3"/>
+            <ellipse cx="100" cy="150" rx="27" ry="5.5" stroke="#9A7E58" stroke-width="2.4" stroke-dasharray=".8 3.4" stroke-linecap="butt" opacity=".5"/>
+            <path d="M86 156 V236 M114 156 V236 M86 236 H114" stroke="#1A1613" stroke-width="1.3"/>
+            <path d="M100 168 V230" stroke="#1A1613" stroke-width=".8" opacity=".5"/>
+            <path d="M86 212 H114 M86 218 H114 M86 224 H114 M86 230 H114" stroke="#1A1613" stroke-width=".8" opacity=".6"/>
+            <path d="M88 236 L84 250 L90 262 H110 L116 250 L112 236" stroke="#1A1613" stroke-width="1.3"/>
+            <path d="M100 236 V262" stroke="#1A1613" stroke-width=".8" opacity=".45"/>
+            <path d="M95 262 V278 H105 V262" stroke="#1A1613" stroke-width="1.2"/>
+            <path d="M95 266 H105 M95 270 H105 M95 274 H105" stroke="#1A1613" stroke-width=".7" opacity=".6"/>
+          </g>
+          <g stroke="#7C7268" stroke-width=".7" fill="none"><path d="M136 70 H186"/><path d="M128 150 H186"/><path d="M116 200 H186"/></g>
+          <g font-family="Josefin Sans,sans-serif" font-size="10" letter-spacing="1.6" fill="#9A7E58"><text x="192" y="73.5">1</text><text x="192" y="153.5">2</text><text x="192" y="203.5">3</text></g>
+        </svg>
         <figcaption>
           <span class="label">The hanging hooks</span>
           <ol class="parts">
