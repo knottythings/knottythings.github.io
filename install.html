@@ -279,11 +279,10 @@ pick.innerHTML = [cur, ...works.filter(w => w !== cur)].map(w => `<button type="
 pick.onclick = e => { const b = e.target.closest("button"); if (!b) return; cur = works.find(w => w.id === b.dataset.id); pick.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); const l = b.offsetLeft - pick.offsetLeft; if (l < pick.scrollLeft || l + b.offsetWidth > pick.scrollLeft + pick.clientWidth) pick.scrollTo({ left: Math.max(0, l - 24), behavior: "smooth" }); calc(); };
 document.querySelector(".mode").onclick = e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; document.querySelectorAll(".mode button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("furnL").hidden = mode !== "above"; calc(); };
 furn.oninput = calc;
-// Studio rule: under 4 ft, 2 hooks 8–10 in from each end; above 5 ft, 3 hooks: centre + 10–12 in from each end
+// Studio rule: under 4 ft, 2 hooks 8–10 in from each end; 4 ft and wider, 3 hooks: centre + 10–12 in from each end
 function hooks(wft) {
   if (wft < 4) return { n: 2, edge: "8–10 in", at: 9 * 2.54, text: "two hooks, each 8 to 10 inches (20 to 25 cm) in from the ends of the artwork" };
-  if (wft > 5) return { n: 3, edge: "10–12 in", at: 11 * 2.54, text: "three hooks: one at the centre, and one 10 to 12 inches (25 to 30 cm) in from each end" };
-  return { n: 0, text: "" };
+  return { n: 3, edge: "10–12 in", at: 11 * 2.54, text: "three hooks: one at the centre, and one 10 to 12 inches (25 to 30 cm) in from each end" };
 }
 // The yarn-wrapped hook, as in the drawing in Chapter I: washer against the wall, the rod resting in the cup
 function hookAt(x, y) {
