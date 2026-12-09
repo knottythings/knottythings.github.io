@@ -80,7 +80,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
     <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"></div>
     <div class="f"><label for="c">City, country</label><input id="c" name="city"></div>
     <div class="f full"><label>I'd like</label>
-      <div class="checks"><label><input type="checkbox" value="Lookbook &amp; specs" checked> Lookbook &amp; specs</label><label><input type="checkbox" value="Material samples"> Material samples</label><label><input type="checkbox" value="A studio call"> A studio call</label></div></div>
+      <div class="checks"><label><input type="checkbox" value="Lookbook &amp; specs" checked> Lookbook &amp; specs</label><label><input type="checkbox" value="Material samples"> Material samples</label><label><input type="checkbox" value="A studio call"> A studio call</label><label><input type="checkbox" value="Installation by our team"> Installation by our team</label></div></div>
     <div class="f full"><label for="p">Current project (optional)</label><textarea id="p" name="project" rows="2"></textarea></div>
     <button class="btn" type="submit">Send request <span class="arr">→</span></button>
     <p class="note" id="note" aria-live="polite"></p>
@@ -103,7 +103,7 @@ document.getElementById("f").onsubmit = e => {
   const wants = [...f.querySelectorAll(".checks input:checked")].map(x => x.value).join(", ");
   btn.disabled = true; note.textContent = "Sending…";
   KTsend("trade", { name: f.n.value, company: f.s.value, email: f.e.value, city: f.c.value, wants, project: f.p.value })
-    .then(() => { f.reset(); note.textContent = "Thank you. Your request has reached the studio; we'll reply personally."; })
+    .then(() => { f.reset(); note.innerHTML = 'Thank you. Your request has reached the studio; we\'ll reply personally.<br>While we prepare it, <a class="link" href="install.html">the installation guide</a> shows how each artwork is installed.'; })
     .catch(() => { note.innerHTML = 'Sorry, that didn\'t send. Please try again, or email <a href="mailto:contact@theknottythings.com" style="border-bottom:1px solid">contact@theknottythings.com</a>.'; })
     .finally(() => { btn.disabled = false; });
 };
