@@ -7,7 +7,7 @@ window.KT = {
     {id:"swarm",more:4,detailLast:true,t:"The Swarm",form:"Tapestry",pos:"noun · verb",ph:"/swɔːm/",def:["to move in or form a large, dense group, especially in a busy or active way"],w:6.5,h:5,c:"Natural cord",tone:"#A88B63",insp:"dragonfly",
       lede:"The quiet choreography of flight.",
       s:["Inspired by the delicate geometry of butterfly wings and the structural finesse of dragonflies, each knot traces the rhythm of nature in motion.","Openwork knotting mimics the wing's mesh, fine cords and precise knots capturing lightness in a structurally sound artwork."]},
-    {id:"jade",more:5,detailLast:true,insp:"lattice-vault",t:"Jade",form:"Tapestry",pos:"noun",ph:"/dʒeɪd/",def:["a valuable green-hued stone revered for its symbolism of purity, harmony, and protection in various cultures"],w:6.5,h:5,c:"Sage green",tone:"#6F7D47",
+    {id:"jade",more:4,detailLast:true,insp:"lattice-vault",t:"Jade",form:"Tapestry",pos:"noun",ph:"/dʒeɪd/",def:["a valuable green-hued stone revered for its symbolism of purity, harmony, and protection in various cultures"],w:6.5,h:5,c:"Sage green",tone:"#6F7D47",
       lede:"Prosperity in stillness.",
       s:["A meditation on form and balance, Jade explores the transition from linear to curvilinear through precise knotwork.","The composition is framed by motifs drawn from traditional talismans, grounding the artwork in both structure and meaning."]},
     {id:"okha",t:"Okha",form:"Tapestry",pos:"noun",ph:"/ˈoʊ.kʰa/",def:["from jharokha: jhar (bells) and okha (window)","a window or opening with decorative elements, like bells"],w:4.5,h:7.5,c:"Oxblood",tone:"#5C1A2A",insp:"jharokha",more:4,
