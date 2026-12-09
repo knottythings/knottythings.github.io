@@ -70,13 +70,13 @@ const sw = document.getElementById("sw");
 sw.innerHTML = Object.keys(families).map(f => `<button aria-pressed="false" data-fam="${f}" title="${f}" aria-label="${f} palette" style="background:${famTone[f]}"></button>`).join("");
 function render() {
   const list = KT.works.filter(w => (form === "All" || w.form === form) && (!fam || families[fam].includes(w.c)));
-  document.getElementById("count").textContent = `${list.length} work${list.length === 1 ? "" : "s"}`;
+  document.getElementById("count").textContent = `${list.length} artwork${list.length === 1 ? "" : "s"}`;
   document.getElementById("grid").innerHTML = list.length ? list.map(w => w.form === "Tapestry"
     ? `<a class="card" href="work.html?w=${w.id}"><div class="im"><img src="img/${w.id}-room.jpg" alt="${w.t} installed in a room" loading="lazy"><img class="d" src="img/${w.id}-detail.jpg" alt="" loading="lazy"></div>
        <div class="row"><h2>${w.t}</h2><span class="dims">${ft(w.w)} × ${ft(w.h)}</span></div><p class="def">${w.def[0]}</p></a>`
     : `<a class="card" href="installations.html#${w.id}"><div class="im"><img src="img/${w.id}-room.jpg" alt="${w.t}, ${w.form.toLowerCase()} by Knotty Things" loading="lazy"></div>
        <div class="row"><h2>${w.t}</h2><span class="dims">${w.form}</span></div><p class="def">${w.def[0]}</p></a>`).join("")
-    : `<p class="empty">No works match this combination. <button class="link" style="background:none;border:0;border-bottom:1px solid;cursor:pointer" onclick="reset()">Show everything</button></p>`;
+    : `<p class="empty">No artworks match this combination. <button class="link" style="background:none;border:0;border-bottom:1px solid;cursor:pointer" onclick="reset()">Show everything</button></p>`;
 }
 function reset() { form = "All"; fam = null; sync(); render(); }
 function sync() {
