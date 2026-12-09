@@ -256,7 +256,7 @@
   </div>
 </div></section>
 
-<script src="assets/data.js?v=4"></script>
+<script src="assets/data.js?v=3"></script>
 <script src="assets/site.js?v=3"></script>
 <script>
 const works = KT.works.filter(w => w.form === "Tapestry");
@@ -303,7 +303,11 @@ function calc() {
     <line x1="0" y1="${ceil}" x2="${W}" y2="${ceil}" stroke="#1A1613" stroke-width="2"/>
     ${fx}
     <line x1="${x0 - 12}" y1="${Y(top)}" x2="${x0 + wcm + 12}" y2="${Y(top)}" stroke="#B4904A" stroke-width="5" stroke-linecap="round"/>
-    <rect x="${x0}" y="${Y(top) + 3}" width="${wcm}" height="${hcm - 3}" fill="${cur.tone}"/>${KT.art.svg(cur, x0, Y(top) + 3, wcm, hcm - 3)}
+    <defs><pattern id="tx" patternUnits="userSpaceOnUse" width="15.24" height="21.34" x="${x0}" y="${Y(top) + 3}">
+      <rect width="15.24" height="21.34" fill="${cur.tone}"/>
+      <path d="M1.83 0V21.34M5.79 0V21.34M9.45 0V21.34M13.41 0V21.34" stroke="rgba(255,255,255,.16)" stroke-width="1.07"/>
+      <path d="M7.62 3.66L12.8 10.67L7.62 17.68L2.44 10.67Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".91"/></pattern></defs>
+    <rect x="${x0}" y="${Y(top) + 3}" width="${wcm}" height="${hcm - 3}" fill="url(#tx)"/>
     <line x1="-14" y1="${Y(top)}" x2="${W + 14}" y2="${Y(top)}" stroke="#5A1828" stroke-width="1.4" stroke-dasharray="6 6"/>
     ${H.n ? [x0 + H.at, x0 + wcm - H.at].concat(H.n === 3 ? [x0 + wcm / 2] : []).map(x => hookAt(x, Y(top))).join("") : ""}
     <line x1="${W + 22}" y1="${Y(0)}" x2="${W + 22}" y2="${Y(top)}" stroke="#7C7268" stroke-width="1.2"/>
