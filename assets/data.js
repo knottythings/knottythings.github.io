@@ -40,7 +40,7 @@ window.KT = {
     {id:"lune",more:4,lead:["detail-2","detail-4","detail","detail-3","detail-5"],t:"Lune",form:"Tapestry",pos:"noun",ph:"/luːn/",def:["a crescent-shaped figure or a half-moon","pertaining to the moon"],w:7,h:4,c:"Silver grey",tone:"#6B6E72",insp:"moon-phases",
       lede:"The cycle of growth, change and renewal.",
       s:["The translation of linear chords to lunar spheres and crescents involves complex mastery over macramé, with a mystical silvery sheen.","Each phase is linked to a unique energy that can guide intentions, build momentum and facilitate emotional well-being."]},
-    {id:"fila-y",more:4,insp:"black-reeds",t:"Fila Y",form:"Tapestry",pos:"noun",ph:"/ˈfi.la/",def:["Latin: thread or line","a row of objects arranged side by side"],w:3.5,h:7,c:"Beige & metal",tone:"#C4A47F",
+    {id:"fila-y",more:3,insp:"black-reeds",t:"Fila Y",form:"Tapestry",pos:"noun",ph:"/ˈfi.la/",def:["Latin: thread or line","a row of objects arranged side by side"],w:3.5,h:7,c:"Beige & metal",tone:"#C4A47F",
       lede:"An ode to the line.",
       s:["Fila tests the boundaries of linearity. Accented with luxurious metal chords, austere lines form a 'Y'.","A statement addition to any space, elevating vertical architecture in a unique way."]},
     {id:"fila-x",more:5,lead:["detail","detail-3"],insp:"crossed-lines",t:"Fila X",form:"Tapestry",pos:"noun",ph:"/ˈfi.la/",def:["Latin: thread or line","a row of objects arranged side by side"],w:2.5,h:7,c:"Beige & metal",tone:"#C4A47F",
