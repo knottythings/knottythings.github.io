@@ -46,7 +46,7 @@ window.KT = {
     {id:"fila-x",more:10,lead:["detail-6","detail-3","detail-4"],insp:"crossed-lines",t:"Fila X",form:"Tapestry",pos:"noun",ph:"/ˈfi.la/",def:["Latin: thread or line","a row of objects arranged side by side"],w:2.5,h:7,c:"Beige & metal",tone:"#C4A47F",
       lede:"Controlled mastery over lines.",
       s:["Simple yet complex, the mesmerising play of chords that form an 'X' invites contemplation and conversation.","The Fila series continues: a new direction taking the language of the line further is in the studio now."]},
-    {id:"thoth",more:11,lead:["detail-2","detail-7","detail-5","detail","detail-10","detail-8"],t:"Thoth",form:"Tapestry",pos:"noun",ph:"/θoʊθ/",def:["the Egyptian god of wisdom, learning and magic; scribe of the gods"],w:4,h:7,c:"Charcoal & tan",tone:"#3B342E",insp:"hieroglyph",
+    {id:"thoth",more:7,lead:["detail-2","detail-5","detail-4","detail","detail-7","detail-6"],t:"Thoth",form:"Tapestry",pos:"noun",ph:"/θoʊθ/",def:["the Egyptian god of wisdom, learning and magic; scribe of the gods"],w:4,h:7,c:"Charcoal & tan",tone:"#3B342E",insp:"hieroglyph",
       lede:"Sacred carvings, translated into chorded form.",
       s:["Bold, dramatic and steeped in symbolism, the artwork translates the hieroglyphs of ancient Egypt into chorded form.","Thoth brings positive energy and intention into a space, the scribe documenting divine deeds for all time."]},
     {id:"billow",t:"Billow",form:"Sculpture",pos:"noun · verb",ph:"/ˈbɪl.oʊ/",def:["a large undulating mass of something, typically cloud, smoke, or steam","to swell out, rise and roll like a great wave"],c:"Terra tones",tone:"#9A3B2A",status:"New · 2026",
