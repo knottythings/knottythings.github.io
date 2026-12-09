@@ -88,7 +88,6 @@ KT.art = {
     if (ph / pw > want * 1.25) ph = pw * want;
     const cl = this.clean[w.id] != null ? Math.min(this.clean[w.id] * PH, vy + ph) : vy + ph, fade = Math.min(ph * .12, cl - vy), id = "art" + w.id.replace(/\W/g, "");
     const mask = cl < vy + ph ? `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="${cl - fade}" x2="0" y2="${cl}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="${vx}" y="${vy}" width="${pw}" height="${ph}"><rect x="${vx}" y="${vy}" width="${pw}" height="${cl - fade - vy}" fill="#fff"/><rect x="${vx}" y="${cl - fade}" width="${pw}" height="${fade}" fill="url(#${id}g)"/></mask></defs>` : "";
-    const cords = mask ? `<defs><pattern id="${id}c" patternUnits="userSpaceOnUse" x="${vx}" width="${pw / Math.round(pw / 9)}" height="40"><rect width="100%" height="40" fill="${w.tone}"/><rect width="38%" height="40" fill="#fff" opacity=".1"/><path d="M0 0L${pw / Math.round(pw / 9)} 40" stroke="#000" stroke-opacity=".07" stroke-width="1.5"/></pattern></defs><rect x="${vx}" y="${cl - fade}" width="${pw}" height="${vy + ph - cl + fade}" fill="url(#${id}c)"/>` : "";
-    return `<svg x="${x}" y="${y}" width="${bw}" height="${bh}" viewBox="${vx} ${vy} ${pw} ${ph}" preserveAspectRatio="none">${mask}${cords}<image href="img/${w.id}-room.jpg" width="${PW}" height="${PH}"${mask ? ` mask="url(#${id})"` : ""}/></svg>`;
+    return `<svg x="${x}" y="${y}" width="${bw}" height="${bh}" viewBox="${vx} ${vy} ${pw} ${ph}" preserveAspectRatio="none">${mask}<image href="img/${w.id}-room.jpg" width="${PW}" height="${PH}"${mask ? ` mask="url(#${id})"` : ""}/></svg>`;
   }
 };
