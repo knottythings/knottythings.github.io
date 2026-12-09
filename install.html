@@ -272,7 +272,7 @@ const works = KT.works.filter(w => w.form === "Tapestry");
     back.addEventListener("click", e => { e.preventDefault(); history.back(); });
   }
 })();
-const FT = 30.48, EYE = 150, GAP = 25;            // cm: centre at eye level, gap above furniture
+const FT = 30.48, EYE = 5 * 30.48, GAP = 25;      // cm: studio rule, centre of the artwork at 5 ft; gap above furniture
 const cm = v => Math.round(v), toFt = c => { const i = Math.round(c / 2.54); return `${Math.floor(i / 12)} ft ${i % 12} in`; };
 let cur = works.find(w => w.id === new URLSearchParams(location.search).get("w")) || works[0], mode = "eye";
 const pick = document.getElementById("pick"), furn = document.getElementById("furn");
@@ -302,7 +302,7 @@ function calc() {
   const H = hooks(cur.w);
   document.getElementById("ans").innerHTML = `<strong>${cm(top)} cm</strong> from the floor <span class="muted">(${toFt(top)})</span>`;
   document.getElementById("why").textContent = mode === "eye"
-    ? (EYE - hcm / 2 >= 30 ? `This puts the centre of ${cur.t} at ${EYE} cm, about eye level, with its fringe ${cm(bottom)} cm above the floor.` : `${cur.t} is tall, so we keep its fringe ${cm(bottom)} cm clear of the floor.`)
+    ? (EYE - hcm / 2 >= 30 ? `The centre of ${cur.t} sits at 5 ft (152 cm), at eye level: 152 cm plus half its height, ${cm(hcm / 2)} cm. Its fringe ends ${cm(bottom)} cm above the floor.` : `${cur.t} is tall, so we keep its fringe ${cm(bottom)} cm clear of the floor.`)
     : `This leaves ${GAP} cm between the furniture and the fringe, so the two read as one composition.`;
   if (top > 280) document.getElementById("why").textContent += ` Your wall needs at least ${cm(top + 15)} cm of height for this; if it is lower, we can make ${cur.t} to a shorter size.`;
   // drawing (cm units)
@@ -327,7 +327,7 @@ function calc() {
   document.querySelectorAll(".hookrule").forEach(e => e.innerHTML = `${cur.t} is ${KTfmt.ft(cur.w)} wide, so use ${H.text}.`);
   document.getElementById("card").innerHTML = `<h3>${cur.t}</h3><dl>
     <dt>Artwork size</dt><dd>${cm(wcm)} × ${cm(hcm)} cm (${KTfmt.ft(cur.w)} × ${KTfmt.ft(cur.h)})</dd>
-    <dt>Rod height</dt><dd>${cm(top)} cm from finished floor to the top of the rod, ${mode === "eye" ? "artwork centred at eye level" : `${GAP} cm above furniture ${f} cm high`}</dd>
+    <dt>Rod height</dt><dd>${cm(top)} cm from finished floor to the top of the rod, ${mode === "eye" ? `centre of the artwork at 5 ft (152 cm) + half its height (${cm(hcm / 2)} cm)` : `${GAP} cm above furniture ${f} cm high`}</dd>
     <dt>Centre</dt><dd>On the centre line of the wall or the furniture below</dd>
     <dt>Fixings</dt><dd>Heavy-duty anchor-bolt hooks (supplied, yarn-wrapped hook and washer) into concrete, masonry or a wooden panel; for a gypsum wall, contact us first. ${hookLine()}</dd>
     <dt>Hook position</dt><dd>Each hook sits in a gap in the macramé; adjust a mark slightly if it lands on a knot</dd>
