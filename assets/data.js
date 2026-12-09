@@ -71,3 +71,23 @@ window.KT = {
     {d: "2026-07-23", tag: "Recognition", t: "When the highest office of Indian textiles stops to listen", x: "Ms. Neelam Shami Rao, Secretary, Ministry of Textiles, visited us at Indie Haat and heard the story of artisans who found their way back to craft. Her appreciation belongs to every hand that remembered.", img: "journal-minister-listens", ig: "https://www.instagram.com/p/DbKcEfhEwnR/", likes: 144}
   ]
 };
+
+// The artwork itself, cut from its room photo, for the to-scale drawings (artwork pages and the installation guide).
+// CROP: where the artwork sits in its room photo, as fractions (left, top, right, bottom; bottom null = hidden by furniture).
+// CLEAN: where furniture starts covering the artwork; the photo fades out just above it and the artwork's colour carries on.
+KT.art = {
+  crop: { ascend:[.21,.19,.835,.82], swarm:[.207,.397,.797,null], jade:[.212,.397,.797,null], okha:[.194,.16,.824,.855], reef:[.365,.048,.707,null], komyo:[.19,.277,.78,.523], repose:[.144,.135,.856,.677], onda:[.063,.203,.94,.65], "dripping-gold":[.03,.145,.93,.645], sargasso:[.248,.194,.757,.613], haulm:[.077,.161,.94,.603], ivor:[.153,.313,.842,.677], lune:[.059,.271,.96,.59], "fila-y":[.392,.097,.842,.694], "fila-x":[.338,.116,.662,.7], thoth:[.207,.1,.585,.877] },
+  dim: { ascend:[1008,1392], swarm:[1004,1392], jade:[1015,1392], okha:[1009,1392], reef:[1080,1350], komyo:[1080,1350], repose:[1080,1350], onda:[1009,1392], "dripping-gold":[1009,1392], sargasso:[1000,1392], haulm:[1009,1392], ivor:[1080,1350], lune:[1080,1350], "fila-y":[1080,1350], "fila-x":[1080,1350], thoth:[1080,1350] },
+  clean: { ascend:.715, swarm:.7, jade:.575, okha:.615, onda:.6, thoth:.69 },
+  // SVG for artwork w drawn in the box (x, y, width, height) at its listed proportions. If the photo shows it taller
+  // than listed by more than 25%, it is shown from the top rather than squashed.
+  svg(w, x, y, bw, bh) {
+    const c = this.crop[w.id], d = this.dim[w.id]; if (!c || !d) return "";
+    const [PW, PH] = d, pw = (c[2] - c[0]) * PW, want = bh / bw, vx = c[0] * PW, vy = c[1] * PH;
+    let ph = c[3] == null ? pw * want : (c[3] - c[1]) * PH;
+    if (ph / pw > want * 1.25) ph = pw * want;
+    const cl = this.clean[w.id] != null ? Math.min(this.clean[w.id] * PH, vy + ph) : vy + ph, fade = Math.min(ph * .12, cl - vy), id = "art" + w.id.replace(/\W/g, "");
+    const mask = cl < vy + ph ? `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="${cl - fade}" x2="0" y2="${cl}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="${vx}" y="${vy}" width="${pw}" height="${ph}"><rect x="${vx}" y="${vy}" width="${pw}" height="${cl - fade - vy}" fill="#fff"/><rect x="${vx}" y="${cl - fade}" width="${pw}" height="${fade}" fill="url(#${id}g)"/></mask></defs>` : "";
+    return `<svg x="${x}" y="${y}" width="${bw}" height="${bh}" viewBox="${vx} ${vy} ${pw} ${ph}" preserveAspectRatio="none">${mask}<image href="img/${w.id}-room.jpg" width="${PW}" height="${PH}"${mask ? ` mask="url(#${id})"` : ""}/></svg>`;
+  }
+};
