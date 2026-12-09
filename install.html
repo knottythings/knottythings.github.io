@@ -125,7 +125,7 @@
     <article class="ch" id="arrives">
       <span class="num">Chapter I</span>
       <h2 class="rv">What arrives</h2>
-      <p class="rv">Open the package on a clean, flat surface, with room to lay the artwork out at full length. Lift it by the rod, never by the cords, and let it hang or lie flat while you read on.</p>
+      <p class="rv">Your artwork travels rolled. Unroll it on a clean, flat surface, with room to lay it out at full length. Lift it by the rod, never by the cords, and let it hang or lie flat while you read on.</p>
       <p class="rv arrive-in">Alongside your artwork, you will find:</p>
       <ol class="arrives rv">
         <li><b>Your artwork</b>Knotted on its rod, finished with end caps.</li>
@@ -159,7 +159,6 @@
           </ol>
         </figcaption>
       </figure>
-      <div class="tbc-box rv"><span class="label">For the studio to fill in</span>How the artwork is wrapped, and whether the fringe needs time to settle after unpacking.</div>
     </article>
 
     <article class="ch" id="place">
@@ -170,7 +169,7 @@
         <li><span><b>Give it room.</b> Leave clear wall on either side; on a wall to itself, an artwork rarely looks too large.</span></li>
         <li><span><b>Mind the light.</b> Keep it out of strong direct sun, which fades natural cord over time. Side light brings out the knots.</span></li>
         <li><span><b>Keep it dry and calm.</b> Away from damp walls, kitchens, heaters and the draught of an air-conditioner.</span></li>
-        <li><span><b>Know your wall.</b> The anchor bolts go into a concrete or masonry wall, or into a wooden panel. If your wall is gypsum board, or you are unsure what is behind it, write to us before you drill.</span></li>
+        <li><span><b>Know your wall.</b> The anchor bolts go into a concrete or masonry wall, or into a wooden panel. If you are installing on a gypsum wall, or are unsure what is behind it, contact us before you drill.</span></li>
       </ol>
     </article>
 
@@ -200,7 +199,7 @@
         <div><span class="label">Measure</span>Measuring tape</div>
         <div><span class="label">Mark</span>Soft pencil and low-tack masking tape</div>
         <div><span class="label">Level</span>Spirit level, as long as you have</div>
-        <div><span class="label">Drill</span>A masonry or wood bit, as wide as the anchor sleeve <span class="tbc">Bit size: studio to confirm</span></div>
+        <div><span class="label">Drill</span>A masonry or wood bit, as wide as the anchor sleeve</div>
         <div><span class="label">Fix</span>The anchor bolts, hooks and washers that come with your artwork</div>
         <div><span class="label">Hands</span>A second person, for anything wider than your arms</div>
       </div>
@@ -217,7 +216,7 @@
         <li><span><b>Check level, then check again.</b> Lay the level across both marks before you drill. A few millimetres show across a long rod.</span></li>
         <li><span><b>Drill and fix.</b> Drill each mark as deep as the anchor sleeve is long. Tap the anchor in until the yarn-wrapped washer meets the wall, then turn the hook clockwise until it is firm and the hook opens upward. Firm, never forced.</span></li>
         <li><span><b>Lift and rest.</b> With one person at each end, lift the artwork by the rod and rest it on the hooks through the gaps in the macramé. Step back, check level by eye and with the level.</span></li>
-        <li><span><b>Let it fall.</b> Run your fingers gently down the cords to settle them, and ease the fringe straight. Peel away the tape.</span></li>
+        <li><span><b>Let it settle.</b> Once the artwork is installed, draw the fringes down gently with a soft hand and let them settle. Peel away the tape.</span></li>
       </ol>
     </article>
 
@@ -325,15 +324,15 @@ function calc() {
     <line x1="${W + 22}" y1="${Y(0)}" x2="${W + 22}" y2="${Y(top)}" stroke="#7C7268" stroke-width="1.2"/>
     <text x="${W + 16}" y="${Y(top) - 8}" text-anchor="end" font-family="Josefin Sans,sans-serif" font-size="15" letter-spacing="1" fill="#5A1828">${cm(top)} CM</text>`;
   function hookLine() { return H.text.charAt(0).toUpperCase() + H.text.slice(1) + ` (${H.n === 3 ? `centre at ${cm(wcm / 2)} cm, others at about ${cm(H.at)} cm from each end` : `at about ${cm(H.at)} cm from each end`}, measured along the ${cm(wcm)} cm width).`; }
-  document.querySelectorAll(".hookrule").forEach(e => e.innerHTML = H.n ? `${cur.t} is ${KTfmt.ft(cur.w)} wide, so use ${H.text}.` : `Artworks under 4 ft wide take two hooks; artworks over 5 ft take three. <span class="tbc">${cur.t} (${KTfmt.ft(cur.w)}): studio to confirm</span>`);
+  document.querySelectorAll(".hookrule").forEach(e => e.innerHTML = `${cur.t} is ${KTfmt.ft(cur.w)} wide, so use ${H.text}.`);
   document.getElementById("card").innerHTML = `<h3>${cur.t}</h3><dl>
     <dt>Artwork size</dt><dd>${cm(wcm)} × ${cm(hcm)} cm (${KTfmt.ft(cur.w)} × ${KTfmt.ft(cur.h)})</dd>
     <dt>Rod height</dt><dd>${cm(top)} cm from finished floor to the top of the rod, ${mode === "eye" ? "artwork centred at eye level" : `${GAP} cm above furniture ${f} cm high`}</dd>
     <dt>Centre</dt><dd>On the centre line of the wall or the furniture below</dd>
-    <dt>Fixings</dt><dd>Heavy-duty anchor-bolt hooks (supplied, yarn-wrapped hook and washer) into concrete, masonry or a wooden panel. ${H.n ? hookLine() : `<span class="tbc">Number of hooks for artworks 4 to 5 ft wide: studio to confirm</span>`}</dd>
+    <dt>Fixings</dt><dd>Heavy-duty anchor-bolt hooks (supplied, yarn-wrapped hook and washer) into concrete, masonry or a wooden panel; for a gypsum wall, contact us first. ${hookLine()}</dd>
     <dt>Hook position</dt><dd>Each hook sits in a gap in the macramé; adjust a mark slightly if it lands on a knot</dd>
     <dt>Do not</dt><dd>Hang from the outer wooden ends of the rod: the artwork is heavy and can warp over time</dd>
-    <dt>Weight</dt><dd><span class="tbc">Studio to confirm</span></dd>
+    <dt>Weight</dt><dd>Varies by artwork; write to us for yours</dd>
     <dt>Level</dt><dd>Check across the full rod before and after hanging</dd>
     <dt>Questions</dt><dd>contact@theknottythings.com · +91 97170 40077</dd></dl>`;
 }
