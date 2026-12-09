@@ -27,7 +27,7 @@
     <div class="cols">
       <div><h4>Studio</h4><span>Luxuriously Artisanal. Radically Human.</span><span class="muted" style="color:rgba(243,238,230,.5)">Hyderabad · Handmade in India</span></div>
       <div><h4>Explore</h4>${links.map(([h,t])=>`<a href="${h}">${t}</a>`).join("")}</div>
-      <div><h4>Contact</h4><a href="contact.html">Write to us</a><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a><a href="tel:+919717040077">+91 97170 40077</a><a href="tel:+919717844077">+91 97178 44077</a></div>
+      <div><h4>Contact</h4><a href="contact.html">Write to us</a><a href="install.html">Installation guide</a><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a><a href="tel:+919717040077">+91 97170 40077</a><a href="tel:+919717844077">+91 97178 44077</a></div>
       <div><h4>Follow</h4><a href="https://www.instagram.com/the.knotty.things" target="_blank" rel="noopener">Instagram</a><a href="commission.html">Begin a commission</a><a href="system.html">Design system</a></div>
     </div>
     <div class="base"><span class="credits"><img class="adpro" src="img/ad-pro-2026.png" alt="AD PRO Directory, Featured Brand 2026" width="56" height="56" loading="lazy"><span>© ${(y => y > 2026 ? "2026–" + y : "2026")(new Date().getFullYear())} Knotty Things. All rights reserved.</span></span><span><a href="privacy.html">Privacy</a> · <a href="system.html">Design system</a> · <a href="https://in.linkedin.com/in/pankaj4927" target="_blank" rel="noopener">Website designed by Pankaj Rathoure</a></span></div></div>`;
