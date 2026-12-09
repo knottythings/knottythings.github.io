@@ -22,7 +22,7 @@ window.KT = {
     {id:"repose",more:3,insp:"ripple-curves",t:"Repose",form:"Tapestry",pos:"noun",ph:"/rɪˈpoʊz/",def:["a state of rest, tranquility, or stillness"],w:7,h:5,c:"Ivory",tone:"#D9D0C0",
       lede:"A soothing current of calm.",
       s:["A serene work in delicate ivory, embodying a tranquil state of rest. A gentle, flowing wave traverses the artwork, inviting viewers to surrender into a space of peace.","The hypnotic repetition of woven motifs and graceful curves creates an immersive sanctuary where mind and spirit find quietude."]},
-    {id:"onda",more:5,insp:"rock-strata",t:"Onda",form:"Tapestry",pos:"noun",ph:"/ˈon.da/",def:["Spanish: a small wave or series of waves caused by a slight breeze or an object dropping into water"],w:7,h:5,c:"Earthy beige",tone:"#C4A47F",
+    {id:"onda",more:2,insp:"rock-strata",t:"Onda",form:"Tapestry",pos:"noun",ph:"/ˈon.da/",def:["Spanish: a small wave or series of waves caused by a slight breeze or an object dropping into water"],w:7,h:5,c:"Earthy beige",tone:"#C4A47F",
       lede:"A humble knot, elevated into infinity.",
       s:["The beauty of Onda lies in its simplicity: a single knot repeated in an infinite tessellation, symbolizing the continuous flow of life's quiet ripples.","The flowing fringe, like a languid wave, shows how small influences create beauty that expands endlessly."]},
     {id:"dripping-gold",t:"Dripping Gold",form:"Tapestry",pos:"noun",ph:"/ˈdrɪp.ɪŋ ɡoʊld/",def:["ostentatiously costly and luxurious","overflowing prosperity"],w:7,h:5,c:"Gold & river reed",tone:"#B08A3E",insp:"gold-light",
