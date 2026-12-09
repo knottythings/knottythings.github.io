@@ -70,6 +70,14 @@
 .carp dl{display:grid;grid-template-columns:minmax(130px,200px) 1fr;margin:0}
 .carp dt,.carp dd{padding:12px 0;border-top:1px solid var(--line);margin:0}
 .carp dt{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);padding-top:16px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin-top:34px;max-width:860px}
+.ways div{padding:26px 26px 22px 0}
+.ways div+div{padding-left:26px;border-left:1px solid var(--line)}
+.ways .label{color:var(--reed);display:block;margin-bottom:12px}
+.ways h3{font-size:var(--t-m);margin:0 0 10px;font-weight:400}
+.ways p{color:var(--ink-2);margin:0;font-size:18px}
+.ask{margin-top:26px;font-size:20px;font-style:italic}
+@media (max-width:640px){.ways{grid-template-columns:1fr}.ways div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 .help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:34px}
 .help div{padding:22px 22px 10px 0}
 .help div+div{padding-left:22px;border-left:1px solid var(--line)}
@@ -228,13 +236,17 @@
     <article class="ch" id="help">
       <span class="num">Chapter VIII</span>
       <h2 class="rv">When we install</h2>
-      <p class="rv">Sculpture, installations and the largest works are installed by our team, planned around your site. If anything in this guide gives you pause, write to us before you drill.</p>
+      <p class="rv">If you are not confident, or cannot find someone to install it, our team is here. Sculpture, installations and the largest works are installed by our team, planned around your site.</p>
+      <div class="ways rv">
+        <div><span class="label">Guided, from afar</span><h3>We help you virtually</h3><p>Our team guides you, or your carpenter, through every step, from the first mark to the last cord settling.</p></div>
+        <div><span class="label">In person</span><h3>We install it for you</h3><p>A Knotty Things installation team comes to you and installs your art by hand.</p></div>
+      </div>
+      <p class="rv ask">Write to us for the charges and lead time.</p>
       <div class="help rv">
-        <div><span class="label">Write</span><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a></div>
+        <div><span class="label">Write</span><a href="mailto:contact@theknottythings.com?subject=Installation">contact@theknottythings.com</a></div>
         <div><span class="label">Call or WhatsApp</span><a href="tel:+919717040077">+91 97170 40077</a><br><a href="tel:+919717844077">+91 97178 44077</a></div>
         <div><span class="label">Plan an installation</span><a href="commission.html">Begin a commission</a></div>
       </div>
-      <div class="tbc-box rv"><span class="label">For the studio to fill in</span>Above what size the studio installs itself, in which cities, and whether there is a charge.</div>
     </article>
   </div>
 </div></section>
