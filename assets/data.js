@@ -16,7 +16,7 @@ window.KT = {
     {id:"reef",more:2,insp:"coral",t:"Reef",form:"Tapestry",pos:"noun",ph:"/riːf/",def:["a ridge of jagged rock, coral, or sand just above or below the surface of the sea"],w:4.5,h:6.5,c:"Fuchsia",tone:"#B5245E",
       lede:"The quiet intelligence of the sea floor.",
       s:["Polyps form symmetrical coral structures through intricate knotwork, and the biomimicry of seashells takes shape in the curved borders that crown the composition.","At the core, a double helix weaves across the surface, a nod to DNA, the silent thread that unites all life below the surface."]},
-    {id:"komyo",t:"Kōmyō",form:"Tapestry",pos:"noun · verb",ph:"/koː.mʲoː/",def:["in Japanese, luminosity, brightness, or inner light","in Zen Buddhism, the awakening of wisdom and compassion"],w:6,h:3.5,c:"Ivory & gold",tone:"#B08A3E",insp:"zen-garden",more:6,
+    {id:"komyo",t:"Kōmyō",form:"Tapestry",pos:"noun · verb",ph:"/koː.mʲoː/",def:["in Japanese, luminosity, brightness, or inner light","in Zen Buddhism, the awakening of wisdom and compassion"],w:6,h:3.5,c:"Ivory & gold",tone:"#B08A3E",insp:"zen-garden",more:3,
       lede:"Form that reveals more through restraint than ornament.",
       s:["Inspired by the quiet symbolism of Karesansui gardens, the artwork explores the balance between light and shadow. The orbs represent duality and harmony, held in suspension.","Linework echoes raked gravel paths, deliberate and meditative, forming a visual rhythm that reflects clarity and presence."]},
     {id:"repose",more:3,insp:"ripple-curves",t:"Repose",form:"Tapestry",pos:"noun",ph:"/rɪˈpoʊz/",def:["a state of rest, tranquility, or stillness"],w:7,h:5,c:"Ivory",tone:"#D9D0C0",
