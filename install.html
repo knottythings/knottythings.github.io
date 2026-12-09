@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hanging your work — Knotty Things</title>
+<meta name="description" content="The Knotty Things installation guide: how to hang a handmade macramé work yourself or with your carpenter, step by step, with the measurements for your piece.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<style>
+/* Guide book: a quiet index on the left, one chapter at a time on the right */
+.book{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:start}
+.toc{position:sticky;top:120px;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:34px 1fr;align-items:baseline;padding:9px 0;color:var(--ink-3);font-size:18px;border-bottom:1px solid var(--line);transition:color .6s var(--ease)}
+.toc a b{font-family:var(--sans);font-weight:400;font-size:10px;letter-spacing:.2em;color:var(--reed)}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc .print{margin-top:22px;justify-self:start}
+.ch{padding:0 0 clamp(70px,9vw,130px);scroll-margin-top:110px}
+.ch+.ch{border-top:1px solid var(--line);padding-top:clamp(50px,6vw,90px)}
+.ch .num{font-family:var(--sans);font-size:10px;letter-spacing:.3em;color:var(--reed);text-transform:uppercase;display:block;margin-bottom:18px}
+.ch h2{font-size:var(--t-l);margin-bottom:22px}
+.ch>p{max-width:60ch;color:var(--ink-2)}
+.steps{list-style:none;padding:0;margin:34px 0 0;counter-reset:s;display:grid;gap:0;max-width:68ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:20px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--reed);padding-top:5px}
+.steps b{font-weight:500}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.kit div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line)}
+.kit .label{color:var(--reed);display:block;margin-bottom:6px}
+.tbc{display:inline-block;font-family:var(--sans);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--oxblood);border:1px dashed rgba(90,24,40,.45);padding:4px 8px 3px;margin:0 4px;vertical-align:2px;white-space:nowrap}
+.tbc-box{border:1px dashed rgba(90,24,40,.4);padding:16px 18px;margin-top:28px;max-width:68ch;color:var(--ink-2);font-size:17px}
+.tbc-box .label{color:var(--oxblood);display:block;margin-bottom:8px}
+/* Your work: pick a piece, get its hanging line */
+.pick{display:flex;gap:12px;overflow-x:auto;padding:4px 0 14px;margin-top:30px;scrollbar-width:thin}
+.pick button{flex:0 0 auto;width:92px;border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink-3)}
+.pick img{width:92px;height:116px;object-fit:cover;display:block;opacity:.72;transition:opacity .6s var(--ease)}
+.pick span{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px;position:relative;padding-bottom:6px}
+.pick span::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.pick button:hover img,.pick button[aria-pressed=true] img{opacity:1}
+.pick button[aria-pressed=true]{color:var(--ink)}
+.pick button[aria-pressed=true] span::after{transform:scaleX(1)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);margin-top:26px;align-items:start}
+.calc svg{width:100%;height:auto;display:block;border:1px solid var(--line);background:transparent}
+.calc .ctl{display:grid;gap:22px}
+.calc .mode{display:flex;gap:10px;flex-wrap:wrap}
+.calc .mode button{font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;background:none;border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;color:var(--ink-3);transition:color .5s,border-color .5s}
+.calc .mode button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.calc label{display:flex;flex-direction:column;gap:10px}
+.calc input[type=range]{width:100%;accent-color:var(--oxblood)}
+.calc output{font-family:var(--sans);font-size:13px;letter-spacing:.1em}
+.answer{background:var(--linen);padding:18px 20px}
+.answer .label{color:var(--reed);display:block;margin-bottom:8px}
+.answer p{font-size:20px;margin:0}
+.answer strong{font-weight:500}
+.carp{margin-top:34px;border:1px solid var(--line);padding:clamp(20px,3vw,34px);max-width:760px}
+.carp h3{font-size:var(--t-m);margin:0 0 18px}
+.carp dl{display:grid;grid-template-columns:minmax(130px,200px) 1fr;margin:0}
+.carp dt,.carp dd{padding:12px 0;border-top:1px solid var(--line);margin:0}
+.carp dt{font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);padding-top:16px}
+.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:34px}
+.help div{padding:22px 22px 10px 0}
+.help div+div{padding-left:22px;border-left:1px solid var(--line)}
+.help .label{color:var(--reed);display:block;margin-bottom:8px}
+.help a{border-bottom:1px solid var(--line);transition:border-color .5s}
+.help a:hover{border-color:var(--ink)}
+@media (max-width:960px){.book{grid-template-columns:minmax(0,1fr)}.toc{position:static;grid-template-columns:1fr 1fr;column-gap:24px}.calc{grid-template-columns:minmax(0,1fr)}.help{grid-template-columns:1fr}.help div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:560px){.toc{grid-template-columns:1fr}.carp dl{grid-template-columns:1fr}.carp dd{border-top:0;padding-top:0}}
+@media print{
+  .hdr,.ftr,.drawer,.veil,.snd,.toc,.pick,.calc .ctl .mode,.calc input,.print,.phero .label{display:none!important}
+  body{background:#fff}.book{display:block}.ch{break-inside:avoid-page;padding-bottom:28px}.ch+.ch{padding-top:28px}
+  .phero{padding:20px 0}.rv{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body data-page="install" data-header="light">
+<header class="phero"><div class="wrap">
+  <span class="label">The installation guide</span>
+  <h1>Hanging your <em>work.</em></h1>
+  <p>Every Knotty Things work hangs from a rod. With a level, a drill and an unhurried hour, you or your carpenter can hang it as it was made to hang. This guide takes you through it, one step at a time.</p>
+</div></header>
+
+<section class="sec" style="padding-top:10px"><div class="wrap book">
+  <nav class="toc" aria-label="Chapters">
+    <a href="#arrives"><b>I</b>What arrives</a>
+    <a href="#place"><b>II</b>Choosing the wall</a>
+    <a href="#yours"><b>III</b>Your work, measured</a>
+    <a href="#tools"><b>IV</b>Tools</a>
+    <a href="#hang"><b>V</b>Hanging, step by step</a>
+    <a href="#carpenter"><b>VI</b>For your carpenter</a>
+    <a href="#care"><b>VII</b>Living with it</a>
+    <a href="#help"><b>VIII</b>When we install</a>
+    <button class="btn ghost print" type="button" onclick="print()">Print this guide</button>
+  </nav>
+
+  <div>
+    <article class="ch" id="arrives">
+      <span class="num">Chapter I</span>
+      <h2 class="rv">What arrives</h2>
+      <p class="rv">Open the package on a clean, flat surface, with room to lay the work out at full length. Lift it by the rod, never by the cords, and let it hang or lie flat while you read on.</p>
+      <div class="kit rv">
+        <div><span class="label">The work</span>Knotted on its rod, finished with end caps</div>
+        <div><span class="label">Fixings</span><span class="tbc">To confirm with the studio</span></div>
+        <div><span class="label">Hang tag</span><span class="tbc">To confirm with the studio</span></div>
+        <div><span class="label">This guide</span>Printed, or here</div>
+      </div>
+      <div class="tbc-box rv"><span class="label">For the studio to fill in</span>What exactly is in the package: whether the rod brackets or hooks, screws and wall plugs are included, how the work is wrapped, and whether the fringe needs time to settle after unpacking.</div>
+    </article>
+
+    <article class="ch" id="place">
+      <span class="num">Chapter II</span>
+      <h2 class="rv">Choosing the wall</h2>
+      <p class="rv">A woven work reads best with room around it, light falling across it rather than straight onto it, and its centre near the height of the eye.</p>
+      <ol class="steps rv">
+        <li><span><b>Give it room.</b> Leave clear wall on either side; on a wall to itself, a work rarely looks too large.</span></li>
+        <li><span><b>Mind the light.</b> Keep it out of strong direct sun, which fades natural cord over time. Side light brings out the knots.</span></li>
+        <li><span><b>Keep it dry and calm.</b> Away from damp walls, kitchens, heaters and the draught of an air-conditioner.</span></li>
+        <li><span><b>Know your wall.</b> Brick or concrete, gypsum board, or wood panel: each takes a different fixing. If you are unsure, ask your carpenter before you drill.</span></li>
+      </ol>
+    </article>
+
+    <article class="ch" id="yours">
+      <span class="num">Chapter III</span>
+      <h2 class="rv">Your work, measured</h2>
+      <p class="rv">Choose your work and how it will hang. We'll give you the one number that matters: the height of the rod from the floor.</p>
+      <div class="pick rv" id="pick" role="group" aria-label="Choose your work"></div>
+      <div class="calc rv">
+        <svg id="wall" role="img" aria-label="Hanging height drawing"></svg>
+        <div class="ctl">
+          <div class="mode" role="group" aria-label="How it hangs">
+            <button type="button" data-m="eye" aria-pressed="true">On an open wall</button>
+            <button type="button" data-m="above" aria-pressed="false">Above furniture</button>
+          </div>
+          <label id="furnL" hidden for="furn"><span class="label">Furniture height <output id="furnO"></output></span><input id="furn" type="range" min="40" max="110" step="1" value="75"></label>
+          <div class="answer" aria-live="polite"><span class="label">Fix the rod at</span><p id="ans"></p></div>
+          <p class="muted" style="font-size:16px;margin:0" id="why"></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="ch" id="tools">
+      <span class="num">Chapter IV</span>
+      <h2 class="rv">Tools</h2>
+      <div class="kit rv">
+        <div><span class="label">Measure</span>Measuring tape</div>
+        <div><span class="label">Mark</span>Soft pencil and low-tack masking tape</div>
+        <div><span class="label">Level</span>Spirit level, as long as you have</div>
+        <div><span class="label">Drill</span>Drill with a masonry or wood bit to suit the wall</div>
+        <div><span class="label">Fix</span>Wall plugs or anchors and screws rated for the work's weight</div>
+        <div><span class="label">Hands</span>A second person, for anything wider than your arms</div>
+      </div>
+    </article>
+
+    <article class="ch" id="hang">
+      <span class="num">Chapter V</span>
+      <h2 class="rv">Hanging, step by step</h2>
+      <ol class="steps rv">
+        <li><span><b>Mark the rod line.</b> Measure up from the floor to the height in Chapter III and run a strip of masking tape level across the wall at that height.</span></li>
+        <li><span><b>Mark the centre.</b> Find the centre of the wall, or of the furniture below, and mark it on the tape.</span></li>
+        <li><span><b>Mark the fixing points.</b> Measure out from the centre to where the rod will rest, equally on each side. <span class="tbc">Number and spacing of fixings: studio to confirm</span></span></li>
+        <li><span><b>Check level, then check again.</b> Lay the level across both marks before you drill. A few millimetres show across a long rod.</span></li>
+        <li><span><b>Drill and fix.</b> Drill to the depth of your wall plug, tap the plug in flush, and drive the screw or bracket home, firm but not forced.</span></li>
+        <li><span><b>Lift and rest.</b> With one person at each end, lift the work by the rod and rest it on the fixings. Step back, check level by eye and with the level.</span></li>
+        <li><span><b>Let it fall.</b> Run your fingers gently down the cords to settle them, and ease the fringe straight. Peel away the tape.</span></li>
+      </ol>
+    </article>
+
+    <article class="ch" id="carpenter">
+      <span class="num">Chapter VI</span>
+      <h2 class="rv">For your carpenter</h2>
+      <p class="rv">Everything a carpenter needs on one card. Choose your work in Chapter III and it fills itself in. Print it or show it on your phone.</p>
+      <div class="carp rv" id="card"></div>
+    </article>
+
+    <article class="ch" id="care">
+      <span class="num">Chapter VII</span>
+      <h2 class="rv">Living with it</h2>
+      <ol class="steps rv">
+        <li><span><b>Dust gently.</b> A soft brush, or a hair dryer on cool held well back, every few weeks.</span></li>
+        <li><span><b>Touch with clean hands.</b> Natural cord takes up oils and marks.</span></li>
+        <li><span><b>Moving or storing.</b> Roll the work loosely around its own length, never fold it, and wrap it in clean cotton.</span></li>
+      </ol>
+      <div class="tbc-box rv"><span class="label">For the studio to fill in</span>Your own care advice: whether spots can be cleaned and how, care for the metallic cords and the Bengal river reed, and whether the studio offers restoration.</div>
+    </article>
+
+    <article class="ch" id="help">
+      <span class="num">Chapter VIII</span>
+      <h2 class="rv">When we install</h2>
+      <p class="rv">Sculpture, installations and the largest works are installed by our team, planned around your site. If anything in this guide gives you pause, write to us before you drill.</p>
+      <div class="help rv">
+        <div><span class="label">Write</span><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a></div>
+        <div><span class="label">Call or WhatsApp</span><a href="tel:+919717040077">+91 97170 40077</a><br><a href="tel:+919717844077">+91 97178 44077</a></div>
+        <div><span class="label">Plan an installation</span><a href="commission.html">Begin a commission</a></div>
+      </div>
+      <div class="tbc-box rv"><span class="label">For the studio to fill in</span>Above what size the studio installs itself, in which cities, and whether there is a charge.</div>
+    </article>
+  </div>
+</div></section>
+
+<script src="assets/data.js?v=3"></script>
+<script src="assets/site.js?v=3"></script>
+<script>
+const works = KT.works.filter(w => w.form === "Tapestry");
+const FT = 30.48, EYE = 150, GAP = 25;            // cm: centre at eye level, gap above furniture
+const cm = v => Math.round(v), toFt = c => { const i = Math.round(c / 2.54); return `${Math.floor(i / 12)} ft ${i % 12} in`; };
+let cur = works.find(w => w.id === new URLSearchParams(location.search).get("w")) || works[0], mode = "eye";
+const pick = document.getElementById("pick"), furn = document.getElementById("furn");
+pick.innerHTML = works.map(w => `<button type="button" data-id="${w.id}" aria-pressed="${w === cur}"><img src="img/${w.id}-room.jpg" alt="" loading="lazy"><span>${w.t}</span></button>`).join("");
+pick.onclick = e => { const b = e.target.closest("button"); if (!b) return; cur = works.find(w => w.id === b.dataset.id); pick.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); calc(); };
+document.querySelector(".mode").onclick = e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; document.querySelectorAll(".mode button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("furnL").hidden = mode !== "above"; calc(); };
+furn.oninput = calc;
+function calc() {
+  const wcm = cur.w * FT, hcm = cur.h * FT, f = +furn.value;
+  document.getElementById("furnO").textContent = `· ${f} cm`;
+  let bottom = mode === "eye" ? Math.max(EYE - hcm / 2, 30) : f + GAP;
+  const top = bottom + hcm;
+  document.getElementById("ans").innerHTML = `<strong>${cm(top)} cm</strong> from the floor <span class="muted">(${toFt(top)})</span>`;
+  document.getElementById("why").textContent = mode === "eye"
+    ? (EYE - hcm / 2 >= 30 ? `This puts the centre of ${cur.t} at ${EYE} cm, about eye level, with its fringe ${cm(bottom)} cm above the floor.` : `${cur.t} is tall, so we keep its fringe ${cm(bottom)} cm clear of the floor.`)
+    : `This leaves ${GAP} cm between the furniture and the fringe, so the two read as one composition.`;
+  if (top > 280) document.getElementById("why").textContent += ` Your wall needs at least ${cm(top + 15)} cm of height for this; if it is lower, we can make ${cur.t} to a shorter size.`;
+  // drawing (cm units)
+  const ceil = Math.max(300, top + 40), W = Math.max(360, wcm + 160), x0 = (W - wcm) / 2, Y = y => ceil - y, s = 1;
+  const fx = mode === "above" ? `<rect x="${W/2 - Math.max(wcm*0.7,120)}" y="${Y(f)}" width="${2*Math.max(wcm*0.7,120)}" height="${f}" fill="#D7C8B1" opacity=".55"/>` : "";
+  document.getElementById("wall").setAttribute("viewBox", `-40 -20 ${W + 80} ${ceil + 60}`);
+  document.getElementById("wall").innerHTML = `
+    <rect x="0" y="0" width="${W}" height="${ceil}" fill="#EFE8DC"/>
+    <line x1="0" y1="${ceil}" x2="${W}" y2="${ceil}" stroke="#1A1613" stroke-width="2"/>
+    ${fx}
+    <line x1="${x0 - 12}" y1="${Y(top)}" x2="${x0 + wcm + 12}" y2="${Y(top)}" stroke="#B4904A" stroke-width="5" stroke-linecap="round"/>
+    <rect x="${x0}" y="${Y(top) + 3}" width="${wcm}" height="${hcm - 3}" fill="${cur.tone}" opacity=".9"/>
+    <line x1="-14" y1="${Y(top)}" x2="${W + 14}" y2="${Y(top)}" stroke="#5A1828" stroke-width="1.4" stroke-dasharray="6 6"/>
+    <line x1="${W + 22}" y1="${Y(0)}" x2="${W + 22}" y2="${Y(top)}" stroke="#7C7268" stroke-width="1.2"/>
+    <text x="${W + 16}" y="${Y(top) - 8}" text-anchor="end" font-family="Josefin Sans,sans-serif" font-size="15" letter-spacing="1" fill="#5A1828">${cm(top)} CM</text>`;
+  document.getElementById("card").innerHTML = `<h3>${cur.t}</h3><dl>
+    <dt>Work size</dt><dd>${cm(wcm)} × ${cm(hcm)} cm (${KTfmt.ft(cur.w)} × ${KTfmt.ft(cur.h)})</dd>
+    <dt>Rod height</dt><dd>${cm(top)} cm from finished floor to the top of the rod, ${mode === "eye" ? "work centred at eye level" : `${GAP} cm above furniture ${f} cm high`}</dd>
+    <dt>Centre</dt><dd>On the centre line of the wall or the furniture below</dd>
+    <dt>Weight</dt><dd><span class="tbc">Studio to confirm</span></dd>
+    <dt>Fixings</dt><dd>Into masonry with wall plugs, or into studs or blocking on gypsum and panel walls, rated for the weight. <span class="tbc">Number and spacing: studio to confirm</span></dd>
+    <dt>Level</dt><dd>Check across the full rod before and after hanging</dd>
+    <dt>Questions</dt><dd>contact@theknottythings.com · +91 97170 40077</dd></dl>`;
+}
+calc();
+// index highlights the chapter in view
+const links = [...document.querySelectorAll(".toc a")];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll(".ch").forEach(c => io.observe(c));
+</script>
+</body>
+</html>
