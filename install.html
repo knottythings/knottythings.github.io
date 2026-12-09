@@ -26,6 +26,14 @@
 .steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;padding:20px 0;border-top:1px solid var(--line)}
 .steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--reed);padding-top:5px}
 .steps b{font-weight:500}
+.hookfig{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:center;margin:34px 0 0;max-width:860px}
+.hookfig img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.hookfig .label{color:var(--reed);display:block;margin-bottom:14px}
+.parts{list-style:none;padding:0;margin:0;counter-reset:p}
+.parts li{counter-increment:p;padding:14px 0;border-top:1px solid var(--line);font-size:18px;color:var(--ink-2)}
+.parts b{display:block;font-family:var(--sans);font-weight:400;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.parts b::before{content:counter(p) " · ";color:var(--reed)}
+@media (max-width:640px){.hookfig{grid-template-columns:1fr}}
 .steps li.warn{border-top-color:rgba(90,24,40,.35)}
 .steps li.warn b{color:var(--oxblood)}
 .kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}
@@ -102,9 +110,20 @@
       <span class="num">Chapter I</span>
       <h2 class="rv">What arrives</h2>
       <p class="rv">Open the package on a clean, flat surface, with room to lay the work out at full length. Lift it by the rod, never by the cords, and let it hang or lie flat while you read on.</p>
+      <figure class="hookfig rv">
+        <img src="img/install-hooks.jpg" alt="Three Knotty Things hanging hooks: yarn-wrapped hooks and washers on heavy-duty anchor bolts" loading="lazy">
+        <figcaption>
+          <span class="label">The hanging hooks</span>
+          <ol class="parts">
+            <li><b>Hook</b>Wrapped in yarn, so the rod rests on cord, never on bare metal.</li>
+            <li><b>Washer</b>Wrapped in yarn; it sits flat against the wall.</li>
+            <li><b>Anchor bolt</b>The sleeve and nut go into the wall or wooden panel, and grip as the hook is tightened.</li>
+          </ol>
+        </figcaption>
+      </figure>
       <div class="kit rv">
         <div><span class="label">The work</span>Knotted on its rod, finished with end caps</div>
-        <div><span class="label">Anchor bolts</span>Heavy-duty fasteners for concrete and masonry</div>
+        <div><span class="label">Anchor bolts</span>Heavy-duty fasteners for masonry or wooden panel</div>
         <div><span class="label">Hooks</span>Wrapped in yarn, to rest the work on</div>
         <div><span class="label">Washers</span>Wrapped in yarn, to sit against the wall</div>
         <div><span class="label">This guide</span>Printed, or here</div>
@@ -120,7 +139,7 @@
         <li><span><b>Give it room.</b> Leave clear wall on either side; on a wall to itself, a work rarely looks too large.</span></li>
         <li><span><b>Mind the light.</b> Keep it out of strong direct sun, which fades natural cord over time. Side light brings out the knots.</span></li>
         <li><span><b>Keep it dry and calm.</b> Away from damp walls, kitchens, heaters and the draught of an air-conditioner.</span></li>
-        <li><span><b>Know your wall.</b> The anchor bolts are made for concrete and masonry. If your wall is gypsum board or wood panel, or you are unsure, write to us before you drill.</span></li>
+        <li><span><b>Know your wall.</b> The anchor bolts go into a concrete or masonry wall, or into a wooden panel. If your wall is gypsum board, or you are unsure what is behind it, write to us before you drill.</span></li>
       </ol>
     </article>
 
@@ -150,7 +169,7 @@
         <div><span class="label">Measure</span>Measuring tape</div>
         <div><span class="label">Mark</span>Soft pencil and low-tack masking tape</div>
         <div><span class="label">Level</span>Spirit level, as long as you have</div>
-        <div><span class="label">Drill</span>Drill with a masonry bit to suit the anchor bolts</div>
+        <div><span class="label">Drill</span>A masonry or wood bit, as wide as the anchor sleeve <span class="tbc">Bit size: studio to confirm</span></div>
         <div><span class="label">Fix</span>The anchor bolts, hooks and washers that come with your work</div>
         <div><span class="label">Hands</span>A second person, for anything wider than your arms</div>
       </div>
@@ -165,7 +184,7 @@
         <li><span><b>Mark the hooks.</b> <span class="hookrule"></span> Before you drill, hold the work up to the marks: each hook should sit in a gap in the macramé, so move a mark a little if it lands on a knot.</span></li>
         <li class="warn"><span><b>Never at the very ends.</b> Do not hang the work from the outer wooden ends of the rod. The works are heavy, and hanging from the edges can warp the piece over time. Always hang it on hooks set inward, as above.</span></li>
         <li><span><b>Check level, then check again.</b> Lay the level across both marks before you drill. A few millimetres show across a long rod.</span></li>
-        <li><span><b>Drill and fix.</b> Drill each mark to the depth of the anchor bolt, set the bolt with its yarn-wrapped washer against the wall, and fix the yarn-wrapped hook, firm but not forced.</span></li>
+        <li><span><b>Drill and fix.</b> Drill each mark as deep as the anchor sleeve is long. Tap the anchor in until the yarn-wrapped washer meets the wall, then turn the hook clockwise until it is firm and the hook opens upward. Firm, never forced.</span></li>
         <li><span><b>Lift and rest.</b> With one person at each end, lift the work by the rod and rest it on the hooks through the gaps in the macramé. Step back, check level by eye and with the level.</span></li>
         <li><span><b>Let it fall.</b> Run your fingers gently down the cords to settle them, and ease the fringe straight. Peel away the tape.</span></li>
       </ol>
@@ -252,7 +271,7 @@ function calc() {
     <dt>Work size</dt><dd>${cm(wcm)} × ${cm(hcm)} cm (${KTfmt.ft(cur.w)} × ${KTfmt.ft(cur.h)})</dd>
     <dt>Rod height</dt><dd>${cm(top)} cm from finished floor to the top of the rod, ${mode === "eye" ? "work centred at eye level" : `${GAP} cm above furniture ${f} cm high`}</dd>
     <dt>Centre</dt><dd>On the centre line of the wall or the furniture below</dd>
-    <dt>Fixings</dt><dd>Heavy-duty anchor bolts into concrete or masonry, with the yarn-wrapped hooks and washers supplied. ${H.n ? hookLine() : `<span class="tbc">Number of hooks for works 4 to 5 ft wide: studio to confirm</span>`}</dd>
+    <dt>Fixings</dt><dd>Heavy-duty anchor-bolt hooks (supplied, yarn-wrapped hook and washer) into concrete, masonry or a wooden panel. ${H.n ? hookLine() : `<span class="tbc">Number of hooks for works 4 to 5 ft wide: studio to confirm</span>`}</dd>
     <dt>Hook position</dt><dd>Each hook sits in a gap in the macramé; adjust a mark slightly if it lands on a knot</dd>
     <dt>Do not</dt><dd>Hang from the outer wooden ends of the rod: the work is heavy and can warp over time</dd>
     <dt>Weight</dt><dd><span class="tbc">Studio to confirm</span></dd>
