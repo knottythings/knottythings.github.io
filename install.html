@@ -151,7 +151,7 @@
     <article class="ch" id="place">
       <span class="num">Chapter II</span>
       <h2 class="rv">Choosing the wall</h2>
-      <p class="rv">A woven work reads best with room around it, light falling across it rather than straight onto it, and its centre near the height of the eye.</p>
+      <p class="rv">A knotted work reads best with room around it, light falling across it rather than straight onto it, and its centre near the height of the eye.</p>
       <ol class="steps rv">
         <li><span><b>Give it room.</b> Leave clear wall on either side; on a wall to itself, a work rarely looks too large.</span></li>
         <li><span><b>Mind the light.</b> Keep it out of strong direct sun, which fades natural cord over time. Side light brings out the knots.</span></li>
@@ -257,6 +257,15 @@ function hooks(wft) {
   if (wft > 5) return { n: 3, edge: "10–12 in", at: 11 * 2.54, text: "three hooks: one at the centre, and one 10 to 12 inches (25 to 30 cm) in from each end" };
   return { n: 0, text: "" };
 }
+// The yarn-wrapped hook, as in the drawing in Chapter I: washer against the wall, the rod resting in the cup
+function hookAt(x, y) {
+  const d = `M${x - 8} ${y - 12} V${y + 2} C${x - 8} ${y + 12} ${x + 8} ${y + 12} ${x + 8} ${y + 2} V${y - 3}`;
+  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="${x}" cy="${y + 9}" rx="7.5" ry="2.4" fill="#F3EEE6" stroke="#1A1613" stroke-width=".9"/>
+    <path d="${d}" stroke="#1A1613" stroke-width="5"/>
+    <path d="${d}" stroke="#F3EEE6" stroke-width="3.8"/>
+    <path d="${d}" stroke="#9A7E58" stroke-width="3.4" stroke-dasharray=".35 1.3" stroke-linecap="butt" opacity=".55"/></g>`;
+}
 function calc() {
   const wcm = cur.w * FT, hcm = cur.h * FT, f = +furn.value;
   document.getElementById("furnO").textContent = `· ${f} cm`;
@@ -277,9 +286,9 @@ function calc() {
     <line x1="0" y1="${ceil}" x2="${W}" y2="${ceil}" stroke="#1A1613" stroke-width="2"/>
     ${fx}
     <line x1="${x0 - 12}" y1="${Y(top)}" x2="${x0 + wcm + 12}" y2="${Y(top)}" stroke="#B4904A" stroke-width="5" stroke-linecap="round"/>
-    ${H.n ? [x0 + H.at, x0 + wcm - H.at].concat(H.n === 3 ? [x0 + wcm / 2] : []).map(x => `<path d="M${x} ${Y(top) - 10}v14a6 6 0 0 0 12 0" fill="none" stroke="#1A1613" stroke-width="2.4" stroke-linecap="round" transform="translate(-6 0)"/>`).join("") : ""}
     <rect x="${x0}" y="${Y(top) + 3}" width="${wcm}" height="${hcm - 3}" fill="${cur.tone}" opacity=".9"/>
     <line x1="-14" y1="${Y(top)}" x2="${W + 14}" y2="${Y(top)}" stroke="#5A1828" stroke-width="1.4" stroke-dasharray="6 6"/>
+    ${H.n ? [x0 + H.at, x0 + wcm - H.at].concat(H.n === 3 ? [x0 + wcm / 2] : []).map(x => hookAt(x, Y(top))).join("") : ""}
     <line x1="${W + 22}" y1="${Y(0)}" x2="${W + 22}" y2="${Y(top)}" stroke="#7C7268" stroke-width="1.2"/>
     <text x="${W + 16}" y="${Y(top) - 8}" text-anchor="end" font-family="Josefin Sans,sans-serif" font-size="15" letter-spacing="1" fill="#5A1828">${cm(top)} CM</text>`;
   function hookLine() { return H.text.charAt(0).toUpperCase() + H.text.slice(1) + ` (${H.n === 3 ? `centre at ${cm(wcm / 2)} cm, others at about ${cm(H.at)} cm from each end` : `at about ${cm(H.at)} cm from each end`}, measured along the ${cm(wcm)} cm width).`; }
