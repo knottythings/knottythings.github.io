@@ -215,3 +215,7 @@ em{font-style:italic}
 .person .chapter p{color:var(--ink-2);margin:0;max-width:52ch}
 .person .more{display:inline-block;margin-top:30px}
 @media (max-width:960px){.person{grid-template-columns:1fr}.person .portrait{position:relative;top:0;max-height:72vh}.person .chapter{grid-template-columns:1fr;gap:6px}}
+
+/* Form guidance: one quiet note under the field that needs attention */
+.kt-need{color:var(--oxblood);font-size:15px;margin:8px 0 0;opacity:0;transform:translateY(-3px);transition:opacity .6s ease,transform .6s ease}.kt-need.on{opacity:1;transform:none}
+.kt-needs input,.kt-needs textarea,.kt-needs select{border-bottom-color:var(--oxblood)!important}

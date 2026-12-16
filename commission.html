@@ -7,7 +7,7 @@
 <meta name="description" content="Begin a commission with Knotty Things for a hotel, workplace or private residence.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <style>
 .page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;background:var(--brass);color:var(--ink);padding:clamp(120px,14vw,170px) var(--gut) 50px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
@@ -163,9 +163,9 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
         <div class="fields" style="margin-top:0">
           <div class="f"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name"></div>
           <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email"></div>
-          <div class="f"><label for="ph">Phone (optional)</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" placeholder="With country code, e.g. +91"></div>
           <div class="f"><label for="tl">Timeline</label><select id="tl" name="timeline"><option>Exploring</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>12+ months</option></select></div>
-          <div class="f full"><label for="msg">The story of the place (optional)</label><textarea id="msg" name="message" rows="3"></textarea></div>
+          <div class="f full"><label for="msg">The story of the place</label><textarea id="msg" name="message" rows="3"></textarea></div>
         </div>
                 <div class="review" id="review" style="margin-top:40px"></div></fieldset>
 
@@ -181,7 +181,7 @@ legend{font-size:var(--t-l);line-height:1.05;margin-bottom:36px;font-weight:300}
   </main>
 </div>
 <script src="assets/data.js?v=5"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 <script>
 const q = new URLSearchParams(location.search).get("work");
 const opts = KT.works.filter(w => w.form === "Tapestry").map(w => `<label class="opt"><input type="radio" name="work" value="${w.t}"${q === w.id ? " checked" : ""}><span><img src="img/${w.id}-room.jpg" alt="" loading="lazy"><em>${w.t}</em></span></label>`);
@@ -232,8 +232,13 @@ function valid() {
   if (cur === 3 && !val("who")) return ["Choose who the work is for.", q('#review select[data-sync="who"]')];
   if (cur === 3 && !val("space")) return ["Choose where the work will live.", q('#review select[data-sync="space"]')];
   if (cur === 3) { const nm = form.elements.name, em = form.elements.email;
-    if (!nm.value.trim()) return ["Please add your name.", nm];
-    if (!em.checkValidity() || !em.value) return ["Please add a valid email.", em]; }
+    const ph = form.elements.phone, ms = form.elements.message; let m;
+    if ((m = KTcheck.name(nm.value))) return [m, nm];
+    if ((m = KTcheck.email(em.value))) return [m, em];
+    if ((m = KTcheck.phone(ph.value))) return [m, ph];
+    // One real sentence somewhere in the brief: what they are looking for, a description, or the story of the place.
+    const told = [look.value, val("describe"), ms.value].some(x => !KTcheck.sentence(x));
+    if (!told) return [KTcheck.sentence(ms.value, "Please tell us about the place in a sentence or two: the room, the light, the people who will live with the artwork."), ms]; }
   return null;
 }
 // Eased page scroll: slow start, quick middle, gentle arrival. Duration grows a little with distance.
@@ -282,8 +287,10 @@ form.onsubmit = e => {
   go.disabled = true; go.innerHTML = 'Sending…';
   KTsend("commission", data).then(() => {
     form.hidden = true; document.querySelector(".prog").hidden = true; thanks(); document.getElementById("done").classList.add("on"); setTimeout(() => document.getElementById("done").scrollIntoView({ behavior: "smooth", block: "center" }), 50);
-  }).catch(() => {
+  }).catch(err => {
     go.disabled = false; go.innerHTML = 'Send the brief <span class="arr">→</span>';
+    const fld = { email: form.elements.email, phone: form.elements.phone, message: form.elements.message, name: form.elements.name }[err.code];
+    if (fld) { needs([KTcheck.SERVER[err.code], fld]); return; }
     err.innerHTML = 'Sorry, the brief didn\'t send. Please try again, or email <a href="mailto:contact@theknottythings.com" style="border-bottom:1px solid">contact@theknottythings.com</a>.';
   });
 };

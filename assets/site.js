@@ -262,9 +262,89 @@ document.addEventListener("DOMContentLoaded", () => { if (!KT_ADPRO_URL) return;
     a.href = KT_ADPRO_URL; a.target = "_blank"; a.rel = "noopener"; a.className = "adpro-link"; a.setAttribute("aria-label", "Knotty Things on the AD PRO Directory");
     i.replaceWith(a); a.append(i); }); });
 window.KT_FORMS_URL = "https://script.google.com/macros/s/AKfycby2-6hY8ofnnDFHVJalNHtOToyYzyYG2wHUj7vRQfCuPhJzSEooOGYKkhXTalQsH9Y/exec";
+const KT_T0 = Date.now();
 window.KTsend = async (formName, data) => {
-  const body = new URLSearchParams({ "form-name": formName, page: location.pathname + location.search, ...data });
+  // t = seconds on the page: a person takes a while to fill a form; a bot posting directly sends nothing.
+  const body = new URLSearchParams({ "form-name": formName, page: location.pathname + location.search, t: String(Math.round((Date.now() - KT_T0) / 1000)), ...data });
   const r = await fetch(KT_FORMS_URL, { method: "POST", body });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.ok) throw new Error("Send failed: " + (j.msg || r.status));
+  if (!r.ok || !j.ok) { const e = new Error("Send failed: " + (j.msg || r.status)); e.code = j.msg || ""; throw e; }
+};
+
+/* Lead checks: keep fake enquiries out of the Leads sheet. The same rules run again in apps-script/Code.gs,
+   so a bot posting straight to the script is stopped too. Each check returns "" when fine, or a quiet sentence. */
+window.KTcheck = (() => {
+  const DISPOSABLE = /(^|\.)(mailinator|guerrillamail|guerrillamailblock|sharklasers|grr|10minutemail|tempmail|temp-mail|tempmailo|tmpmail|yopmail|trashmail|getnada|nada|dispostable|maildrop|fakeinbox|throwawaymail|mintemail|emailondeck|mohmal|burnermail|spamgourmet|mailnesia|mytemp|tempinbox|discard|moakt|emailfake|fakemail|minuteinbox|tempr|33mail|inboxkitten|mail7|mailpoof|spambox)\.[a-z.]+$/i;
+  const FAKE_DOMAIN = /^(example|test|testing|domain|email|abc|xyz|asdf|qwerty|fake|none|no)\.(com|org|net|in|co)$/i;
+  const FAKE_LOCAL = /^(test|testing|tester|asdf|asdfgh|qwerty|abc|abcd|xyz|fake|spam|none|nobody|noreply|no-reply|null|admin|user|sample|demo|aaa+|xxx+)\d*$/i;
+  const TYPO = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmail.cm": "gmail.com", "gmaill.com": "gmail.com", "gmal.com": "gmail.com",
+    "yahooo.com": "yahoo.com", "yaho.com": "yahoo.com", "yahoo.con": "yahoo.com", "hotmial.com": "hotmail.com", "hotmai.com": "hotmail.com", "hotmail.con": "hotmail.com", "outlok.com": "outlook.com", "outlook.con": "outlook.com", "rediffmail.con": "rediffmail.com", "icloud.con": "icloud.com" };
+  const email = v => {
+    v = String(v || "").trim().toLowerCase();
+    if (!v) return "Please add your email, so we can reply.";
+    const m = /^([a-z0-9](?:[a-z0-9._%+'-]{0,62}[a-z0-9])?)@((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24})$/.exec(v);
+    if (!m || /\.\./.test(v)) return "Please check your email address; it doesn't look complete.";
+    if (TYPO[m[2]]) return `Did you mean ${m[1]}@${TYPO[m[2]]}? Please check your email.`;
+    if (DISPOSABLE.test(m[2])) return "Please use your own email address, not a temporary one.";
+    if (FAKE_DOMAIN.test(m[2]) || FAKE_LOCAL.test(m[1])) return "Please use the email address you actually read, so we can reply.";
+    return "";
+  };
+  const phone = v => {
+    const raw = String(v || "").trim();
+    if (!raw) return "Please add your phone number, with the country code if you are outside India.";
+    if (/[^\d\s()+.\-\/]/.test(raw) || (raw.match(/\+/g) || []).length > 1 || (raw.includes("+") && !/^\+/.test(raw))) return "Please write your phone number in digits only, starting with your country code, e.g. +91.";
+    let d = raw.replace(/\D/g, ""), intl = /^\+/.test(raw) || /^00/.test(d);
+    if (/^00/.test(d)) d = d.slice(2);
+    let nat;
+    if (intl && /^91/.test(d)) nat = d.slice(2);
+    else if (!intl && d.length === 11 && d[0] === "0") nat = d.slice(1);
+    else if (!intl && d.length === 12 && /^91/.test(d)) nat = d.slice(2);
+    else if (!intl) nat = d;
+    if (nat !== undefined) { if (!/^[2-9]\d{9}$/.test(nat)) return "Please check your phone number: an Indian number has 10 digits. From outside India, start with + and your country code."; d = nat; }
+    else if (d.length < 8 || d.length > 15) return "Please check your phone number and country code.";
+    const core = d.slice(-10);
+    if (/^(\d)\1+$/.test(core) || /(\d)\1{6,}/.test(core) || "01234567890123456789".includes(core) || "98765432109876543210".includes(core)) return "Please add a phone number we can actually reach you on.";
+    return "";
+  };
+  const JUNK = new Set("test testing tester asdf asdfgh asdfghjkl qwerty qwertyuiop abc abcd xyz hello hi hey hii ok okay lorem ipsum dolor sit amet dummy sample demo text message nothing na nil none blah bla".split(" "));
+  const sentence = (v, ask) => {
+    const t = String(v || "").replace(/\s+/g, " ").trim();
+    ask = ask || "Please tell us a little more, in a sentence or two.";
+    if (!t) return ask;
+    if ((t.match(/https?:\/\/|www\./gi) || []).length > 1) return "Please write to us in your own words; we can't accept several links in a message.";
+    const words = t.toLowerCase().match(/[\p{L}\p{M}']+/gu) || [];
+    const real = words.filter(w => w.length > 1);
+    if (real.length < 4 || words.join("").length < 15) return ask;
+    if (new Set(real).size < 3 || real.filter(w => JUNK.has(w)).length / real.length > 0.5) return ask;
+    const latin = real.filter(w => /^[a-z']+$/.test(w));
+    if (latin.length >= 3) {
+      const noVowel = latin.filter(w => w.length > 3 && !/[aeiouy]/.test(w)).length, clumps = latin.filter(w => /[bcdfghjklmnpqrstvwxz]{5,}/.test(w)).length;
+      if (noVowel / latin.length > 0.25 || clumps > 1) return "That doesn't read as a sentence yet. Please tell us, in a few words, what you have in mind.";
+    }
+    if (/(.)\1{4,}/.test(t)) return "That doesn't read as a sentence yet. Please tell us, in a few words, what you have in mind.";
+    return "";
+  };
+  const name = v => {
+    const t = String(v || "").trim();
+    if (!t) return "Please add your name.";
+    if (!/\p{L}.*\p{L}/u.test(t) || /https?:|www\.|@|\d{3,}/i.test(t) || t.length > 80) return "Please add your name as you'd like us to address you.";
+    return "";
+  };
+  // Server answers that point to a field (see Code.gs).
+  const SERVER = { email: "We couldn't find that email address's domain. Please check it.", phone: "Please check your phone number.", message: "Please tell us a little more, in a sentence or two.", name: "Please add your name." };
+  return { email, phone, sentence, name, SERVER };
+})();
+
+// One quiet note under the field that needs attention; it clears as soon as the visitor edits the field.
+window.KTneed = (el, msg) => {
+  document.querySelectorAll(".kt-need").forEach(n => n.remove()); document.querySelectorAll(".kt-needs").forEach(n => n.classList.remove("kt-needs"));
+  if (!el) return;
+  const box = el.closest(".f") || el.parentElement;
+  const note = document.createElement("p"); note.className = "kt-need"; note.setAttribute("role", "alert"); note.textContent = msg;
+  el.insertAdjacentElement("afterend", note); box.classList.add("kt-needs"); el.setAttribute("aria-invalid", "true");
+  requestAnimationFrame(() => note.classList.add("on"));
+  const r = el.getBoundingClientRect();
+  if (r.top < 90 || r.bottom > innerHeight - 40) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
+  setTimeout(() => el.focus({ preventScroll: true }), 350);
+  el.addEventListener("input", () => { note.remove(); box.classList.remove("kt-needs"); el.removeAttribute("aria-invalid"); }, { once: true });
 };

@@ -7,7 +7,7 @@
 <meta name="description" content="Write to Knotty Things: questions, collaborations, press and studio visits.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <style>
 .pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px)}
 .pack form{display:grid;grid-template-columns:1fr 1fr;gap:28px 30px;align-content:start}
@@ -40,7 +40,7 @@
     <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
     <div class="f"><label for="n">Name</label><input id="n" name="name" required autocomplete="name"></div>
     <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"></div>
-    <div class="f"><label for="ph">Phone (optional)</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" required autocomplete="tel" placeholder="With country code, e.g. +91"></div>
     <div class="f"><label for="c">City, country (optional)</label><input id="c" name="city"></div>
     <div class="f full"><label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea></div>
     <button class="btn" type="submit">Send <span class="arr">→</span></button>
@@ -49,16 +49,17 @@
 </div></section>
 
 <script src="assets/data.js?v=5"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 <script>
 document.getElementById("f").onsubmit = e => {
   e.preventDefault(); const f = e.target, note = document.getElementById("note"), btn = f.querySelector('button[type="submit"]');
-  if (!f.n.value.trim() || !f.e.value || !f.e.checkValidity() || !f.m.value.trim()) { note.textContent = "Please add your name, a valid email and a message."; return; }
+  note.textContent = "";
+  for (const [el, msg] of [[f.n, KTcheck.name(f.n.value)], [f.e, KTcheck.email(f.e.value)], [f.ph, KTcheck.phone(f.ph.value)], [f.m, KTcheck.sentence(f.m.value, "Please tell us, in a sentence or two, how we can help.")]]) if (msg) { KTneed(el, msg); return; }
   if (f.elements.website.value) return; // bots fill the hidden field
   btn.disabled = true; note.textContent = "Sending…";
   KTsend("contact", { name: f.n.value, email: f.e.value, phone: f.ph.value, city: f.c.value, message: f.m.value })
     .then(() => { f.reset(); note.textContent = "Thank you. Your message has reached the studio; we'll reply personally."; })
-    .catch(() => { note.innerHTML = 'Sorry, that didn\'t send. Please try again, or email <a href="mailto:contact@theknottythings.com" style="border-bottom:1px solid">contact@theknottythings.com</a>.'; })
+    .catch(err => { const fld = { email: f.e, phone: f.ph, message: f.m, name: f.n }[err.code]; if (fld) { note.textContent = ""; KTneed(fld, KTcheck.SERVER[err.code]); return; } note.innerHTML = 'Sorry, that didn\'t send. Please try again, or email <a href="mailto:contact@theknottythings.com" style="border-bottom:1px solid">contact@theknottythings.com</a>.'; })
     .finally(() => { btn.disabled = false; });
 };
 </script>
