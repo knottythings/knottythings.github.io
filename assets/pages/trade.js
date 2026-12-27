@@ -1,8 +1,3 @@
-const { ft } = KTfmt;
-document.getElementById("rows").innerHTML = KT.works.filter(w => w.form === "Tapestry").map(w => {
-  const a = w.w * w.h;
-  return `<tr><td><a href="work.html?w=${w.id}">${w.t}</a></td><td class="n">${ft(w.w)}</td><td class="n">${ft(w.h)}</td><td class="n">${a % 1 ? a.toFixed(2) : a} sq ft</td><td><span class="sw" style="background:${w.tone}"></span>${w.c}</td><td class="n">${w.w > w.h ? "Landscape" : "Portrait"}</td></tr>`;
-}).join("");
 document.getElementById("f").onsubmit = e => {
   e.preventDefault(); const f = e.target, note = document.getElementById("note"), btn = f.querySelector('button[type="submit"]');
   note.textContent = "";

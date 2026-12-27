@@ -1,11 +1,6 @@
+(() => {
 const { ft } = KTfmt;
-const id = new URLSearchParams(location.search).get("w") || "komyo";
-const tapestries = KT.works.filter(w => w.form === "Tapestry");
-let w = KT.works.find(x => x.id === id);
-if (w && w.form !== "Tapestry") location.replace("installations.html#" + w.id);
-if (!w) w = tapestries[0];
-const i = tapestries.indexOf(w), prev = tapestries[(i - 1 + tapestries.length) % tapestries.length], next = tapestries[(i + 1) % tapestries.length];
-document.title = `${w.t} — Knotty Things`;
+const w = KT.works.find(x => x.id === document.body.dataset.work);
 // Views: room, detail, any extra close-ups (w.more = how many img/<id>-detail-2.jpg, -3.jpg … exist), then the inspiration.
 // w.detailLast moves the Detail view after the close-ups (just before the inspiration).
 const closeups = Array.from({ length: w.more || 0 }, (_, j) => [`detail-${j + 2}`, "Close-up"]);
@@ -14,65 +9,9 @@ const shots = [["room", "In situ"]]
   .concat(w.insp ? [["insp", "Inspiration"]] : []);
 // w.lead lists views to show right after the In situ photo, in that order (e.g. ["detail-6", "detail-3"]).
 (w.lead || []).forEach((k, n) => { const i = shots.findIndex(([x]) => x === k); if (i > 0) shots.splice(1 + n, 0, shots.splice(i, 1)[0]); });
-const src = k => k === "insp" ? `img/${w.insp}.jpg` : `img/${w.id}-${k}.jpg`;
+const src = k => k === "insp" ? `/img/${w.insp}.jpg` : `/img/${w.id}-${k}.jpg`;
 const altFor = (k, l) => k === "room" ? `${w.t} installed in a room` : k === "insp" ? `Inspiration for ${w.t}` : `${l} of ${w.t}: the knotting and cord`;
 const capFor = j => shots.length > 3 ? `${shots[j][1]} · ${j + 1} / ${shots.length}` : shots[j][1];
-const area = w.w * w.h;
-
-document.getElementById("app").innerHTML = `
-<section class="top" data-hero>
-  <div class="stage${shots.length > 5 ? " many" : ""}">
-    <img id="main" class="insitu" src="${src("room")}" alt="${w.t} installed in a room">
-    <div class="thumbs" role="group" aria-label="Views">${shots.map(([k, l], j) => `<button aria-pressed="${!j}" data-k="${k}" aria-label="${l}"><img src="${src(k)}" alt=""></button>`).join("")}</div>
-    <span class="cap label" id="cap">${capFor(0)}</span>
-  </div>
-  <div class="body">
-    <a class="back label" id="back" href="collection.html"><span data-icon="back"></span> <span id="backT">Back to the collection</span></a>
-    <nav class="crumbs label" aria-label="Breadcrumb"><a href="collection.html">Collection</a><span class="tag" style="margin-left:22px">No. ${String(i + 1).padStart(2, "0")}</span></nav>
-    <span class="ph">${w.ph}</span>
-    <h1 class="t">${w.t}</h1>
-    <div class="pos">${w.pos}</div>
-    <ol class="defs">${w.def.map((d, j) => `<li><span>${j + 1}</span>${d}</li>`).join("")}</ol>
-    <p class="lede">${w.lede}</p>
-    <div class="story">${w.s.map(p => `<p>${p}</p>`).join("")}</div>
-    <div class="spec">
-      <div><span class="label">Width</span><b>${ft(w.w)}</b></div>
-      <div><span class="label">Height</span><b>${ft(w.h)}</b></div>
-      <div><span class="label">Area</span><b class="num">${area % 1 ? area.toFixed(2) : area} sq ft</b></div>
-      <div><span class="label">Palette</span><b>${w.c}</b></div>
-      <div><span class="label">Lookbook</span><b>2025</b></div>
-      <div><span class="label">Made</span><b>By hand, India</b></div>
-    </div>
-    ${KT.materials[w.id] ? `<p class="mat"><span class="label">Material</span>${KT.materials[w.id]}</p>` : ""}
-    <p class="atelier">From the atelier of Knotty Things, by master craftsman <b>Raja Ram Pradhan</b>. Made to commission; re-scaled and re-coloured on request.</p>
-    <div class="actions"><a class="btn" href="commission.html?work=${w.id}">Enquire about ${w.t} <span class="arr">→</span></a><a class="btn ghost" href="trade.html#pack">Request spec sheet</a></div>
-  </div>
-</section>
-
-${w.insp ? `<section class="sec"><div class="wrap insp">
-  <div class="img-rv"><img src="img/${w.insp}.jpg" alt="Inspiration for ${w.t}" loading="lazy"></div>
-  <div><div class="eyebrow rv"><span class="rod"></span><span class="label">The inspiration</span></div><blockquote class="rv">${w.s[0]}</blockquote></div>
-</div></section>` : ""}
-
-<section class="sec"><div class="wrap">
-  <div class="sec-head"><h2 class="rv">On your wall,<br><em>to scale.</em></h2><p class="rv">Set the size of your wall to see how ${w.t} sits against it, next to a figure 5 ft 9 in tall.</p></div>
-  <div class="viz">
-    <figure class="rv" aria-label="Scale drawing"><svg id="viz" role="img"></svg></figure>
-    <div class="ctl rv">
-      <label for="ww"><span class="label">Wall width <output id="wwo"></output></span><input id="ww" type="range" min="6" max="30" step="0.5"></label>
-      <label for="wh"><span class="label">Ceiling height <output id="who"></output></span><input id="wh" type="range" min="8" max="20" step="0.5" value="10"></label>
-      <p class="fit" id="fit" aria-live="polite"></p>
-      <p class="muted" style="font-size:16px">Every artwork can be commissioned in a bespoke size and palette for your space.</p>
-      <p style="font-size:16px;margin:0"><a class="link" href="install.html?w=${w.id}">Installing ${w.t}</a></p>
-    </div>
-  </div>
-</div></section>
-
-<div class="knot-rule"></div>
-<section><div class="wrap next">
-  <a href="work.html?w=${prev.id}"><span class="label">Previous</span><b>${prev.t}</b></a>
-  <a href="work.html?w=${next.id}"><span class="label">Next</span><b>${next.t}</b></a>
-</div></section>`;
 
 (() => {
   let ref; try { ref = document.referrer ? new URL(document.referrer) : null; } catch { ref = null; }
@@ -80,7 +19,7 @@ ${w.insp ? `<section class="sec"><div class="wrap insp">
   if (!same) return;
   const path = ref.pathname.split("/").pop() || "index.html";
   const names = { "index.html": "Back to home", "collection.html": "Back to the collection", "installations.html": "Back to sculpture", "trade.html": "Back to trade", "journal.html": "Back to the journal", "atelier.html": "Back to the atelier" };
-  if (path.startsWith("work.html")) return;
+  if (ref.pathname.startsWith("/works/")) return;
   document.getElementById("backT").textContent = names[path] || "Back";
   document.getElementById("back").addEventListener("click", e => { e.preventDefault(); history.back(); });
 })();
@@ -146,3 +85,4 @@ function draw() {
     : `This wall is tight for ${w.t} at its standard size. We can scale it to fit; tell us your dimensions.`;
 }
 ww.oninput = wh.oninput = draw; draw();
+})();

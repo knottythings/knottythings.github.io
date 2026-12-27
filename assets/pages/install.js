@@ -2,7 +2,7 @@ const works = KT.works.filter(w => w.form === "Tapestry");
 // Back: to the artwork the visitor came from (or wherever they were), returning to the same place on that page
 (() => {
   const id = new URLSearchParams(location.search).get("w"), from = KT.works.find(w => w.id === id), back = document.getElementById("back");
-  if (from) { back.href = `work.html?w=${from.id}`; document.getElementById("backT").textContent = `Back to ${from.t}`; }
+  if (from) { back.href = `/works/${from.id}.html`; document.getElementById("backT").textContent = `Back to ${from.t}`; }
   let ref; try { ref = document.referrer ? new URL(document.referrer) : null; } catch { ref = null; }
   if (ref && ref.origin === location.origin && ref.href !== location.href) {
     if (!from) { const names = { "index.html": "Back to home", "collection.html": "Back to the collection", "trade.html": "Back to trade", "commission.html": "Back to the commission" }; document.getElementById("backT").textContent = names[ref.pathname.split("/").pop() || "index.html"] || "Back"; }

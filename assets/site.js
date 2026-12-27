@@ -1,38 +1,12 @@
 (() => {
   document.documentElement.classList.add("js");
-  const page = document.body.dataset.page || "";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const links = [["collection.html","Collection","collection"],["installations.html","Sculpture","installations"],["atelier.html","Atelier","atelier"],["journal.html","Journal","journal"],["trade.html","Trade","trade"]];
-
-  const hdr = document.createElement("header");
-  hdr.className = "hdr" + (document.body.dataset.header === "light" ? " light" : "");
-  hdr.innerHTML = `<div class="in">
-    <a href="index.html" class="logo" aria-label="Knotty Things home"></a>
-    <nav aria-label="Primary">${links.map(([h,t,k])=>`<a href="${h}"${k===page?' aria-current="page"':""}>${t}</a>`).join("")}</nav>
-    <a class="cta" href="commission.html">Commission</a>
-    <button class="burger" aria-expanded="false" aria-controls="drawer">Menu</button></div>`;
-  document.body.prepend(hdr);
-  const drawer = document.createElement("div");
-  drawer.className = "drawer"; drawer.id = "drawer";
-  drawer.innerHTML = links.map(([h,t])=>`<a href="${h}">${t}</a>`).join("") + `<a href="commission.html">Commission</a><a href="contact.html">Contact</a><span class="label">contact@theknottythings.com</span>`;
-  document.body.append(drawer);
+  const hdr = document.querySelector("header.hdr"), drawer = document.getElementById("drawer"), ftr = document.querySelector("footer.ftr");
   const burger = hdr.querySelector(".burger");
   burger.onclick = () => { const o = drawer.classList.toggle("open"); hdr.classList.toggle("menu-open", o); burger.setAttribute("aria-expanded", o); burger.textContent = o ? "Close" : "Menu"; document.body.style.overflow = o ? "hidden" : ""; };
 
-  const ftr = document.createElement("footer");
-  ftr.className = "ftr";
-  ftr.innerHTML = `<div class="wrap">
-    <a href="index.html" class="logo" aria-label="Knotty Things home"></a>
-    <p class="big">Every knot,<br><em>a decision made by hand.</em></p>
-    <div class="cols">
-      <div><h4>Studio</h4><span>Luxuriously Artisanal. Radically Human.</span><span class="muted" style="color:rgba(243,238,230,.5)">Hyderabad · Handmade in India</span></div>
-      <div><h4>Explore</h4>${links.map(([h,t])=>`<a href="${h}">${t}</a>`).join("")}</div>
-      <div><h4>Contact</h4><a href="contact.html">Write to us</a><a href="install.html">Installation guide</a><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a><a href="tel:+919717040077">+91 97170 40077</a><a href="tel:+919717844077">+91 97178 44077</a></div>
-      <div><h4>Follow</h4><a href="https://www.instagram.com/the.knotty.things" target="_blank" rel="noopener">Instagram</a><a href="commission.html">Begin a commission</a><a href="system.html">Design system</a></div>
-    </div>
-    <div class="base"><span class="credits"><img class="adpro" src="img/ad-pro-2027-white.png" alt="AD PRO Directory, Featured Brand 2027" width="56" height="56" loading="lazy"><span>© ${(y => y > 2026 ? "2026–" + y : "2026")(new Date().getFullYear())} Knotty Things. All rights reserved.</span></span><span><a href="privacy.html">Privacy</a> · <a href="system.html">Design system</a> · <a href="https://in.linkedin.com/in/pankaj4927" target="_blank" rel="noopener">Website designed by Pankaj Rathoure</a></span></div></div>`;
-  if (!document.querySelector('meta[name="author"]')) { const m = document.createElement("meta"); m.name = "author"; m.content = "Website designed by Pankaj Rathoure"; document.head.append(m); }
-  document.body.append(ftr);
+  const year = new Date().getFullYear(), yr = ftr.querySelector("[data-year]");
+  if (yr && year > 2026) yr.textContent = "2026–" + year;
 
   const darkSecs = [...document.querySelectorAll(".dark, .ftr")];
   const onScroll = () => {
