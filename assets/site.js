@@ -253,8 +253,7 @@
   document.head.append(fav);
 })();
 
-/* Enquiry forms post to the studio's Google Apps Script (apps-script/Code.gs), which adds a row to the
-   "Knotty Things — Leads" sheet and emails contact@theknottythings.com. Set the deployed /exec URL here. */
+/* Enquiry forms. */
 // AD PRO Directory listing: when the studio sends the link, put it here and every AD PRO badge on the site links to it.
 window.KT_ADPRO_URL = "https://www.architecturaldigest.in/adpro/directory/profile/knotty-things/";
 document.addEventListener("DOMContentLoaded", () => { if (!KT_ADPRO_URL) return;
@@ -264,15 +263,13 @@ document.addEventListener("DOMContentLoaded", () => { if (!KT_ADPRO_URL) return;
 window.KT_FORMS_URL = "https://script.google.com/macros/s/AKfycby2-6hY8ofnnDFHVJalNHtOToyYzyYG2wHUj7vRQfCuPhJzSEooOGYKkhXTalQsH9Y/exec";
 const KT_T0 = Date.now();
 window.KTsend = async (formName, data) => {
-  // t = seconds on the page: a person takes a while to fill a form; a bot posting directly sends nothing.
   const body = new URLSearchParams({ "form-name": formName, page: location.pathname + location.search, t: String(Math.round((Date.now() - KT_T0) / 1000)), ...data });
   const r = await fetch(KT_FORMS_URL, { method: "POST", body });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.ok) { const e = new Error("Send failed: " + (j.msg || r.status)); e.code = j.msg || ""; throw e; }
 };
 
-/* Lead checks: keep fake enquiries out of the Leads sheet. The same rules run again in apps-script/Code.gs,
-   so a bot posting straight to the script is stopped too. Each check returns "" when fine, or a quiet sentence. */
+/* Form checks. Each returns "" when fine, or a quiet sentence. */
 window.KTcheck = (() => {
   const DISPOSABLE = /(^|\.)(mailinator|guerrillamail|guerrillamailblock|sharklasers|grr|10minutemail|tempmail|temp-mail|tempmailo|tmpmail|yopmail|trashmail|getnada|nada|dispostable|maildrop|fakeinbox|throwawaymail|mintemail|emailondeck|mohmal|burnermail|spamgourmet|mailnesia|mytemp|tempinbox|discard|moakt|emailfake|fakemail|minuteinbox|tempr|33mail|inboxkitten|mail7|mailpoof|spambox)\.[a-z.]+$/i;
   const FAKE_DOMAIN = /^(example|test|testing|domain|email|abc|xyz|asdf|qwerty|fake|none|no)\.(com|org|net|in|co)$/i;
@@ -330,7 +327,7 @@ window.KTcheck = (() => {
     if (!/\p{L}.*\p{L}/u.test(t) || /https?:|www\.|@|\d{3,}/i.test(t) || t.length > 80) return "Please add your name as you'd like us to address you.";
     return "";
   };
-  // Server answers that point to a field (see Code.gs).
+  // Server answers that point to a field.
   const SERVER = { email: "We couldn't find that email address's domain. Please check it.", phone: "Please check your phone number.", message: "Please tell us a little more, in a sentence or two.", name: "Please add your name." };
   return { email, phone, sentence, name, SERVER };
 })();

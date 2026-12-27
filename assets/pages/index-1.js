@@ -1,0 +1,14 @@
+(() => { const h = document.querySelector(".hero"), src = h.dataset.video; if (!src) return;
+  const v = document.createElement("video"); Object.assign(v, { src, muted: true, loop: true, playsInline: true, autoplay: !matchMedia("(prefers-reduced-motion: reduce)").matches, poster: "img/hands.jpg?v=3" });
+  v.setAttribute("aria-hidden", "true"); h.querySelector(".photo").replaceWith(v); })();
+const { ft } = KTfmt, rail = document.getElementById("rail");
+rail.innerHTML = KT.works.filter(w => w.form === "Tapestry").map(w => `<a href="work.html?w=${w.id}"><div class="im"><img src="img/${w.id}-room.jpg" alt="${w.t} installed" loading="lazy"></div><div class="meta"><b>${w.t}</b><span>${ft(w.w)} × ${ft(w.h)}</span></div></a>`).join("");
+const step = () => rail.querySelector("a").offsetWidth + 18;
+document.getElementById("prev").onclick = () => rail.scrollBy({ left: -step() * 2, behavior: "smooth" });
+document.getElementById("next").onclick = () => rail.scrollBy({ left: step() * 2, behavior: "smooth" });
+let down = false, sx = 0, sl = 0, moved = false;
+rail.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; rail.style.scrollSnapType = "none"; });
+addEventListener("pointermove", e => { if (!down) return; const d = e.clientX - sx; if (Math.abs(d) > 4) moved = true; rail.scrollLeft = sl - d; });
+addEventListener("pointerup", () => { down = false; rail.style.scrollSnapType = ""; });
+rail.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+rail.addEventListener("dragstart", e => e.preventDefault());

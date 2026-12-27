@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sculpture &amp; Installation — Knotty Things</title>
 <meta name="description" content="Billow and Meander: macramé sculpture on stainless steel, and suspended installations at architectural scale.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <style>
 .intro{background:var(--ink);color:var(--bone);position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:flex-end}
 .intro canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -63,29 +63,7 @@
 </div></section>
 
 <script src="assets/data.js?v=5"></script>
-<script src="assets/site.js?v=6"></script>
-<script>
-const pieces = KT.works.filter(w => w.form !== "Tapestry");
-document.getElementById("pieces").innerHTML = pieces.map(w => `
-<article class="piece" id="${w.id}">
-  <div class="visual ${w.id}">${w.id === "billow"
-    ? `<img src="img/billow-room.jpg" alt="Billow, two terra-red macramé waves on a stainless steel form, hung above a wooden credenza">`
-    : `<img src="img/meander-room.jpg" alt="Meander, a red and natural macramé installation suspended across the ceiling of a hotel lobby">`}
-  </div>
-  <div>
-    <span class="status label">${w.status}</span>
-    <div class="ph">${w.ph}</div>
-    <h2>${w.t}</h2>
-    <div class="pos">${w.pos}</div>
-    <ol>${w.def.map((d, j) => `<li><span>${j + 1}</span>${d}</li>`).join("")}</ol>
-    <p class="lede">${w.lede}</p>
-    ${w.s.map(p => `<p class="s">${p}</p>`).join("")}
-    <div class="specline">${w.spec}</div>
-    <a class="btn" href="commission.html?work=${w.id}">Enquire about ${w.t} <span class="arr">→</span></a>
-  </div>
-</article>`).join("");
-
-if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 60);
-</script>
+<script src="assets/site.js?v=7"></script>
+<script src="assets/pages/installations.js?v=1"></script>
 </body>
 </html>

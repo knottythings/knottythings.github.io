@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact — Knotty Things</title>
 <meta name="description" content="Write to Knotty Things: questions, collaborations, press and studio visits.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 <style>
 .pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px)}
 .pack form{display:grid;grid-template-columns:1fr 1fr;gap:28px 30px;align-content:start}
@@ -43,25 +43,14 @@
     <div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" required autocomplete="tel" placeholder="With country code, e.g. +91"></div>
     <div class="f"><label for="c">City, country (optional)</label><input id="c" name="city"></div>
     <div class="f full"><label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea></div>
+    <p class="privacy-note">We use these details only to reply to you. See our <a href="privacy.html">privacy policy</a>.</p>
     <button class="btn" type="submit">Send <span class="arr">→</span></button>
     <p class="note" id="note" aria-live="polite"></p>
   </form>
 </div></section>
 
 <script src="assets/data.js?v=5"></script>
-<script src="assets/site.js?v=6"></script>
-<script>
-document.getElementById("f").onsubmit = e => {
-  e.preventDefault(); const f = e.target, note = document.getElementById("note"), btn = f.querySelector('button[type="submit"]');
-  note.textContent = "";
-  for (const [el, msg] of [[f.n, KTcheck.name(f.n.value)], [f.e, KTcheck.email(f.e.value)], [f.ph, KTcheck.phone(f.ph.value)], [f.m, KTcheck.sentence(f.m.value, "Please tell us, in a sentence or two, how we can help.")]]) if (msg) { KTneed(el, msg); return; }
-  if (f.elements.website.value) return; // bots fill the hidden field
-  btn.disabled = true; note.textContent = "Sending…";
-  KTsend("contact", { name: f.n.value, email: f.e.value, phone: f.ph.value, city: f.c.value, message: f.m.value })
-    .then(() => { f.reset(); note.textContent = "Thank you. Your message has reached the studio; we'll reply personally."; })
-    .catch(err => { const fld = { email: f.e, phone: f.ph, message: f.m, name: f.n }[err.code]; if (fld) { note.textContent = ""; KTneed(fld, KTcheck.SERVER[err.code]); return; } note.innerHTML = 'Sorry, that didn\'t send. Please try again, or email <a href="mailto:contact@theknottythings.com" style="border-bottom:1px solid">contact@theknottythings.com</a>.'; })
-    .finally(() => { btn.disabled = false; });
-};
-</script>
+<script src="assets/site.js?v=7"></script>
+<script src="assets/pages/contact.js?v=1"></script>
 </body>
 </html>
