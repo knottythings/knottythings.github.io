@@ -109,7 +109,7 @@ em{font-style:italic}
 .adpro-link:hover{opacity:.82}
 .ftr .base .adpro{width:56px;height:56px;box-shadow:none}
 .ftr .base .credits{display:flex;align-items:center;gap:18px}
-.ftr .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line-d);padding-top:26px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.ftr .base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line-d);padding-top:26px;font-family:var(--sans);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 
 /* transitions between pages */
 .veil{position:fixed;inset:0;z-index:100;background:var(--ink);pointer-events:none;opacity:0;transition:opacity .45s var(--ease)}
