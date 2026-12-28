@@ -187,7 +187,7 @@ tapestries.forEach((w, i) => {
   const src = k => k === "insp" ? `/img/${w.insp}.jpg` : `/img/${w.id}-${k}.jpg`;
   const altFor = (k, l) => k === "room" ? `${w.t} installed in a room` : k === "insp" ? `Inspiration for ${w.t}` : `${l} of ${w.t}: the knotting and cord`;
   const capFor = j => shots.length > 3 ? `${shots[j][1]} · ${j + 1} / ${shots.length}` : shots[j][1];
-  const body = `<section class="top" data-hero>
+  const body = `<section class="top">
   <div class="stage${shots.length > 5 ? " many" : ""}">
     <img id="main" class="insitu" src="${src("room")}" alt="${w.t}, a handmade macramé wall hanging in ${esc(low(w.c))}, installed in a room">
     <div class="thumbs" role="group" aria-label="Views">${shots.map(([k, l], j) => `<button aria-pressed="${!j}" data-k="${k}" aria-label="${l}"><img src="${src(k)}" alt=""></button>`).join("")}</div>
