@@ -251,8 +251,7 @@ const card = w => `<a class="card" href="${w.form === "Tapestry" ? `/works/${w.i
 const spaceShell = read("tools/space-template.html");
 for (const p of spaces) {
   const url = "/" + p.file, title = `${p.title} — Knotty Things`, picks = p.works.map(id => KT.works.find(w => w.id === id));
-  const body = `<header class="phero"><div class="wrap"><span class="label">${p.label}</span><h1>${p.h1}</h1><p>${p.intro}</p></div></header>
-<section class="sec" style="padding-top:0"><div class="wrap"><figure class="wide img-rv"><img src="/img/${p.img}" alt="${esc(p.alt)}"></figure>${p.caption ? `<p class="capt">${p.caption}</p>` : ""}</div></section>
+  const body = `<header class="phero space"><div class="wrap"><div><span class="label">${p.label}</span><h1>${p.h1}</h1><p>${p.intro}</p></div><div><figure class="img-rv"><img src="/img/${p.img}" alt="${esc(p.alt)}"></figure>${p.caption ? `<p class="capt">${p.caption}</p>` : ""}</div></div></header>
 <section class="sec"><div class="wrap"><div class="sec-head"><h2 class="rv">${p.h2}</h2><p class="rv">${p.h2text}</p></div>
 <div class="pts corded">${p.points.map(([l, h, t]) => `<div class="rv"><span class="label">${l}</span><h3>${h}</h3><p>${t}</p></div>`).join("")}</div></div></section>
 <section class="sec dark"><div class="wrap"><div class="sec-head"><h2 class="rv">${p.worksTitle}</h2><p class="rv">${p.worksText}</p></div><div class="picks">${picks.map(card).join("")}</div></div></section>
