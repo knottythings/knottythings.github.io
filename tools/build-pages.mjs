@@ -24,17 +24,23 @@ const low = s => s.charAt(0).toLowerCase() + s.slice(1);
 /* Titles and descriptions, as shown on Google. The home page title is left as it is: it already ranks first. */
 const pages = {
   "index.html": { url: "/", img: "hands.jpg", alt: "An artisan's hands working a knot of ivory cord with a brass tool" },
-  "collection.html": { title: "The Collection: Macramé Tapestries & Wall Art — Knotty Things", desc: "Sixteen handmade macramé tapestries, plus sculpture and suspended installations, by Knotty Things, a fiber art studio in Hyderabad, India. Made to commission in your size and palette.", img: "komyo-room.jpg", alt: "Kōmyō, an ivory and gold macramé tapestry above a low credenza" },
-  "installations.html": { title: "Macramé Sculpture & Suspended Installations — Knotty Things", desc: "Billow and Meander: macramé sculpture on stainless steel, and suspended installations at architectural scale for lobbies and large interiors.", img: "meander-room.jpg", alt: "Meander, a macramé installation suspended across the ceiling of a hotel lobby" },
+  "collection.html": { title: "The Collection: Macramé Tapestries & Wall Art — Knotty Things", desc: "Sixteen handmade macramé tapestries and large wall hangings, plus sculpture and suspended installations, by Knotty Things, a fibre art studio in Hyderabad, India. Made to commission in your size and palette.", img: "komyo-room.jpg", alt: "Kōmyō, an ivory and gold macramé tapestry above a low credenza" },
+  "installations.html": { title: "Macramé Sculpture & Suspended Installations — Knotty Things", desc: "Billow and Meander: macramé sculpture on stainless steel, and hanging ceiling installations at architectural scale for lobbies, atriums and large interiors.", img: "meander-room.jpg", alt: "Meander, a macramé installation suspended across the ceiling of a hotel lobby" },
   "atelier.html": { title: "Atelier: Our Founders and Master Craftsman — Knotty Things", desc: "Meet founders Megha Awasthy and Prabhat Kumar, master craftsman Raja Ram Pradhan, and the process behind every Knotty Things macramé artwork.", img: "founders.jpg", alt: "Megha Awasthy and Prabhat Kumar, founders of Knotty Things" },
   "journal.html": { title: "Journal: Exhibitions, New Work and Recognition — Knotty Things", desc: "Exhibitions, new work, recognition and stories of the artisans, from the Knotty Things fiber art studio.", img: "journal-bharat-tex-2026.jpg", alt: "Knotty Things at Bharat Tex 2026" },
-  "trade.html": { title: "Macramé Art for Architects & Interior Designers — Knotty Things", desc: "For architects, interior designers and art consultants: specifications, bespoke sizing and project support for handmade macramé art, from Knotty Things.", img: "meander-room.jpg", alt: "Meander, a macramé installation suspended across the ceiling of a hotel lobby" },
+  "trade.html": { title: "Macramé Art for Architects & Interior Designers — Knotty Things", desc: "For architects, interior designers and art consultants: specifications, bespoke sizing and project support for handmade macramé, fibre and textile art, from Knotty Things.", img: "meander-room.jpg", alt: "Meander, a macramé installation suspended across the ceiling of a hotel lobby" },
   "commission.html": { title: "Commission Macramé Art for Hotels, Offices & Homes — Knotty Things", desc: "Begin a commission with Knotty Things: handmade macramé tapestries, sculpture and installations for a hotel, workplace or private residence.", img: "billow-room.jpg", alt: "Billow, a macramé sculpture hung above a wooden credenza" },
   "contact.html": { title: "Contact the Studio in Hyderabad — Knotty Things", desc: "Write to or call Knotty Things, a fiber art studio in Hyderabad, India: questions, collaborations, press and studio visits.", img: "hands.jpg", alt: "An artisan's hands working a knot of ivory cord with a brass tool" },
   "install.html": { title: "How to Install Your Macramé Artwork — Knotty Things", img: "komyo-room.jpg", alt: "Kōmyō, an ivory and gold macramé tapestry above a low credenza" },
   "privacy.html": { img: "hands.jpg", alt: "An artisan's hands working a knot of ivory cord with a brass tool" },
 };
 const others = ["404.html", "system.html"];   // menu and footer only: these stay out of Google
+
+/* Pages for a kind of space, and a guide to the craft. Text lives in tools/spaces.json. */
+const spaces = JSON.parse(read("tools/spaces.json"));
+
+/* What each artwork draws on, in the words people search with */
+const theme = { ascend: "Lotus-Inspired", swarm: "Dragonfly-Inspired", okha: "Jharokha-Inspired", reef: "Coral Reef-Inspired", komyo: "Zen Garden-Inspired", "dripping-gold": "Gold & River Reed", sargasso: "River Reed", haulm: "River Reed", lune: "Moon Phase-Inspired", thoth: "Egyptian-Inspired" };
 
 /* Facts about the studio, for Google. Each one is also stated on the site. */
 const ORG = { "@id": SITE + "/#studio" };
@@ -44,6 +50,7 @@ const org = {
   description: "Luxury fiber art studio in Hyderabad, India, creating large-scale handmade macramé tapestries, sculpture and suspended installations.",
   email: "contact@theknottythings.com", telephone: "+91 97170 40077",
   address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" },
+  knowsAbout: ["Macramé", "Fibre art", "Textile art", "Tapestry", "Soft sculpture", "Suspended art installations"],
   founder: [{ "@type": "Person", name: "Megha Awasthy" }, { "@type": "Person", name: "Prabhat Kumar" }],
   sameAs: ["https://www.instagram.com/the.knotty.things", "https://www.architecturaldigest.in/adpro/directory/profile/knotty-things/"],
 };
@@ -74,7 +81,7 @@ const footer = () => `<footer class="ftr"><div class="wrap">
     <p class="big">Every knot,<br><em>a decision made by hand.</em></p>
     <div class="cols">
       <div><h4>Studio</h4><span>Luxuriously Artisanal. Radically Human.</span><span class="muted" style="color:rgba(243,238,230,.5)">Hyderabad · Handmade in India</span></div>
-      <div><h4>Explore</h4>${links.map(([h,t])=>`<a href="/${h}">${t}</a>`).join("")}</div>
+      <div><h4>Explore</h4>${links.map(([h,t])=>`<a href="/${h}">${t}</a>`).join("")}${spaces.map(p => `<a href="/${p.file}">${p.nav}</a>`).join("")}</div>
       <div><h4>Contact</h4><a href="/contact.html">Write to us</a><a href="/install.html">Installation guide</a><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a><a href="tel:+919717040077">+91 97170 40077</a><a href="tel:+919717844077">+91 97178 44077</a></div>
       <div><h4>Follow</h4><a href="https://www.instagram.com/the.knotty.things" target="_blank" rel="noopener">Instagram</a><a href="/commission.html">Begin a commission</a><a href="/system.html">Design system</a></div>
     </div>
@@ -180,9 +187,9 @@ tapestries.forEach((w, i) => {
   const src = k => k === "insp" ? `/img/${w.insp}.jpg` : `/img/${w.id}-${k}.jpg`;
   const altFor = (k, l) => k === "room" ? `${w.t} installed in a room` : k === "insp" ? `Inspiration for ${w.t}` : `${l} of ${w.t}: the knotting and cord`;
   const capFor = j => shots.length > 3 ? `${shots[j][1]} · ${j + 1} / ${shots.length}` : shots[j][1];
-  const body = `<section class="top" data-hero>
+  const body = `<section class="top">
   <div class="stage${shots.length > 5 ? " many" : ""}">
-    <img id="main" class="insitu" src="${src("room")}" alt="${w.t} installed in a room">
+    <img id="main" class="insitu" src="${src("room")}" alt="${w.t}, a handmade macramé wall hanging in ${esc(low(w.c))}, installed in a room">
     <div class="thumbs" role="group" aria-label="Views">${shots.map(([k, l], j) => `<button aria-pressed="${!j}" data-k="${k}" aria-label="${l}"><img src="${src(k)}" alt=""></button>`).join("")}</div>
     <span class="cap label" id="cap">${capFor(0)}</span>
   </div>
@@ -233,13 +240,28 @@ ${w.insp ? `<section class="sec"><div class="wrap insp">
   <a href="/works/${prev.id}.html"><span class="label">Previous</span><b>${prev.t}</b></a>
   <a href="/works/${next.id}.html"><span class="label">Next</span><b>${next.t}</b></a>
 </div></section>`;
-  const url = `/works/${w.id}.html`, title = `${w.t}, Handmade Macramé Tapestry — Knotty Things`;
-  const desc = `${w.t}, a handmade macramé tapestry by Knotty Things, ${ft(w.w)} wide × ${ft(w.h)} high, in ${low(w.c)}. ${w.lede} Made to commission in India, in your size and palette.`;
+  const url = `/works/${w.id}.html`, title = `${w.t}, ${theme[w.id] || "Handmade"} Macramé Tapestry — Knotty Things`;
+  const desc = `${w.t}, a handmade macramé tapestry and fibre art wall hanging by Knotty Things, ${ft(w.w)} wide × ${ft(w.h)} high, in ${low(w.c)}. ${w.lede} Made to commission in India, in your size and palette.`;
   const meta = head({ url, title, desc, img: `${w.id}-room.jpg`, alt: `${w.t} installed in a room` }, [art(w, url, desc), crumbs([["Home", "/"], ["Collection", "/collection.html"], [w.t, url]])]);
   write(`works/${w.id}.html`, chrome(shell.replace("{{title}}", () => esc(title)).replace("{{desc}}", () => esc(desc)).replace("{{id}}", w.id).replace("{{head}}", () => meta).replace("{{body}}", () => body)));
 });
 
-const urls = [...Object.values(pages).map(p => [p.url, []]), ...tapestries.map(w => [`/works/${w.id}.html`, [`/img/${w.id}-room.jpg`, `/img/${w.id}-detail.jpg`]])];
+/* Space pages */
+const card = w => `<a class="card" href="${w.form === "Tapestry" ? `/works/${w.id}.html` : `/installations.html#${w.id}`}"><div class="im"><img src="/img/${w.id}-room.jpg" alt="${w.t}, handmade macramé ${w.form.toLowerCase()} by Knotty Things" loading="lazy"></div><div class="row"><h3>${w.t}</h3><span class="dims">${w.w ? `${ft(w.w)} × ${ft(w.h)}` : w.form}</span></div></a>`;
+const spaceShell = read("tools/space-template.html");
+for (const p of spaces) {
+  const url = "/" + p.file, title = `${p.title} — Knotty Things`, picks = p.works.map(id => KT.works.find(w => w.id === id));
+  const body = `<header class="phero space"><div class="wrap"><div><span class="label">${p.label}</span><h1>${p.h1}</h1><p>${p.intro}</p></div><div><figure class="img-rv"><img src="/img/${p.img}" alt="${esc(p.alt)}"></figure>${p.caption ? `<p class="capt">${p.caption}</p>` : ""}</div></div></header>
+<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="rv">${p.h2}</h2><p class="rv">${p.h2text}</p></div>
+<div class="pts corded">${p.points.map(([l, h, t]) => `<div class="rv"><span class="label">${l}</span><h3>${h}</h3><p>${t}</p></div>`).join("")}</div></div></section>
+<section class="sec dark"><div class="wrap"><div class="sec-head"><h2 class="rv">${p.worksTitle}</h2><p class="rv">${p.worksText}</p></div><div class="picks">${picks.map(card).join("")}</div></div></section>
+<section class="sec"><div class="wrap qa"><h2 class="rv">Questions,<br><em>answered.</em></h2><div>${p.faq.map(([q, a]) => `<div class="rv"><h3>${q}</h3><p>${a}</p></div>`).join("")}</div></div></section>
+<section class="cta-band"><div class="wrap"><h2 class="rv">Begin a<br><em>commission.</em></h2><div class="rv"><p>${p.cta}</p><a class="btn ghost" href="/commission.html">Start the conversation <span class="arr">→</span></a></div></div></section>`;
+  const meta = head({ url, title, desc: p.desc, img: p.img, alt: p.alt }, [crumbs([["Home", "/"], [p.title, url]])]);
+  write(p.file, chrome(spaceShell.replace("{{title}}", () => esc(title)).replace("{{desc}}", () => esc(p.desc)).replace("{{head}}", () => meta).replace("{{body}}", () => body)));
+}
+
+const urls = [...Object.values(pages).map(p => [p.url, []]), ...spaces.map(p => ["/" + p.file, [`/img/${p.img}`]]), ...tapestries.map(w => [`/works/${w.id}.html`, [`/img/${w.id}-room.jpg`, `/img/${w.id}-detail.jpg`]])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map(([u, im]) => `<url><loc>${SITE}${u}</loc>${im.map(x => `<image:image><image:loc>${SITE}${x}</image:loc></image:image>`).join("")}</url>`).join("\n")}

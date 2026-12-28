@@ -1,0 +1,234 @@
+[
+ {
+  "file": "art-for-hotels.html",
+  "nav": "For hotels",
+  "label": "Hotels, resorts & restaurants",
+  "title": "Macramé & Textile Art for Hotel Lobbies",
+  "desc": "Handmade macramé tapestries, textile wall art and hanging installations for hotel lobbies, receptions, suites and restaurants. Made to commission in India by Knotty Things.",
+  "h1": "Art for the <em>lobby.</em>",
+  "intro": "The lobby is the first thing a guest feels. Knotty Things makes large fibre art for hotels and resorts: tapestries for the reception wall, sculpture for the room, and installations that hang across a ceiling.",
+  "img": "meander-room.jpg",
+  "alt": "Meander, a red and natural macramé installation suspended across the ceiling of a hotel lobby",
+  "caption": "An impression of Meander, our ceiling-suspended installation, now in development.",
+  "h2": "Where it <em>belongs.</em>",
+  "h2text": "Each work is re-scaled and re-coloured for the place it will live in.",
+  "points": [
+   [
+    "Lobby & reception",
+    "The first impression",
+    "A large tapestry behind the desk, or an installation above it. Handmade texture reads from the door and rewards a closer look."
+   ],
+   [
+    "Suites & bedrooms",
+    "A quieter scale",
+    "Works such as Repose and Kōmyō bring calm tones and slow lines to the wall above a bed or console."
+   ],
+   [
+    "Restaurants & atriums",
+    "Off the wall",
+    "Macramé on stainless steel, shaped for a tall or open space and planned around your site."
+   ]
+  ],
+  "works": [
+   "meander",
+   "dripping-gold",
+   "okha",
+   "repose"
+  ],
+  "worksTitle": "Works to <em>begin with.</em>",
+  "worksText": "Standard sizes from the collection. Every work can be adapted to your wall.",
+  "faq": [
+   [
+    "Can the artwork be made for our wall?",
+    "Yes. Collection works can be re-scaled and re-coloured, or we create a new work from a word that belongs to your hotel."
+   ],
+   [
+    "Do you work with our architect or designer?",
+    "Yes. We work alongside design teams from concept to installation. The <a href=\"/trade.html\">trade page</a> lists sizes, materials and palettes."
+   ],
+   [
+    "What about site and compliance requirements?",
+    "Share them with your brief and we'll advise on materials."
+   ],
+   [
+    "Who installs it?",
+    "Sculpture and installations are installed by our team. Tapestries can be hung by your carpenter with our <a href=\"/install.html\">installation guide</a>, or by us."
+   ]
+  ],
+  "cta": "Share the wall, the light and the story of the hotel; we'll respond with a concept."
+ },
+ {
+  "file": "art-for-offices.html",
+  "nav": "For offices",
+  "label": "Offices, campuses & receptions",
+  "title": "Office & Reception Wall Art, Handmade",
+  "desc": "Large handmade wall art for offices, corporate receptions and boardrooms: macramé tapestries, sculpture and installations, made to commission in India by Knotty Things.",
+  "h1": "Art for the place <em>you work.</em>",
+  "intro": "Glass, stone and screens fill most workplaces. A handmade artwork brings back the human hand. Knotty Things creates large fibre art for corporate receptions, boardrooms and campuses.",
+  "img": "billow-room.jpg",
+  "alt": "Billow, two terra-red macramé waves on a stainless steel form, hung above a wooden credenza",
+  "caption": "Billow, macramé sculpture on stainless steel.",
+  "h2": "For every <em>room.</em>",
+  "h2text": "From one wall behind reception to a work that runs across an atrium.",
+  "points": [
+   [
+    "Reception",
+    "A story to tell",
+    "Every work begins with a word and its meaning, so there is something to say when a visitor asks."
+   ],
+   [
+    "Boardroom",
+    "Calm and structured",
+    "Geometry and restraint: the straight lines of Fila, the bow of Ivor, the balance of Kōmyō."
+   ],
+   [
+    "Atrium & campus",
+    "At architectural scale",
+    "Sculpture and suspended installations on stainless steel, engineered for the space."
+   ]
+  ],
+  "works": [
+   "billow",
+   "ivor",
+   "fila-y",
+   "komyo"
+  ],
+  "worksTitle": "Works for the <em>workplace.</em>",
+  "worksText": "Standard sizes from the collection. Every work can be adapted to your wall.",
+  "faq": [
+   [
+    "Can it carry our colours or our story?",
+    "Yes. Works can be re-coloured, or co-created from a word that belongs to your company."
+   ],
+   [
+    "How large can a work be?",
+    "Our collection tapestries run from 2.5 to 7.5 feet. Bespoke works and installations are scaled to your space."
+   ],
+   [
+    "How do we look after it?",
+    "Very little is needed: a soft brush and a light vacuum now and then, away from water and direct sun. The <a href=\"/install.html\">installation guide</a> covers care."
+   ],
+   [
+    "How long does it take?",
+    "It depends on size and design. Tell us your timeline in the <a href=\"/commission.html\">commission brief</a> and we'll plan around the site."
+   ]
+  ],
+  "cta": "Tell us about the reception, the boardroom or the campus; we'll respond with a concept."
+ },
+ {
+  "file": "large-wall-art-for-homes.html",
+  "nav": "For homes",
+  "label": "Villas, apartments & private residences",
+  "title": "Large Handmade Wall Art for Living Rooms & Villas",
+  "desc": "Large handmade wall art for living rooms, bedrooms, staircases and double-height walls: luxury macramé wall hangings and tapestries, made in India by Knotty Things.",
+  "h1": "One wall, <em>made by hand.</em>",
+  "intro": "A large wall asks for more than decoration. Our macramé tapestries are made knot by knot, in sizes from 2.5 to 7.5 feet, and re-scaled for taller and wider walls.",
+  "img": "komyo-room.jpg",
+  "alt": "Kōmyō, an ivory and gold macramé tapestry above a low credenza in a living room",
+  "caption": "Kōmyō, inspired by Japanese Karesansui gardens.",
+  "h2": "Choosing for <em>your wall.</em>",
+  "h2text": "On a wall to itself, an artwork rarely looks too large.",
+  "points": [
+   [
+    "Living & dining",
+    "Wide walls",
+    "Landscape works sit well above a sofa or credenza: Onda and Dripping Gold are 7 feet wide, Lune 7 feet by 4."
+   ],
+   [
+    "Staircase & double height",
+    "Tall walls",
+    "Okha and Thoth stand 7.5 feet high. For a double-height wall, we re-scale a work or create a new one."
+   ],
+   [
+    "Bedroom & quiet corners",
+    "Stillness",
+    "Repose in ivory, Jade in sage green, Kōmyō in ivory and gold: calm colours for the rooms where you slow down."
+   ]
+  ],
+  "works": [
+   "onda",
+   "okha",
+   "lune",
+   "jade"
+  ],
+  "worksTitle": "Wide, tall, <em>quiet.</em>",
+  "worksText": "See any work drawn to scale on your own wall size, on its page.",
+  "faq": [
+   [
+    "What size should I choose?",
+    "Leave clear wall on either side and place the centre of the work about 5 feet from the floor. Each <a href=\"/collection.html\">artwork page</a> lets you set your wall size and see the work to scale."
+   ],
+   [
+    "Can I change the colour?",
+    "Yes. Every work can be commissioned in a bespoke size and palette."
+   ],
+   [
+    "Is it hard to install?",
+    "Each work hangs from a rod, with hooks and anchor bolts included. Our <a href=\"/install.html\">installation guide</a> shows every step."
+   ],
+   [
+    "Will it fade?",
+    "Strong direct sun fades natural cord over time. Side light is best, and it brings out the knots."
+   ]
+  ],
+  "cta": "Share a photo of the wall and the room around it; we'll respond with a concept."
+ },
+ {
+  "file": "fibre-art.html",
+  "nav": "What is fibre art?",
+  "label": "A guide to the craft",
+  "title": "What Is Fibre Art? Macramé, Tapestry & Textile Art",
+  "desc": "What fibre art is, how macramé differs from woven tapestry, and how knots become large wall hangings, soft sculpture and installations. A guide from Knotty Things, India.",
+  "h1": "Fibre art, <em>explained.</em>",
+  "intro": "Fibre art, or fiber art, is art made from thread, yarn, cord, rope or reed. It hangs, folds and catches light in a way paint cannot. Macramé is the part of it made entirely with knots.",
+  "img": "hands.jpg",
+  "alt": "An artisan's hands working a knot of ivory cord with a brass tool",
+  "caption": "No loom and no machine: only cord, hands and time.",
+  "h2": "The words, <em>untangled.</em>",
+  "h2text": "People use these names for work that looks alike. The difference is in how it is made.",
+  "points": [
+   [
+    "Macramé",
+    "Knotted",
+    "Cords are tied by hand, knot after knot, without a loom. Every Knotty Things artwork is built on this."
+   ],
+   [
+    "Tapestry",
+    "Hung as art",
+    "Traditionally woven on a loom. Today the word is also used for large textile works made for a wall, including our knotted ones."
+   ],
+   [
+    "Soft sculpture",
+    "In space",
+    "Fibre that leaves the wall. We set macramé on stainless steel to make sculpture and suspended installations."
+   ]
+  ],
+  "works": [
+   "okha",
+   "sargasso",
+   "thoth",
+   "billow"
+  ],
+  "worksTitle": "See it <em>in cord.</em>",
+  "worksText": "Cord, metal accents and river reeds from the Bengal region.",
+  "faq": [
+   [
+    "Is macramé fibre art or textile art?",
+    "Both. Textile art is the wider family of art made with thread and cloth, and fibre art is the usual name for it when the material itself is the subject."
+   ],
+   [
+    "What are your artworks made of?",
+    "Fine cord, in some works with metal accents or Bengal river reed, hung on brass-capped rods. Sculpture is built on stainless steel."
+   ],
+   [
+    "Who makes them?",
+    "Master artisans, among them Raja Ram Pradhan, who grew up weaving Madur carpets in West Bengal. <a href=\"/atelier.html#rajaram\">Read his story</a>."
+   ],
+   [
+    "How is this different from a macramé wall hanging bought online?",
+    "Each work is an original design with its own meaning, made slowly by hand at large scale and to commission, not mass produced."
+   ]
+  ],
+  "cta": "A word is enough to begin. We'll respond with a concept."
+ }
+]

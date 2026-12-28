@@ -8,10 +8,10 @@
   const year = new Date().getFullYear(), yr = ftr.querySelector("[data-year]");
   if (yr && year > 2026) yr.textContent = "2026–" + year;
 
-  const darkSecs = [...document.querySelectorAll(".dark, .ftr")];
+  const darkSecs = [...document.querySelectorAll(".dark, .ftr, header[data-hero], section[data-hero]")];
   const onScroll = () => {
-    const y = scrollY, heroH = (document.querySelector("[data-hero]")?.offsetHeight || 0) - 80;
-    hdr.classList.toggle("solid", document.body.dataset.solid !== undefined || y > Math.max(40, heroH));
+    // clear at the very top, then a soft layer behind the menu on every page
+    hdr.classList.toggle("solid", document.body.dataset.solid !== undefined || scrollY > 8);
     hdr.classList.toggle("ondark", darkSecs.some(s => { const r = s.getBoundingClientRect(); return r.top < 70 && r.bottom > 70; }));
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
