@@ -1,38 +1,12 @@
 (() => {
   document.documentElement.classList.add("js");
-  const page = document.body.dataset.page || "";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const links = [["collection.html","Collection","collection"],["installations.html","Sculpture","installations"],["atelier.html","Atelier","atelier"],["journal.html","Journal","journal"],["trade.html","Trade","trade"]];
-
-  const hdr = document.createElement("header");
-  hdr.className = "hdr" + (document.body.dataset.header === "light" ? " light" : "");
-  hdr.innerHTML = `<div class="in">
-    <a href="index.html" class="logo" aria-label="Knotty Things home"></a>
-    <nav aria-label="Primary">${links.map(([h,t,k])=>`<a href="${h}"${k===page?' aria-current="page"':""}>${t}</a>`).join("")}</nav>
-    <a class="cta" href="commission.html">Commission</a>
-    <button class="burger" aria-expanded="false" aria-controls="drawer">Menu</button></div>`;
-  document.body.prepend(hdr);
-  const drawer = document.createElement("div");
-  drawer.className = "drawer"; drawer.id = "drawer";
-  drawer.innerHTML = links.map(([h,t])=>`<a href="${h}">${t}</a>`).join("") + `<a href="commission.html">Commission</a><a href="contact.html">Contact</a><span class="label">contact@theknottythings.com</span>`;
-  document.body.append(drawer);
+  const hdr = document.querySelector("header.hdr"), drawer = document.getElementById("drawer"), ftr = document.querySelector("footer.ftr");
   const burger = hdr.querySelector(".burger");
   burger.onclick = () => { const o = drawer.classList.toggle("open"); hdr.classList.toggle("menu-open", o); burger.setAttribute("aria-expanded", o); burger.textContent = o ? "Close" : "Menu"; document.body.style.overflow = o ? "hidden" : ""; };
 
-  const ftr = document.createElement("footer");
-  ftr.className = "ftr";
-  ftr.innerHTML = `<div class="wrap">
-    <a href="index.html" class="logo" aria-label="Knotty Things home"></a>
-    <p class="big">Every knot,<br><em>a decision made by hand.</em></p>
-    <div class="cols">
-      <div><h4>Studio</h4><span>Luxuriously Artisanal. Radically Human.</span><span class="muted" style="color:rgba(243,238,230,.5)">Hyderabad · Handmade in India</span></div>
-      <div><h4>Explore</h4>${links.map(([h,t])=>`<a href="${h}">${t}</a>`).join("")}</div>
-      <div><h4>Contact</h4><a href="contact.html">Write to us</a><a href="install.html">Installation guide</a><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a><a href="tel:+919717040077">+91 97170 40077</a><a href="tel:+919717844077">+91 97178 44077</a></div>
-      <div><h4>Follow</h4><a href="https://www.instagram.com/the.knotty.things" target="_blank" rel="noopener">Instagram</a><a href="commission.html">Begin a commission</a><a href="system.html">Design system</a></div>
-    </div>
-    <div class="base"><span class="credits"><img class="adpro" src="img/ad-pro-2027-white.png" alt="AD PRO Directory, Featured Brand 2027" width="56" height="56" loading="lazy"><span>© ${(y => y > 2026 ? "2026–" + y : "2026")(new Date().getFullYear())} Knotty Things. All rights reserved.</span></span><span><a href="privacy.html">Privacy</a> · <a href="system.html">Design system</a> · <a href="https://in.linkedin.com/in/pankaj4927" target="_blank" rel="noopener">Website designed by Pankaj Rathoure</a></span></div></div>`;
-  if (!document.querySelector('meta[name="author"]')) { const m = document.createElement("meta"); m.name = "author"; m.content = "Website designed by Pankaj Rathoure"; document.head.append(m); }
-  document.body.append(ftr);
+  const year = new Date().getFullYear(), yr = ftr.querySelector("[data-year]");
+  if (yr && year > 2026) yr.textContent = "2026–" + year;
 
   const darkSecs = [...document.querySelectorAll(".dark, .ftr")];
   const onScroll = () => {
@@ -253,8 +227,7 @@
   document.head.append(fav);
 })();
 
-/* Enquiry forms post to the studio's Google Apps Script (apps-script/Code.gs), which adds a row to the
-   "Knotty Things — Leads" sheet and emails contact@theknottythings.com. Set the deployed /exec URL here. */
+/* Enquiry forms. */
 // AD PRO Directory listing: when the studio sends the link, put it here and every AD PRO badge on the site links to it.
 window.KT_ADPRO_URL = "https://www.architecturaldigest.in/adpro/directory/profile/knotty-things/";
 document.addEventListener("DOMContentLoaded", () => { if (!KT_ADPRO_URL) return;
@@ -264,15 +237,13 @@ document.addEventListener("DOMContentLoaded", () => { if (!KT_ADPRO_URL) return;
 window.KT_FORMS_URL = "https://script.google.com/macros/s/AKfycby2-6hY8ofnnDFHVJalNHtOToyYzyYG2wHUj7vRQfCuPhJzSEooOGYKkhXTalQsH9Y/exec";
 const KT_T0 = Date.now();
 window.KTsend = async (formName, data) => {
-  // t = seconds on the page: a person takes a while to fill a form; a bot posting directly sends nothing.
   const body = new URLSearchParams({ "form-name": formName, page: location.pathname + location.search, t: String(Math.round((Date.now() - KT_T0) / 1000)), ...data });
   const r = await fetch(KT_FORMS_URL, { method: "POST", body });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.ok) { const e = new Error("Send failed: " + (j.msg || r.status)); e.code = j.msg || ""; throw e; }
 };
 
-/* Lead checks: keep fake enquiries out of the Leads sheet. The same rules run again in apps-script/Code.gs,
-   so a bot posting straight to the script is stopped too. Each check returns "" when fine, or a quiet sentence. */
+/* Form checks. Each returns "" when fine, or a quiet sentence. */
 window.KTcheck = (() => {
   const DISPOSABLE = /(^|\.)(mailinator|guerrillamail|guerrillamailblock|sharklasers|grr|10minutemail|tempmail|temp-mail|tempmailo|tmpmail|yopmail|trashmail|getnada|nada|dispostable|maildrop|fakeinbox|throwawaymail|mintemail|emailondeck|mohmal|burnermail|spamgourmet|mailnesia|mytemp|tempinbox|discard|moakt|emailfake|fakemail|minuteinbox|tempr|33mail|inboxkitten|mail7|mailpoof|spambox)\.[a-z.]+$/i;
   const FAKE_DOMAIN = /^(example|test|testing|domain|email|abc|xyz|asdf|qwerty|fake|none|no)\.(com|org|net|in|co)$/i;
@@ -330,7 +301,7 @@ window.KTcheck = (() => {
     if (!/\p{L}.*\p{L}/u.test(t) || /https?:|www\.|@|\d{3,}/i.test(t) || t.length > 80) return "Please add your name as you'd like us to address you.";
     return "";
   };
-  // Server answers that point to a field (see Code.gs).
+  // Server answers that point to a field.
   const SERVER = { email: "We couldn't find that email address's domain. Please check it.", phone: "Please check your phone number.", message: "Please tell us a little more, in a sentence or two.", name: "Please add your name." };
   return { email, phone, sentence, name, SERVER };
 })();

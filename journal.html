@@ -2,12 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Journal — Knotty Things</title>
-<meta name="description" content="Process, new work, recognition and travels from the Knotty Things studio.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<title>Journal: Exhibitions, New Work and Recognition — Knotty Things</title>
+<meta name="description" content="Exhibitions, new work, recognition and stories of the artisans, from the Knotty Things fiber art studio.">
+<!--kt:head-->
+<link rel="canonical" href="https://www.theknottythings.com/journal.html">
+<meta property="og:site_name" content="Knotty Things">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Journal: Exhibitions, New Work and Recognition — Knotty Things">
+<meta property="og:description" content="Exhibitions, new work, recognition and stories of the artisans, from the Knotty Things fiber art studio.">
+<meta property="og:url" content="https://www.theknottythings.com/journal.html">
+<meta property="og:image" content="https://www.theknottythings.com/img/journal-bharat-tex-2026.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1440">
+<meta property="og:image:alt" content="Knotty Things at Bharat Tex 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Website designed by Pankaj Rathoure">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.theknottythings.com/"},{"@type":"ListItem","position":2,"name":"Journal: Exhibitions, New Work and Recognition","item":"https://www.theknottythings.com/journal.html"}]}]}</script>
+<!--/kt:head-->
+<link rel="stylesheet" href="assets/site.css?v=6">
 <style>
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
 .tags button{font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--line);background:none;padding:10px 16px;border-radius:999px;cursor:pointer}
@@ -29,33 +44,90 @@
 </style>
 </head>
 <body data-page="journal" data-header="light">
+<!--kt:header--><header class="hdr light"><div class="in">
+    <a href="/" class="logo" aria-label="Knotty Things home"></a>
+    <nav aria-label="Primary"><a href="/collection.html">Collection</a><a href="/installations.html">Sculpture</a><a href="/atelier.html">Atelier</a><a href="/journal.html" aria-current="page">Journal</a><a href="/trade.html">Trade</a></nav>
+    <a class="cta" href="/commission.html">Commission</a>
+    <button class="burger" aria-expanded="false" aria-controls="drawer">Menu</button></div></header><!--/kt:header-->
 <header class="phero"><div class="wrap">
   <span class="label">Journal</span>
   <h1>Notes from <em>the studio.</em></h1>
   <p>Our ten most-loved moments on Instagram, most loved first.</p>
   <div class="tags" id="tags" role="group" aria-label="Filter journal"></div>
 </div></header>
-<main class="wrap feed" id="feed"></main>
-<script src="assets/data.js?v=5"></script>
-<script src="assets/site.js?v=6"></script>
-<script>
-const tones = { Process:"#3B342E", "New work":"#7A2E22", Events:"#5A1828", Travels:"#2F3A3F", Galleries:"#55613A", Recognition:"#8A6A2E", Atelier:"#3B342E", Craft:"#9A7E58" };
-const tags = ["All", ...new Set(KT.journal.map(j => j.tag))];
-let tag = "All";
-document.getElementById("tags").innerHTML = tags.map(t => `<button aria-pressed="${t === "All"}" data-t="${t}">${t}</button>`).join("");
-document.getElementById("tags").onclick = e => { const b = e.target.closest("button"); if (!b) return; tag = b.dataset.t; document.querySelectorAll("#tags button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); };
-const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
-function render() {
-  const list = KT.journal.map((j, i) => ({ ...j, rank: i + 1 })).filter(j => tag === "All" || j.tag === tag);
-  document.getElementById("feed").innerHTML = list.map(j => `
-    <section class="month"><h2 class="num">${String(j.rank).padStart(2, "0")}</h2><div class="posts">
+<main class="wrap feed" id="feed"><!--kt:feed--><section class="month" data-tag="Atelier"><h2 class="num">01</h2><div class="posts">
       <article class="post">
-        <div class="im"><img src="img/${j.img}.jpg" alt="${j.t}" loading="lazy"></div>
-        <div><div class="meta label"><span>${j.tag}</span><span class="num">${fmt(j.d)}</span></div><h3>${j.t}</h3><p>${j.x}</p>
-        <a class="src link" href="${j.ig}" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
-      </article></div></section>`).join("");
-}
-render();
-</script>
+        <div class="im"><img src="/img/journal-where-it-began.jpg" alt="This is where it all began" loading="lazy"></div>
+        <div><div class="meta label"><span>Atelier</span><span class="num">5 August 2026</span></div><h3>This is where it all began</h3><p>Megha and Prabhat started Knotty Things because artisans who had spent their lives mastering craft were losing their livelihoods. A place where lost skill could be found again, and along the way, a feature in Architectural Digest’s AD Pro directory.</p>
+        <a class="src link" href="https://www.instagram.com/p/Dbq8LbLTvFx/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section>
+<section class="month" data-tag="Galleries"><h2 class="num">02</h2><div class="posts">
+      <article class="post">
+        <div class="im"><img src="/img/journal-ekchitra-gallery.jpg" alt="Now at Ekchitra Art Gallery, Hyderabad" loading="lazy"></div>
+        <div><div class="meta label"><span>Galleries</span><span class="num">22 August 2026</span></div><h3>Now at Ekchitra Art Gallery, Hyderabad</h3><p>Knotty Things is now available at Ekchitra Art Gallery, Madhapur, curated by Annapurna Madipadiga: a space where art and intention arrive together.</p>
+        <a class="src link" href="https://www.instagram.com/p/DcWnwYZI0_l/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section>
+<section class="month" data-tag="Events"><h2 class="num">03</h2><div class="posts">
+      <article class="post">
+        <div class="im"><img src="/img/journal-bharat-tex-2026.jpg" alt="Bharat Tex 2026: we let the art speak" loading="lazy"></div>
+        <div><div class="meta label"><span>Events</span><span class="num">26 July 2026</span></div><h3>Bharat Tex 2026: we let the art speak</h3><p>Thousands of exhibitors and the biggest names in global textiles. Knotty Things, for the first time. Yarn makers, architects, curators and international buyers all stopped to say the same thing: “Wow.”</p>
+        <a class="src link" href="https://www.instagram.com/p/DbQgF3AlNOz/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section>
+<section class="month" data-tag="Recognition"><h2 class="num">04</h2><div class="posts">
+      <article class="post">
+        <div class="im"><img src="/img/journal-belongs-to-everyone.jpg" alt="This one belongs to everyone" loading="lazy"></div>
+        <div><div class="meta label"><span>Recognition</span><span class="num">21 July 2026</span></div><h3>This one belongs to everyone</h3><p>At Indie Haat, Ms. Amrit Raj, Development Commissioner Handicrafts, and Ms. Tanu Kashyap IAS, Director General NIFT, stopped to hear the journey, from an idea on paper to art on national stages.</p>
+        <a class="src link" href="https://www.instagram.com/p/DbFQNwsDBYQ/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section>
+<section class="month" data-tag="Recognition"><h2 class="num">05</h2><div class="posts">
+      <article class="post">
+        <div class="im"><img src="/img/journal-chhaap-conversation.jpg" alt="Chhaap: a conversation that matters" loading="lazy"></div>
+        <div><div class="meta label"><span>Recognition</span><span class="num">29 October 2026</span></div><h3>Chhaap: a conversation that matters</h3><p>Meeting Dr. Sameer Sood, Director, NIFT Gandhinagar, and Shri Vinay Kumar Gupta, Deputy Director, Regional Office of the Textile Commissioner, Ahmedabad, on where craft, design and institutions can meet.</p>
+        <a class="src link" href="https://www.instagram.com/p/DfFjTbFDF-I/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section>
+<section class="month" data-tag="Recognition"><h2 class="num">06</h2><div class="posts">
+      <article class="post">
+        <div class="im"><img src="/img/journal-minister-of-textiles.jpg" alt="When the Minister of Textiles says wow" loading="lazy"></div>
+        <div><div class="meta label"><span>Recognition</span><span class="num">24 July 2026</span></div><h3>When the Minister of Textiles says wow</h3><p>Shri Giriraj Singh, Minister of Textiles, visited Knotty Things at Indie Haat. He touched the fibre, watched our master craftsman knot in real time, and asked how the work can grow on the international stage.</p>
+        <a class="src link" href="https://www.instagram.com/p/DbLZ8mYlLz6/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section>
+<section class="month" data-tag="Recognition"><h2 class="num">07</h2><div class="posts">
+      <article class="post">
+        <div class="im"><img src="/img/journal-innovative-alumni-award.jpg" alt="Most Innovative Alumni Designer" loading="lazy"></div>
+        <div><div class="meta label"><span>Recognition</span><span class="num">1 November 2026</span></div><h3>Most Innovative Alumni Designer</h3><p>Honoured to receive the award at Chhaap 2026 from Inspector General Tekur Sashi Kumar, TM, Commander, Coast Guard Region (North West). This one belongs to the artisans. We just carry it.</p>
+        <a class="src link" href="https://www.instagram.com/p/DfNhiadkwuz/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section>
+<section class="month" data-tag="Events"><h2 class="num">08</h2><div class="posts">
+      <article class="post">
+        <div class="im"><img src="/img/journal-chhaap-connections.jpg" alt="Chhaap at the Sabarmati riverfront" loading="lazy"></div>
+        <div><div class="meta label"><span>Events</span><span class="num">27 October 2026</span></div><h3>Chhaap at the Sabarmati riverfront</h3><p>NIFT’s Chhaap gave us more than a space to display the artworks. Buyers, art lovers, students, faculty and mentors: all stopping, all feeling, all leaving something behind.</p>
+        <a class="src link" href="https://www.instagram.com/p/De_f8sXDT2n/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section>
+<section class="month" data-tag="Atelier"><h2 class="num">09</h2><div class="posts">
+      <article class="post">
+        <div class="im"><img src="/img/journal-it-takes-a-village.jpg" alt="It takes a village" loading="lazy"></div>
+        <div><div class="meta label"><span>Atelier</span><span class="num">9 August 2026</span></div><h3>It takes a village</h3><p>Three years of research, from yarn, clusters and artisans to technique and market, and none of it possible alone. For every person who showed up at the right moment and helped shape what you see today.</p>
+        <a class="src link" href="https://www.instagram.com/p/Db0tJ9LI1du/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section>
+<section class="month" data-tag="Recognition"><h2 class="num">10</h2><div class="posts">
+      <article class="post">
+        <div class="im"><img src="/img/journal-minister-listens.jpg" alt="When the highest office of Indian textiles stops to listen" loading="lazy"></div>
+        <div><div class="meta label"><span>Recognition</span><span class="num">23 July 2026</span></div><h3>When the highest office of Indian textiles stops to listen</h3><p>Ms. Neelam Shami Rao, Secretary, Ministry of Textiles, visited us at Indie Haat and heard the story of artisans who found their way back to craft. Her appreciation belongs to every hand that remembered.</p>
+        <a class="src link" href="https://www.instagram.com/p/DbKcEfhEwnR/" target="_blank" rel="noopener">On Instagram <span data-icon="ext"></span></a></div>
+      </article></div></section><!--/kt:feed--></main>
+<!--kt:footer--><footer class="ftr"><div class="wrap">
+    <a href="/" class="logo" aria-label="Knotty Things home"></a>
+    <p class="big">Every knot,<br><em>a decision made by hand.</em></p>
+    <div class="cols">
+      <div><h4>Studio</h4><span>Luxuriously Artisanal. Radically Human.</span><span class="muted" style="color:rgba(243,238,230,.5)">Hyderabad · Handmade in India</span></div>
+      <div><h4>Explore</h4><a href="/collection.html">Collection</a><a href="/installations.html">Sculpture</a><a href="/atelier.html">Atelier</a><a href="/journal.html">Journal</a><a href="/trade.html">Trade</a></div>
+      <div><h4>Contact</h4><a href="/contact.html">Write to us</a><a href="/install.html">Installation guide</a><a href="mailto:contact@theknottythings.com">contact@theknottythings.com</a><a href="tel:+919717040077">+91 97170 40077</a><a href="tel:+919717844077">+91 97178 44077</a></div>
+      <div><h4>Follow</h4><a href="https://www.instagram.com/the.knotty.things" target="_blank" rel="noopener">Instagram</a><a href="/commission.html">Begin a commission</a><a href="/system.html">Design system</a></div>
+    </div>
+    <div class="base"><span class="credits"><img class="adpro" src="/img/ad-pro-2027-white.png" alt="AD PRO Directory, Featured Brand 2027" width="56" height="56" loading="lazy"><span>© <span data-year>2026</span> Knotty Things. All rights reserved.</span></span><span><a href="/privacy.html">Privacy</a> · <a href="/system.html">Design system</a> · <a href="https://in.linkedin.com/in/pankaj4927" target="_blank" rel="noopener">Website designed by Pankaj Rathoure</a></span></div></div></footer>
+<div class="drawer" id="drawer"><a href="/collection.html">Collection</a><a href="/installations.html">Sculpture</a><a href="/atelier.html">Atelier</a><a href="/journal.html">Journal</a><a href="/trade.html">Trade</a><a href="/commission.html">Commission</a><a href="/contact.html">Contact</a><span class="label">contact@theknottythings.com</span></div><!--/kt:footer-->
+<script src="assets/data.js?v=5"></script>
+<script src="assets/site.js?v=8"></script>
+<script src="assets/pages/journal.js?v=2"></script>
 </body>
 </html>

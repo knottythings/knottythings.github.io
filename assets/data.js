@@ -1,3 +1,4 @@
+// After changing this file, run: node tools/build-pages.mjs (it rebuilds the artwork pages, lists and sitemap).
 window.KT = {
   materials: { "dripping-gold":"Gold cord, Bengal river reed", sargasso:"Bengal river reed, cord", haulm:"Bengal river reed, cord", "fila-y":"Cord with metal cord accents", "fila-x":"Cord with metal cord accents", lune:"Cord with a silvery sheen" },
   works: [
